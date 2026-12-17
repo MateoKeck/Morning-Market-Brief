@@ -115,6 +115,8 @@ class Parsers(unittest.TestCase):
         self.assertEqual([i["title"] for i in items], ["Nvidia climbs as chip rally builds"])
         self.assertEqual(items[0]["source"], "Reuters")
         self.assertEqual(len(brief.parse_rss(feed, now)), 2)   # no topic filter: the recent off-topic item stays, the old one goes
+        bad = feed.replace("https://example.com/a", "javascript:alert(1)").replace("https://example.com/dup", "data:text/html,x")
+        self.assertEqual(brief.parse_rss(bad, now, words=brief.CHIP_WORDS), [])   # only http and https links are passed on
 
     def test_num(self):
         self.assertEqual(brief.num("+1,234.50%"), 1234.5)
@@ -158,8 +160,9 @@ class Rendering(unittest.TestCase):
         self.assertIn("4.90%, up 6 basis points", points[1])
         self.assertIn("+19 basis points against the 2-year", points[1])
         self.assertIn("elevated", points[2])
-        self.assertIn("NVIDIA at +1.11%", points[3])
-        self.assertIn("Micron Technology", points[4])
+        self.assertIn("against +1.17% for the S&P 500", points[3])
+        self.assertIn("NVIDIA at +1.11%", points[4])
+        self.assertIn("Micron Technology reports earnings after the close.", points[5])
 
     def test_markdown_note_and_html(self):
         data = sample()
@@ -203,6 +206,36 @@ class Rendering(unittest.TestCase):
             {"symbol": "TINY", "name": "Tiny Co", "marketCap": "$90,000,000", "time": "time-pre-market"},
             {"symbol": "NONE", "name": "No Cap", "marketCap": "N/A"}]}}))
         self.assertEqual([(r["symbol"], r["name"], r["when"]) for r in rows], [("MU", "Micron Technology", "after the close")])
+
+
+class Output(unittest.TestCase):
+    def test_dated_copies_keep_the_morning_brief(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            morning = sample()
+            brief.write_files(morning, root, morning=True)
+            later = sample()
+            later["session"], later["slot"] = "After the close", "close"
+            later["vix"]["last"] = 30.0
+            brief.write_files(later, root)
+            self.assertEqual(json.loads((root / "data/history/2026-12-17.json").read_text())["session"], "Pre-market")
+            self.assertIn("Pre-market", (root / "docs/archive/2026-12-17.html").read_text())
+            self.assertEqual(json.loads((root / "data/latest.json").read_text())["session"], "After the close")
+            self.assertIn("After the close", (root / "docs/index.html").read_text())
+            self.assertEqual(brief.saved_slot(root, "2026-12-17"), "close")
+            self.assertIsNone(brief.saved_slot(root, "2026-12-18"))
+
+    def test_no_prices_is_a_failed_run(self):
+        import tempfile, io, contextlib
+        data = sample()
+        for row in data["futures"] + data["indexes"] + data["semis"] + [data["vix"]]:
+            row.update(last=None, prev=None, change=None, pct=None, extended=None)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "empty.json"
+            path.write_text(json.dumps(data))
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(brief.main(["--from-json", str(path), "--print"]), 1)   # rates alone do not make a brief
 
 
 class Schedule(unittest.TestCase):

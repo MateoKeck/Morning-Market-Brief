@@ -31,6 +31,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
         run: |
+          [ -f live.txt ] || echo "Sources: the live check did not run, because an earlier step failed." > live.txt
           {
             echo "### Live data check"
             echo
@@ -44,4 +45,5 @@ jobs:
             echo
             echo "</details>"
           } > comment.md
-          gh pr comment "$PR" --body-file comment.md
+          # A pull request from a fork gets a read-only token, so a failed comment must not fail the job.
+          gh pr comment "$PR" --body-file comment.md || echo "Could not post the comment (read-only token). The report is in this log."

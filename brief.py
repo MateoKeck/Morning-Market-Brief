@@ -56,6 +56,8 @@ INDEXES = [("S&P 500", "^GSPC", ".SPX"), ("Nasdaq Composite", "^IXIC", ".IXIC"),
            ("Dow Industrials", "^DJI", ".DJI"), ("Russell 2000", "^RUT", ".RUT")]
 CROSS = [("US dollar index", "DX-Y.NYB", ".DXY"), ("Crude oil (WTI)", "CL=F", "@CL.1"),
          ("Gold", "GC=F", "@GC.1"), ("Bitcoin", "BTC-USD", "BTC.CM=")]
+CHIP_TICKERS = {"NVDA", "AMD", "TSM", "INTC", "AVGO", "QCOM", "MU", "ASML", "AMAT", "LRCX", "KLAC", "TXN", "ADI", "MRVL",
+                "ON", "NXPI", "MCHP", "ARM", "SMCI", "WDC", "STX", "GFS", "MPWR", "SWKS", "QRVO", "TER"}
 OPTIONAL = {"Russell 2000 futures", "Bitcoin"}   # left off the page when no source has them
 VIX = ("VIX", "^VIX", ".VIX")
 SOX = ("PHLX Semiconductor index", "^SOX", ".SOX")
@@ -284,8 +286,11 @@ def parse_rss(text: str, now: dt.datetime, words: list[str] | None = None, max_a
             continue
         if not -3600 < (now - when).total_seconds() < max_age_hours * 3600:
             continue
+        link = (item.findtext("link") or "").strip()
+        if not link.lower().startswith(("http://", "https://")):   # never pass on javascript: or other schemes
+            continue
         seen.add(key)
-        items.append({"title": title, "source": source or default_source or feed_name, "link": (item.findtext("link") or "").strip(),
+        items.append({"title": title, "source": source or default_source or feed_name, "link": link,
                       "time": when.astimezone(dt.timezone.utc).isoformat()})
     items.sort(key=lambda i: i["time"], reverse=True)
     return items
@@ -531,6 +536,10 @@ def talking_points(data: dict) -> list[str]:
     vix = data["vix"]
     if vix["last"] is not None:
         points.append(f"The VIX is {vix['last']:.1f}, which is {vix_read(vix['last'])}.")
+    sox, spx = data["sox"], next((i for i in data["indexes"] if i["symbol"] == "^GSPC"), None)
+    if sox["pct"] is not None and spx and spx["pct"] is not None:
+        when = "today" if data.get("session") in ("Market open", "After the close") else "in the last session"
+        points.append(f"The semiconductor index moved {signed(sox['pct'])} {when}, against {signed(spx['pct'])} for the S&P 500.")
     semis = [s for s in data["semis"] if s["last"] is not None]
     moves = [(s["extended"]["pct"], s["name"], s["extended"]["label"]) for s in semis if s["extended"]]
     if moves:
@@ -540,8 +549,12 @@ def talking_points(data: dict) -> list[str]:
         best = max((s for s in semis if s["pct"] is not None), key=lambda s: abs(s["pct"]))
         points.append(f"In semiconductors, the biggest move in the latest session is {best['name']} at {signed(best['pct'])}.")
     if data.get("earnings"):
-        names = [e["name"] or e["symbol"] for e in data["earnings"][:3]]
-        points.append("Reporting earnings today: " + ", ".join(names) + ".")
+        chips = [e for e in data["earnings"] if e["symbol"] in CHIP_TICKERS]
+        rest = [e["name"] or e["symbol"] for e in data["earnings"] if e["symbol"] not in CHIP_TICKERS][:3]
+        text = " ".join(f"{e['name'] or e['symbol']} reports earnings {e['when'] or 'today'}." for e in chips[:2])
+        if rest:
+            text += (" Also reporting today: " if chips else "Reporting earnings today: ") + ", ".join(rest) + "."
+        points.append(text.strip())
     return points
 
 
@@ -653,7 +666,7 @@ svg{display:block}.spark{display:inline-block;vertical-align:middle}
 .news a{color:var(--ink);font-weight:550;text-decoration:none}.news a:hover{text-decoration:underline}
 .news span{display:block;color:var(--muted);font-size:.82rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.chips li{padding:5px 11px;border:1px solid var(--rule);border-radius:8px;font-size:.9rem}.chips small{color:var(--muted);margin-left:6px}
+.chips li{padding:5px 11px;border:1px solid var(--rule);border-radius:8px;font-size:.9rem}.chips small{color:var(--muted);margin-left:6px}.chips .hot{border-color:var(--accent);background:var(--soft)}
 details{margin-top:14px;color:var(--muted);font-size:.92rem}summary{cursor:pointer;color:var(--accent);font-weight:600}
 dl{margin:8px 0 0}dt{font-weight:650;color:var(--ink);margin-top:8px}dd{margin:0}
 footer{margin-top:18px;color:var(--muted);font-size:.82rem}footer a{color:var(--accent)}
@@ -765,7 +778,7 @@ def to_html(data: dict, archive: list[str] | None = None, repo: str = "") -> str
 
     earnings = ""
     if data["earnings"]:
-        chips = "".join(f"<li>{e(x['name'] or x['symbol'])}<small>{e(x['symbol'])} {e(x['when'])}</small></li>" for x in data["earnings"])
+        chips = "".join(f"<li{' class=\"hot\"' if x['symbol'] in CHIP_TICKERS else ''}>{e(x['name'] or x['symbol'])}<small>{e(x['symbol'])} {e(x['when'])}</small></li>" for x in data["earnings"])
         earnings = f"<section class=\"wide\"><h2>Earnings today<small>largest companies reporting</small></h2><ul class=\"chips\">{chips}</ul></section>"
     glossary = "".join(f"<dt>{e(t)}</dt><dd>{e(d)}</dd>" for t, d in GLOSSARY)
     missing = gaps(data)
@@ -809,15 +822,18 @@ document.getElementById('copy').addEventListener('click', function () {{
 START, END = "<!-- BRIEF:START -->", "<!-- BRIEF:END -->"
 
 
-def write_files(data: dict, root: Path) -> None:
+def write_files(data: dict, root: Path, morning: bool = False) -> None:
+    """Write the page and the data. The dated copies are the morning brief: later builds the same day leave them alone."""
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     for folder in ("data/history", "docs/archive"):
         (root / folder).mkdir(parents=True, exist_ok=True)
     markdown = to_markdown(data)
     (root / "brief.md").write_text(markdown, encoding="utf8")
     (root / "data" / "latest.json").write_text(json.dumps(data, indent=1), encoding="utf8")
-    (root / "data" / "history" / f"{data['date']}.json").write_text(json.dumps(data, indent=1), encoding="utf8")
-    (root / "docs" / "archive" / f"{data['date']}.html").write_text(to_html(data, repo=repo).replace('href="archive/', 'href="'), encoding="utf8")
+    dated = root / "data" / "history" / f"{data['date']}.json"
+    if morning or not dated.exists():
+        dated.write_text(json.dumps(data, indent=1), encoding="utf8")
+        (root / "docs" / "archive" / f"{data['date']}.html").write_text(to_html(data, repo=repo), encoding="utf8")
     days = sorted((p.stem for p in (root / "docs" / "archive").glob("*.html") if p.stem != data["date"]), reverse=True)
     (root / "docs" / "index.html").write_text(to_html(data, days, repo), encoding="utf8")
     readme = root / "README.md"
@@ -846,18 +862,23 @@ def send_email(data: dict) -> str:
 SLOTS = [(6, "morning"), (9, "midday"), (13, "close")]   # Pacific hours of the three scheduled builds
 
 
+def saved_slot(root: Path, date: str) -> str | None:
+    """The slot recorded by the last build, if that build was for the same date."""
+    try:
+        old = json.loads((root / "data" / "latest.json").read_text(encoding="utf8"))
+        return old.get("slot") if old.get("date") == date else None
+    except (OSError, ValueError):
+        return None
+
+
 def scheduled_slot(now: dt.datetime, root: Path) -> tuple[str | None, str]:
     """For scheduled runs: which of the day's builds is due, or None with the reason to skip."""
     local = now.astimezone(PACIFIC)
     due = [name for hour, name in SLOTS if local.hour >= hour]
     if not due or local.weekday() >= 5:
         return None, f"nothing is due at {clock(now.isoformat(), PACIFIC)}"
-    try:
-        old = json.loads((root / "data" / "latest.json").read_text(encoding="utf8"))
-        if old.get("date") == now.astimezone(EASTERN).date().isoformat() and old.get("slot") == due[-1]:
-            return None, f"the {due[-1]} build is already done"
-    except (OSError, ValueError):
-        pass
+    if saved_slot(root, now.astimezone(EASTERN).date().isoformat()) == due[-1]:
+        return None, f"the {due[-1]} build is already done"
     return due[-1], ""
 
 
@@ -866,7 +887,7 @@ def main(argv=None) -> int:
     ap.add_argument("--print", action="store_true", help="print the brief and write nothing")
     ap.add_argument("--check", action="store_true", help="also show which data sources answered")
     ap.add_argument("--scheduled", action="store_true", help="used by the schedule: build only when one of the day's three builds is due")
-    ap.add_argument("--email", action="store_true", help="also email the brief if SMTP_USER and SMTP_PASS are set")
+    ap.add_argument("--email", action="store_true", help="also email the brief if SMTP_USER and SMTP_PASS are set (scheduled runs: morning only)")
     ap.add_argument("--from-json", metavar="FILE", help="rebuild the brief from saved data without going online")
     args = ap.parse_args(argv)
     now = dt.datetime.now(dt.timezone.utc)
@@ -881,25 +902,26 @@ def main(argv=None) -> int:
                 Path(out).open("a").write("skip=true\n")
             return 0
     data = json.loads(Path(args.from_json).read_text(encoding="utf8")) if args.from_json else collect(now)
-    data["slot"] = slot
+    # A manual or push-triggered run has no slot of its own, so it keeps today's saved one.
+    data["slot"] = slot or saved_slot(ROOT, data["date"])
     if out:
         Path(out).open("a").write(f"slot={slot or 'manual'}\n")
 
     print(to_markdown(data))
     if args.check:
         print("\n".join(["", "Sources:"] + ["  " + line for line in data.get("log", [])]))
+
+    prices = [r["last"] for r in data["futures"] + data["indexes"] + data["semis"] + [data["vix"]]]
+    if all(v is None for v in prices):
+        print("No prices came back from any source, so nothing was saved or sent.", file=sys.stderr)
+        return 1
     if not args.print:
-        write_files(data, ROOT)
-    if args.email and (slot in (None, "morning")):
+        write_files(data, ROOT, morning=(slot == "morning"))
+    if args.email and (slot == "morning" or not args.scheduled):
         try:
             print(send_email(data))
         except Exception as err:
             print("email: failed,", err)
-
-    core = [f["last"] for f in data["futures"]] + [data["vix"]["last"]] + [r["last"] for r in data["rates"]]
-    if all(v is None for v in core):
-        print("No market data came back from any source.", file=sys.stderr)
-        return 1
     return 0
 
 

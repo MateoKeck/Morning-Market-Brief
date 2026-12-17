@@ -35,8 +35,9 @@ GitHub runs `brief.py` on a schedule (see `.github/workflows/brief.yml`). Nothin
 | About 6:05 am, weekdays | The morning brief is built before the 6:30 am open and posted as an issue in this repo, which is the daily notification |
 | About 9:05 am and 1:05 pm | The page is refreshed mid-session and after the close |
 
-Each build saves four things in the repo: the page (`docs/index.html`), a dated copy (`docs/archive/`),
-the brief as text (`brief.md`), and the raw numbers (`data/history/`), so there is a record of every morning.
+Each build updates the page (`docs/index.html`), the brief as text (`brief.md`) and the latest numbers
+(`data/latest.json`). The morning build also saves a dated copy of the page (`docs/archive/`) and of the numbers
+(`data/history/`), which later builds that day leave alone, so there is a record of every morning.
 
 ## Run it yourself
 

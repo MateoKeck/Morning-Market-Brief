@@ -35,7 +35,9 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           SCHEDULED: ${{ github.event_name == 'schedule' && '--scheduled' || '' }}
-        run: python brief.py --check --email $SCHEDULED
+          # Email on the scheduled morning build and on a manual run, never on a push.
+          EMAIL: ${{ github.event_name != 'push' && '--email' || '' }}
+        run: python brief.py --check $SCHEDULED $EMAIL
 
       - name: Save the brief in the repo
         if: steps.build.outputs.skip != 'true'
