@@ -9,18 +9,16 @@ permissions:
 
 jobs:
   tests:
-    name: Unit tests (Python ${{ matrix.python }})
+    name: Unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        python: ["3.9", "3.12"]   # the oldest version the README promises, and the one the schedule uses
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python }}
+          python-version: "3.12"
+      # The runner no longer offers Python 3.9, so one of the tests checks that the code
+      # stays within what Python 3.9 accepts.
       - name: Unit tests (no network)
         run: python -m unittest discover -s tests -v
 

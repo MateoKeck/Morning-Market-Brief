@@ -239,6 +239,33 @@ class Output(unittest.TestCase):
                 self.assertEqual(brief.main(["--from-json", str(path), "--print"]), 1)   # rates alone do not make a brief
 
 
+class Compatibility(unittest.TestCase):
+    """The README promises Python 3.9 or later. These keep the code inside what 3.9 accepts."""
+
+    SOURCE = (Path(__file__).resolve().parents[1] / "brief.py").read_text(encoding="utf8")
+
+    def test_syntax_is_valid_for_python_3_9(self):
+        import ast
+        ast.parse(self.SOURCE, feature_version=(3, 9))
+
+    @unittest.skipIf(sys.version_info < (3, 12), "older Pythons reject these forms by themselves")
+    def test_f_strings_avoid_forms_added_in_python_3_12(self):
+        import io, tokenize
+        stack, bad = [], []
+        for tok in tokenize.generate_tokens(io.StringIO(self.SOURCE).readline):
+            name = tokenize.tok_name[tok.type]
+            if name == "FSTRING_START":
+                quote = tok.string.lstrip("rRfFbB")
+                stack.append(None if quote in ('"""', "'''") else quote[:1])
+            elif name == "FSTRING_END":
+                stack.pop()
+            elif stack and name != "FSTRING_MIDDLE":
+                # inside a {...} expression: no backslash, and no string that reuses the outer quote
+                if "\\" in tok.string or (name == "STRING" and stack[-1] and tok.string.lstrip("rRbBuU")[:1] == stack[-1]):
+                    bad.append((tok.start[0], tok.string[:40]))
+        self.assertEqual(bad, [])
+
+
 class Schedule(unittest.TestCase):
     def test_three_builds_a_day(self):
         import tempfile

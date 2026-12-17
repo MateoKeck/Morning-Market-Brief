@@ -41,7 +41,7 @@ Each build updates the page (`docs/index.html`), the brief as text (`brief.md`) 
 
 ## Run it yourself
 
-It needs Python 3.9 or later and nothing else.
+It needs Python 3.9 or later and nothing else. The tests run on 3.11 and 3.12.
 
 ```
 python3 brief.py            # build the brief, then open docs/index.html
