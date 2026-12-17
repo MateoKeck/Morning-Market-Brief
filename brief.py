@@ -610,9 +610,14 @@ def gaps(data: dict) -> list[str]:
 
 
 def sources(data: dict) -> str:
+    """Where the numbers came from: the quote sources, plus the history sources behind the charts.
+    News outlets are not listed here because each headline already names its own."""
     rows = data["futures"] + data["indexes"] + data["cross"] + data["semis"] + data["rates"] + [data["vix"], data["sox"]]
     used = {r["source"] for r in rows if r["source"]}
-    used |= {h["source"] for h in data["stories"][:1] + data["headlines"][:1] if h.get("source")}
+    for line in data.get("log") or []:
+        hit = re.match(r"ok\s+(FRED|Nasdaq|Treasury\.gov)\b.*\((\d+)\)$", line)
+        if hit and int(hit.group(2)) > 0:
+            used.add(hit.group(1))
     return ", ".join(sorted(used)) or "none"
 
 
