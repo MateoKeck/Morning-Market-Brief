@@ -117,6 +117,10 @@ class Parsers(unittest.TestCase):
         self.assertEqual(brief.relevance("China property market slump deepens"), 0)                 # not a stock market
         self.assertEqual(brief.relevance("Give us shares, say striking workers"), 0)                # "us" is not "US"
         self.assertEqual(brief.relevance("US labor market cools"), 0)
+        self.assertEqual(brief.relevance("Stock futures rise before the jobs report"), 2)
+        self.assertEqual(brief.relevance("US stock futures slip"), 2)
+        self.assertEqual(brief.relevance("European stock futures fall"), 1)
+        self.assertEqual(brief.relevance("European stock futures fall after Wall Street slide"), 2)
 
     def test_equities_headline_reaches_the_top_stories(self):
         now = dt.datetime(2026, 12, 17, 14, 0, tzinfo=UTC)

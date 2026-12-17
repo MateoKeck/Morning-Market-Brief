@@ -89,7 +89,7 @@ TOP_SOURCE = re.compile(r"reuters|bloomberg|cnbc|wall street journal|wsj|barron|
 _US = r"(?-i:U\.?S\.?)"
 _PLACE = r"(asian?|europe(an)?|chin(a|ese)|japan(ese)?|india(n)?|hong kong|uk|british|german(y)?|korean?|emerging)"
 _EQUITY = r"(stocks?|shares|equities)"
-US_WORDS = re.compile(rf"\b(wall street|s&p(?! global)|nasdaq|dow|stock futures|{_US} markets?|{_US}( [\w-]+){{0,2}} {_EQUITY})\b", re.I)
+US_WORDS = re.compile(rf"\b(wall street|s&p(?! global)|nasdaq|dow|{_US} markets?|{_US}( [\w-]+){{0,2}} {_EQUITY})\b", re.I)
 ABROAD_WORDS = re.compile(rf"\b{_PLACE}('s)? markets?\b|\b{_PLACE}('s)?( [\w-]+){{0,2}} {_EQUITY}\b|"
                           rf"\b({_EQUITY}|markets?) (in|across) {_PLACE}\b", re.I)
 STOCK_WORDS = re.compile(r"\b(stocks?|equities)\b", re.I)
