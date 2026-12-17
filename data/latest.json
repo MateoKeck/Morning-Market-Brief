@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-17T08:37:55.823761+00:00",
+ "generated": "2026-12-17T08:40:05.787297+00:00",
  "date": "2026-12-17",
  "session": "Overnight",
  "futures": [
   {
    "name": "S&P 500 futures",
    "symbol": "ES=F",
-   "last": 7091.0,
+   "last": 7093.25,
    "prev": 7032.75,
-   "pct": 0.83,
-   "change": 58.25,
+   "pct": 0.86,
+   "change": 60.5,
    "time": null,
    "closes": [],
    "extended": null,
@@ -18,10 +18,10 @@
   {
    "name": "Nasdaq 100 futures",
    "symbol": "NQ=F",
-   "last": 26863.25,
+   "last": 26883.75,
    "prev": 26520.25,
-   "pct": 1.29,
-   "change": 343.0,
+   "pct": 1.37,
+   "change": 363.5,
    "time": null,
    "closes": [],
    "extended": null,
@@ -30,10 +30,10 @@
   {
    "name": "Dow futures",
    "symbol": "YM=F",
-   "last": 48526.0,
+   "last": 48533.0,
    "prev": 48319.0,
-   "pct": 0.43,
-   "change": 207.0,
+   "pct": 0.44,
+   "change": 214.0,
    "time": null,
    "closes": [],
    "extended": null,
@@ -160,10 +160,10 @@
   {
    "name": "US dollar index",
    "symbol": "DX-Y.NYB",
-   "last": 106.338,
-   "prev": 106.618,
+   "last": 106.337,
+   "prev": 106.61800000000001,
    "pct": -0.26,
-   "change": -0.28,
+   "change": -0.281,
    "time": null,
    "closes": [],
    "extended": null,
@@ -184,10 +184,10 @@
   {
    "name": "Gold",
    "symbol": "GC=F",
-   "last": 3691.1,
+   "last": 3691.2,
    "prev": 3638.7999999999997,
    "pct": 1.44,
-   "change": 52.3,
+   "change": 52.4,
    "time": null,
    "closes": [],
    "extended": null,
@@ -196,10 +196,10 @@
   {
    "name": "Bitcoin",
    "symbol": "BTC-USD",
-   "last": 45142.07,
+   "last": 45133.69,
    "prev": 43766.71,
-   "pct": 3.14,
-   "change": 1375.36,
+   "pct": 3.12,
+   "change": 1366.98,
    "time": null,
    "closes": [],
    "extended": null,
@@ -209,10 +209,10 @@
  "vix": {
   "name": "VIX",
   "symbol": "^VIX",
-  "last": 22.5,
+  "last": 22.48,
   "prev": 23.77,
-  "pct": -5.34,
-  "change": -1.27,
+  "pct": -5.43,
+  "change": -1.29,
   "time": null,
   "closes": [
    25.46,
@@ -236,7 +236,7 @@
    23.25,
    24.61,
    25.4,
-   22.5
+   22.48
   ],
   "extended": null,
   "source": "CNBC"
@@ -287,8 +287,8 @@
     123.28
    ],
    "extended": {
-    "price": 128.08,
-    "pct": 3.89,
+    "price": 128.34,
+    "pct": 4.1,
     "label": "pre-market",
     "time": null
    },
@@ -327,8 +327,8 @@
     454.45
    ],
    "extended": {
-    "price": 465.3,
-    "pct": 2.39,
+    "price": 465.6,
+    "pct": 2.45,
     "label": "pre-market",
     "time": null
    },
@@ -367,8 +367,8 @@
     333.4
    ],
    "extended": {
-    "price": 341.15,
-    "pct": 2.32,
+    "price": 341.5,
+    "pct": 2.43,
     "label": "pre-market",
     "time": null
    },
@@ -407,8 +407,8 @@
     53.65
    ],
    "extended": {
-    "price": 54.76,
-    "pct": 2.07,
+    "price": 54.78,
+    "pct": 2.11,
     "label": "pre-market",
     "time": null
    },
@@ -643,7 +643,7 @@
    "title": "Nvidia is better off keeping Jensen Huang as CEO, Dan Ives says",
    "source": "CNBC",
    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZlJ4cEdTME52LVJLWkp3RnBraGxGYVdFVG1kSWNCU015OHc4cTIxaHFRYk5EQU1WUmNLbk9JUGJ1cEI1dUNTTkVod1lYY3ZDc2ZCWjFZNnpRZFNGS1puU3RHQmItNXA0OTFNc1VjZWE4SVBJeUxhM29zdHphSjFXZk8yMkdGcmpnTmlWUUNZTW0xRW1HbzVxc1owMXY2djdZc0s5R1VMOXA?oc=5",
-   "time": "2026-12-17T02:25:01+00:00",
+   "time": "2026-12-17T02:09:58+00:00",
    "top": true
   }
  ],
@@ -706,12 +706,12 @@
   "ok    FRED DJIA history (32)",
   "ok    FRED VIX history (32)",
   "ok    Treasury.gov 2026 (240)",
-  "ok    Top stories feeds.content.dowjones.io (14)",
+  "ok    Top stories feeds.content.dowjones.io (13)",
   "ok    Top stories feeds.content.dowjones.io (0)",
   "ok    Top stories www.cnbc.com (11)",
   "ok    Top stories www.cnbc.com (2)",
-  "ok    Top stories news.google.com (37)",
-  "ok    Chip news news.google.com (98)",
+  "ok    Top stories news.google.com (36)",
+  "ok    Chip news news.google.com (97)",
   "ok    Chip news news.google.com (69)",
   "FAIL  Chip news feeds.finance.yahoo.com: HTTPError: HTTP Error 429: Too Many Requests",
   "ok    Nasdaq earnings (7)"
