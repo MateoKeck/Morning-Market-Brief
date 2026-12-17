@@ -3,6 +3,7 @@ import datetime as dt
 import json
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -109,6 +110,27 @@ class Parsers(unittest.TestCase):
         self.assertEqual(brief.relevance("Asian stocks mixed as investors weigh tech deals"), 1)    # another market: below US stories
         self.assertEqual(brief.relevance("European shares slip before the ECB"), 1)
         self.assertEqual(brief.relevance("Asian shares advance after Wall Street rallies"), 2)      # names the US market too
+        self.assertEqual(brief.relevance("U.S. technology stocks slide as China tightens chip restrictions"), 2)
+        self.assertEqual(brief.relevance("Stocks slide as China tightens chip restrictions"), 2)    # China is the news, not the market
+        self.assertEqual(brief.relevance("Stocks in Europe open lower"), 1)
+        self.assertEqual(brief.relevance("Emerging market stocks post best week since June"), 1)
+        self.assertEqual(brief.relevance("China property market slump deepens"), 0)                 # not a stock market
+        self.assertEqual(brief.relevance("Give us shares, say striking workers"), 0)                # "us" is not "US"
+        self.assertEqual(brief.relevance("US labor market cools"), 0)
+
+    def test_equities_headline_reaches_the_top_stories(self):
+        now = dt.datetime(2026, 12, 17, 14, 0, tzinfo=UTC)
+        feed = """<rss><channel>
+          <item><title>US equities extend gains - Reuters</title><link>https://example.com/eq</link>
+                <pubDate>Thu, 17 Dec 2026 12:30:00 GMT</pubDate><source>Reuters</source></item>
+          <item><title>Oil climbs as inflation worries build - Reuters</title><link>https://example.com/oil</link>
+                <pubDate>Thu, 17 Dec 2026 13:30:00 GMT</pubDate><source>Reuters</source></item>
+        </channel></rss>"""
+        items = brief.parse_rss(feed, now, words=brief.MARKET_WORDS)
+        self.assertIn("US equities extend gains", [i["title"] for i in items])
+        with mock.patch.object(brief, "fetch", return_value=feed):
+            picked = brief.pick_news(["https://example.com/feed"], "Top stories", now, [], brief.MARKET_WORDS, 5, 18, set(), rank=brief.relevance)
+        self.assertEqual(picked[0]["title"], "US equities extend gains")                            # older, but about US stocks
 
     def test_treasury(self):
         rows = brief.parse_treasury('Date,"1 Mo","2 Yr","10 Yr","30 Yr"\n12/15/2026,4.60,4.69,4.84,5.24\n12/16/2026,4.61,4.71,4.90,5.30\n')

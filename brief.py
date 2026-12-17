@@ -72,7 +72,7 @@ CURVE = [("3M", "3 Mo"), ("1Y", "1 Yr"), ("2Y", "2 Yr"), ("5Y", "5 Yr"), ("10Y",
 CHIP_WORDS = ["nvidia", "amd", "advanced micro", "tsmc", "taiwan semi", "intel", "broadcom", "qualcomm",
               "semiconductor", "chipmaker", "chip stock", "chips", "micron", "asml", "foundry"]
 MARKET_WORDS = ["stock", "wall street", "s&p", "nasdaq", "dow", "futures", "fed", "treasury", "yield", "inflation", "rate",
-                "earnings", "market", "shares", "bond", "oil", "dollar", "tariff", "jobs", "economy", "rally", "selloff", "investors"]
+                "earnings", "market", "shares", "equities", "bond", "oil", "dollar", "tariff", "jobs", "economy", "rally", "selloff", "investors"]
 SKIP_TITLE = re.compile(r"^(i|my|we|our|should i|can i|how i)\b|should you buy|could be worth|history suggests|prediction|"
                         r"millionaire|jim cramer|\b(ftse|sensex|nifty|asx|tsx|dax)\b|\bstocks? to (buy|watch|sell)\b|\$\d[\d,]* investment|here.s (why|how)|affair", re.I)
 SKIP_SOURCE = re.compile(r"motley fool|benzinga|insider monkey|24/7 wall|zacks|tipranks|seeking alpha|investorplace|marketbeat|"
@@ -83,11 +83,16 @@ TOP_SOURCE = re.compile(r"reuters|bloomberg|cnbc|wall street journal|wsj|barron|
 # Ranking the top stories. A story about the US stock market scores 2. A macro story (the Fed, yields, inflation,
 # earnings) or a story about another country's stock market scores 1. Anything else scores 0.
 # Whole words only, so "Fed:" and "Fed's" count and "FedEx" does not. "S&P Global" is the company, not the index.
+# "US" must be in capitals, so "tell us which stocks" does not count. A place name marks an overseas story only when
+# it describes the market ("Asian stocks", "stocks in Europe"), not when it is the news ("stocks slide as China ...").
 # This is a keyword ranking, so it orders the five stories shown; it does not decide which stories qualify.
-US_WORDS = re.compile(r"\b(wall street|s&p(?! global)|nasdaq|dow|u\.?s\.? (stocks?|shares|equities|markets?)|stock futures)\b", re.I)
+_US = r"(?-i:U\.?S\.?)"
+_PLACE = r"(asian?|europe(an)?|chin(a|ese)|japan(ese)?|india(n)?|hong kong|uk|british|german(y)?|korean?|emerging)"
+_EQUITY = r"(stocks?|shares|equities)"
+US_WORDS = re.compile(rf"\b(wall street|s&p(?! global)|nasdaq|dow|stock futures|{_US} markets?|{_US}( [\w-]+){{0,2}} {_EQUITY})\b", re.I)
+ABROAD_WORDS = re.compile(rf"\b{_PLACE}('s)? markets?\b|\b{_PLACE}('s)?( [\w-]+){{0,2}} {_EQUITY}\b|"
+                          rf"\b({_EQUITY}|markets?) (in|across) {_PLACE}\b", re.I)
 STOCK_WORDS = re.compile(r"\b(stocks?|equities)\b", re.I)
-ABROAD_WORDS = re.compile(r"\b(asian?|europe(an)?|chin(a|ese)|japan(ese)?|india(n)?|hong kong|uk|british|german(y)?|korean?|emerging)\b", re.I)
-ABROAD_MARKET = re.compile(r"\b(stocks?|shares|equities|markets?)\b", re.I)
 MACRO_WORDS = re.compile(r"\b(fed|treasury|yields?|inflation|earnings)\b", re.I)
 GOOGLE = "https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
 STORY_FEEDS = ["https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
@@ -385,7 +390,7 @@ def relevance(title: str) -> int:
     """2 for a headline about the US stock market, 1 for a macro or overseas-market story, 0 for anything else."""
     if US_WORDS.search(title):
         return 2
-    if ABROAD_WORDS.search(title) and ABROAD_MARKET.search(title):
+    if ABROAD_WORDS.search(title):
         return 1
     if STOCK_WORDS.search(title):
         return 2
