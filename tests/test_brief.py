@@ -102,6 +102,13 @@ class Parsers(unittest.TestCase):
         self.assertEqual(brief.relevance("Oil investors rally as prices rise"), 0)                  # generic words do not count
         self.assertEqual(brief.relevance("ExxonMobil invests $14.5 billion in Papua New Guinea"), 0)
         self.assertEqual(brief.relevance("FedEx shares fall"), 0)                                   # "FedEx" is not the Fed
+        self.assertEqual(brief.relevance("Buffett shares his outlook"), 0)                          # "shares" as a verb
+        self.assertEqual(brief.relevance("US shares fall as Treasury yields rise"), 2)
+        self.assertEqual(brief.relevance("S&P 500 closes at a record"), 2)
+        self.assertEqual(brief.relevance("S&P Global downgrades France's credit rating"), 0)        # the company, not the index
+        self.assertEqual(brief.relevance("Asian stocks mixed as investors weigh tech deals"), 1)    # another market: below US stories
+        self.assertEqual(brief.relevance("European shares slip before the ECB"), 1)
+        self.assertEqual(brief.relevance("Asian shares advance after Wall Street rallies"), 2)      # names the US market too
 
     def test_treasury(self):
         rows = brief.parse_treasury('Date,"1 Mo","2 Yr","10 Yr","30 Yr"\n12/15/2026,4.60,4.69,4.84,5.24\n12/16/2026,4.61,4.71,4.90,5.30\n')

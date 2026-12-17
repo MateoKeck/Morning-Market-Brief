@@ -80,10 +80,14 @@ SKIP_SOURCE = re.compile(r"motley fool|benzinga|insider monkey|24/7 wall|zacks|t
 TOP_SOURCE = re.compile(r"reuters|bloomberg|cnbc|wall street journal|wsj|barron|financial times|marketwatch|associated press|ap news|"
                         r"nikkei|new york times|investor.s business daily|axios|the information|fortune|techcrunch|the verge|digitimes|"
                         r"ee times|tom.s hardware|ars technica|south china morning post|semafor|yahoo finance|the economist", re.I)
-# Ranking the top stories. A story that names the US stock market itself scores 2. A story with only a macro term
-# (the Fed, yields, inflation, earnings) scores 1, so an oil or currency story never goes ahead of a stock story.
-# Whole words only, so "Fed:" and "Fed's" count and "FedEx" does not.
-STOCK_WORDS = re.compile(r"\b(stocks?|wall street|s&p|nasdaq|dow|u\.?s\.? markets?|stock futures)\b", re.I)
+# Ranking the top stories. A story about the US stock market scores 2. A macro story (the Fed, yields, inflation,
+# earnings) or a story about another country's stock market scores 1. Anything else scores 0.
+# Whole words only, so "Fed:" and "Fed's" count and "FedEx" does not. "S&P Global" is the company, not the index.
+# This is a keyword ranking, so it orders the five stories shown; it does not decide which stories qualify.
+US_WORDS = re.compile(r"\b(wall street|s&p(?! global)|nasdaq|dow|u\.?s\.? (stocks?|shares|equities|markets?)|stock futures)\b", re.I)
+STOCK_WORDS = re.compile(r"\b(stocks?|equities)\b", re.I)
+ABROAD_WORDS = re.compile(r"\b(asian?|europe(an)?|chin(a|ese)|japan(ese)?|india(n)?|hong kong|uk|british|german(y)?|korean?|emerging)\b", re.I)
+ABROAD_MARKET = re.compile(r"\b(stocks?|shares|equities|markets?)\b", re.I)
 MACRO_WORDS = re.compile(r"\b(fed|treasury|yields?|inflation|earnings)\b", re.I)
 GOOGLE = "https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
 STORY_FEEDS = ["https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
@@ -378,8 +382,14 @@ def same_story(a: str, b: str) -> bool:
 
 
 def relevance(title: str) -> int:
-    """2 for a headline about the US stock market, 1 for a macro story, 0 for anything else."""
-    return 2 if STOCK_WORDS.search(title) else 1 if MACRO_WORDS.search(title) else 0
+    """2 for a headline about the US stock market, 1 for a macro or overseas-market story, 0 for anything else."""
+    if US_WORDS.search(title):
+        return 2
+    if ABROAD_WORDS.search(title) and ABROAD_MARKET.search(title):
+        return 1
+    if STOCK_WORDS.search(title):
+        return 2
+    return 1 if MACRO_WORDS.search(title) else 0
 
 
 def pick_news(feeds: list[str], label: str, now: dt.datetime, log: list, words: list[str], limit: int, hours: int, skip: set,
