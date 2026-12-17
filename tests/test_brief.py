@@ -225,6 +225,27 @@ class Rendering(unittest.TestCase):
         self.assertTrue(note.startswith("Morning brief, Thursday, December 17, 2026"))
         self.assertIn("Top story: Stocks rebound", note)
 
+    def test_market_hours_wording(self):
+        data = sample()
+        data["session"] = "Market open"
+        for s in data["semis"]:
+            s["extended"] = None                                         # collect() drops stale pre-market quotes after the open
+        points = " ".join(brief.talking_points(data))
+        self.assertIn("Stocks are higher today: S&P 500", points)
+        self.assertNotIn("Futures point", points)
+        self.assertNotIn("pre-market", points)
+        self.assertIn("the biggest move today is", points)
+        page, note = brief.to_html(data), brief.to_markdown(data)
+        self.assertNotIn("<th>Latest</th>", page)
+        self.assertNotIn("pre-market or after-hours move", page)
+        self.assertNotIn("Pre-market or after hours", note)
+        data["session"] = "After the close"
+        self.assertIn("Stocks closed higher: S&P 500", " ".join(brief.talking_points(data)))
+        before = sample()                                                # before the open nothing changes
+        self.assertIn("Futures point to", " ".join(brief.talking_points(before)))
+        self.assertIn("<th>Latest</th>", brief.to_html(before))
+        self.assertIn("Pre-market or after hours", brief.to_markdown(before))
+
     def test_source_line_names_data_sources_not_news_outlets(self):
         data = sample()
         data["log"] = ["ok    CNBC quotes (23)", "FAIL  Yahoo history: HTTPError", "ok    Nasdaq history NVDA (22)", "ok    Nasdaq earnings (0)",

@@ -437,6 +437,9 @@ def collect(now: dt.datetime) -> dict:
     cross = keep([quote(n, y, c, cnbc, log) for n, y, c in CROSS])
     vix, sox = quote(*VIX, cnbc, log), quote(*SOX, cnbc, log)
     semis = [quote(n, t, t, cnbc, log, extended=True) for n, t in SEMIS]
+    if session(now) == "Market open":          # the sources keep the last pre-market trade all day; it is stale after 9:30 am ET
+        for row in semis:
+            row["extended"] = None
 
     # One-month history for the small charts: one Yahoo call for everything, then Nasdaq and FRED as backups
     need = [r for r in futures + indexes + cross + semis + [vix, sox] if r["last"] is not None and len(r["closes"]) < 3]
@@ -553,11 +556,18 @@ def clock(iso_or_epoch, zone=EASTERN) -> str:
 def talking_points(data: dict) -> list[str]:
     """Plain sentences a person could say out loud."""
     points = []
+    trading = data.get("session") in ("Market open", "After the close")      # today's session has started
     fut = [f for f in data["futures"] if f["pct"] is not None]
-    if fut:
+    idx = [i for i in data["indexes"] if i["pct"] is not None]
+    if trading and idx:
+        lead = idx[0]["pct"]
+        direction = "little changed" if abs(lead) < 0.15 else ("higher" if lead > 0 else "lower")
+        start = f"Stocks are {direction} today" if data["session"] == "Market open" else f"Stocks closed {direction}"
+        points.append(f"{start}: " + ", ".join(f"{i['name']} {signed(i['pct'])}" for i in idx[:2]) + ".")
+    elif fut:
         lead = fut[0]["pct"]
         direction = "a flat open" if abs(lead) < 0.15 else ("a higher open" if lead > 0 else "a lower open")
-        if data.get("session") in ("Market open", "After the close"):
+        if trading:
             direction = "little change" if abs(lead) < 0.15 else ("gains" if lead > 0 else "losses")
         points.append(f"Futures point to {direction}: " + ", ".join(f"{f['name']} {signed(f['pct'])}" for f in fut[:2]) + ".")
     rates = {r["short"]: r for r in data["rates"] if r["last"] is not None}
@@ -574,7 +584,7 @@ def talking_points(data: dict) -> list[str]:
         points.append(f"The VIX is {vix['last']:.1f}, which is {vix_read(vix['last'])}.")
     sox, spx = data["sox"], next((i for i in data["indexes"] if i["symbol"] == "^GSPC"), None)
     if sox["pct"] is not None and spx and spx["pct"] is not None:
-        when = "today" if data.get("session") in ("Market open", "After the close") else "in the last session"
+        when = "today" if trading else "in the last session"
         points.append(f"The semiconductor index moved {signed(sox['pct'])} {when}, against {signed(spx['pct'])} for the S&P 500.")
     semis = [s for s in data["semis"] if s["last"] is not None]
     moves = [(s["extended"]["pct"], s["name"], s["extended"]["label"]) for s in semis if s["extended"]]
@@ -583,7 +593,7 @@ def talking_points(data: dict) -> list[str]:
         points.append(f"In semiconductors, the biggest {label} move is {name} at {signed(pct)}.")
     elif any(s["pct"] is not None for s in semis):
         best = max((s for s in semis if s["pct"] is not None), key=lambda s: abs(s["pct"]))
-        points.append(f"In semiconductors, the biggest move in the latest session is {best['name']} at {signed(best['pct'])}.")
+        points.append(f"In semiconductors, the biggest move {'today' if trading else 'in the latest session'} is {best['name']} at {signed(best['pct'])}.")
     if data.get("earnings"):
         chips = [e for e in data["earnings"] if e["symbol"] in CHIP_TICKERS]
         rest = [e["name"] or e["symbol"] for e in data["earnings"] if e["symbol"] not in CHIP_TICKERS][:3]
@@ -650,10 +660,12 @@ def to_markdown(data: dict) -> str:
     out += ["", "## Volatility", f"VIX: **{vix['last']:.2f}** ({signed(vix['pct'])}). That is {vix_read(vix['last'])}."
             if vix["last"] is not None else "VIX: n/a"]
     out += table("Dollar, oil, gold, bitcoin", data["cross"])
-    out += ["", "## Semiconductors", f"| Company | Ticker | Last | {day_label(data)} | Pre-market or after hours |", "| --- | --- | ---: | ---: | --- |"]
+    has_ext = any(s["extended"] for s in data["semis"])
+    out += ["", "## Semiconductors", f"| Company | Ticker | Last | {day_label(data)} |" + (" Pre-market or after hours |" if has_ext else ""),
+            "| --- | --- | ---: | ---: |" + (" --- |" if has_ext else "")]
     for s in data["semis"]:
         ext = f"{price(s['extended']['price'])} ({signed(s['extended']['pct'])}, {s['extended']['label']})" if s["extended"] else ""
-        out.append(f"| {s['name']} | {s['symbol']} | {price(s['last'])} | {signed(s['pct'])} | {ext} |")
+        out.append(f"| {s['name']} | {s['symbol']} | {price(s['last'])} | {signed(s['pct'])} |" + (f" {ext} |" if has_ext else ""))
     if data["sox"]["last"] is not None:
         out.append(f"\n{data['sox']['name']}: {price(data['sox']['last'])} ({signed(data['sox']['pct'])})")
     if data["earnings"]:
@@ -808,9 +820,12 @@ def to_html(data: dict, archive: list[str] | None = None, repo: str = "") -> str
     else:
         vix_block = "<p>n/a</p>"
     semis = ""
+    has_ext = any(s["extended"] for s in data["semis"])
+    ext_head = "<th>Latest</th>" if has_ext else ""
+    ext_note = "<p class=\"note\">Latest is the newest pre-market or after-hours move.</p>" if has_ext else ""
     for s in data["semis"]:
         ext = (f"<td{tone(s['extended']['pct'])}>{signed(s['extended']['pct'])}<span class=\"tk lab\">{e(s['extended']['label'])}</span></td>"
-               if s["extended"] else "<td></td>")
+               if s["extended"] else "<td></td>") if has_ext else ""
         semis += (f"<tr><td>{e(s['name'])}<span class=\"tk\">{e(s['symbol'])}</span></td><td>{price(s['last'])}</td>"
                   f"<td{tone(s['pct'])}>{signed(s['pct'])}</td>{ext}<td class=\"hide-s\">{spark(s['closes'])}</td></tr>")
     sox_line = (f"<p class=\"note\">{e(sox['name'])}: {price(sox['last'])} <span{tone(sox['pct'])}>{signed(sox['pct'])}</span> {spark(sox['closes'])}</p>"
@@ -844,7 +859,7 @@ def to_html(data: dict, archive: list[str] | None = None, repo: str = "") -> str
 <section><h2>Treasury yields</h2><table><tr><th>Maturity</th><th>Yield</th><th>Change</th><th class="hide-s">As of</th></tr>{rates}</table>{spread}{curve_chart(data.get('curve'))}</section>
 <section><h2>Volatility: the VIX</h2>{vix_block}
 <h2 style="margin-top:18px">Dollar, oil, gold, bitcoin</h2><table><tr><th></th><th>Last</th><th class="hide-s">Change</th><th>%</th></tr>{rows_html(data['cross'])}</table></section>
-<section class="wide"><h2>Semiconductors<small>the watchlist</small></h2><table><tr><th>Company</th><th>Last</th><th>{day_label(data)}</th><th>Latest</th><th class="hide-s">One month</th></tr>{semis}</table><p class="note">Latest is the newest pre-market or after-hours move.</p>{sox_line}</section>
+<section class="wide"><h2>Semiconductors<small>the watchlist</small></h2><table><tr><th>Company</th><th>Last</th><th>{day_label(data)}</th>{ext_head}<th class="hide-s">One month</th></tr>{semis}</table>{ext_note}{sox_line}</section>
 {earnings}
 <section><h2>Top stories</h2><ul class="news">{news(data['stories'])}</ul></section>
 <section><h2>Semiconductor headlines</h2><ul class="news">{news(data['headlines'])}</ul></section>
