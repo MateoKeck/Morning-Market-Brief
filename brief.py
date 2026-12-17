@@ -71,7 +71,7 @@ CHIP_WORDS = ["nvidia", "amd", "advanced micro", "tsmc", "taiwan semi", "intel",
 MARKET_WORDS = ["stock", "wall street", "s&p", "nasdaq", "dow", "futures", "fed", "treasury", "yield", "inflation", "rate",
                 "earnings", "market", "shares", "bond", "oil", "dollar", "tariff", "jobs", "economy", "rally", "selloff", "investors"]
 SKIP_TITLE = re.compile(r"^(i|my|we|our|should i|can i|how i)\b|should you buy|could be worth|history suggests|prediction|"
-                        r"millionaire|jim cramer|\\b(ftse|sensex|nifty|asx|tsx|dax)\\b|\bstocks? to (buy|watch|sell)\b|\$\d[\d,]* investment|here.s (why|how)|affair", re.I)
+                        r"millionaire|jim cramer|\b(ftse|sensex|nifty|asx|tsx|dax)\b|\bstocks? to (buy|watch|sell)\b|\$\d[\d,]* investment|here.s (why|how)|affair", re.I)
 SKIP_SOURCE = re.compile(r"motley fool|benzinga|insider monkey|24/7 wall|zacks|tipranks|seeking alpha|investorplace|marketbeat|"
                          r"simply wall|gurufocus|stocktwits|thestreet|investing\.com|finbold|ad hoc news", re.I)
 TOP_SOURCE = re.compile(r"reuters|bloomberg|cnbc|wall street journal|wsj|barron|financial times|marketwatch|associated press|ap news|"
