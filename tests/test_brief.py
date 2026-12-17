@@ -1,0 +1,193 @@
+"""Offline tests: every parser and the rendering, with no network."""
+import datetime as dt
+import json
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import brief
+
+UTC = dt.timezone.utc
+
+
+def epoch(y, m, d, hh, mm):   # a US Eastern wall-clock time as epoch seconds
+    return int(dt.datetime(y, m, d, hh, mm, tzinfo=brief.EASTERN).timestamp())
+
+
+def chart(meta, stamps, closes):
+    return json.dumps({"chart": {"result": [{"meta": meta, "timestamp": stamps,
+                                             "indicators": {"quote": [{"close": closes}]}}], "error": None}})
+
+
+class Parsers(unittest.TestCase):
+    def test_yahoo_daily_with_todays_bar(self):
+        got = brief.parse_yahoo_daily(chart(
+            {"regularMarketPrice": 7003.25, "regularMarketTime": epoch(2026, 12, 17, 9, 5), "exchangeTimezoneName": "America/New_York"},
+            [epoch(2026, 12, 15, 17, 0), epoch(2026, 12, 16, 17, 0), epoch(2026, 12, 17, 9, 5)], [6900.0, 6980.5, 7003.25]))
+        self.assertEqual((got["last"], got["prev"]), (7003.25, 6980.5))
+
+    def test_yahoo_daily_without_todays_bar(self):
+        got = brief.parse_yahoo_daily(chart(
+            {"regularMarketPrice": 23.1, "regularMarketTime": epoch(2026, 12, 17, 9, 5), "exchangeTimezoneName": "America/New_York"},
+            [epoch(2026, 12, 15, 16, 15), epoch(2026, 12, 16, 16, 15)], [25.4, None]))
+        self.assertEqual((got["last"], got["prev"]), (23.1, 25.4))
+
+    def test_yahoo_daily_needs_a_price(self):
+        with self.assertRaises(ValueError):
+            brief.parse_yahoo_daily(chart({}, [], []))
+
+    def test_yahoo_extended_pre_market(self):
+        got = brief.parse_yahoo_extended(chart(
+            {"regularMarketPrice": 200.0, "regularMarketTime": epoch(2026, 12, 16, 16, 0), "exchangeTimezoneName": "America/New_York"},
+            [epoch(2026, 12, 17, 8, 55), epoch(2026, 12, 17, 9, 0)], [203.0, 204.0]))
+        self.assertEqual(got["label"], "pre-market")
+        self.assertAlmostEqual(got["pct"], 2.0)
+
+    def test_yahoo_extended_after_hours_and_none(self):
+        meta = {"regularMarketPrice": 100.0, "regularMarketTime": epoch(2026, 12, 16, 16, 0), "exchangeTimezoneName": "America/New_York"}
+        self.assertEqual(brief.parse_yahoo_extended(chart(meta, [epoch(2026, 12, 16, 18, 0)], [99.0]))["label"], "after hours")
+        self.assertIsNone(brief.parse_yahoo_extended(chart(meta, [epoch(2026, 12, 16, 16, 0)], [100.0])))
+
+    def test_cnbc(self):
+        got = brief.parse_cnbc(json.dumps({"FormattedQuoteResult": {"FormattedQuote": [
+            {"symbol": "US10Y", "last": "4.895%", "change": "+0.056", "previous_day_closing": "4.839%"},
+            {"symbol": "NVDA", "last": "1,180.50", "change": "-5.50", "ExtendedMktQuote": {"type": "PRE_MKT", "last": "1,190.00", "change_pct": "+0.80%"}},
+            {"symbol": "BAD"}]}}))
+        self.assertEqual(got["US10Y"]["last"], 4.895)
+        self.assertAlmostEqual(got["NVDA"]["prev"], 1186.0)
+        self.assertEqual(got["NVDA"]["extended"]["label"], "pre-market")
+        self.assertNotIn("BAD", got)
+
+    def test_treasury(self):
+        rows = brief.parse_treasury('Date,"1 Mo","2 Yr","10 Yr","30 Yr"\n12/15/2026,4.60,4.69,4.84,5.24\n12/16/2026,4.61,4.71,4.90,5.30\n')
+        self.assertEqual(rows[0][0], dt.date(2026, 12, 16))
+        self.assertEqual(rows[0][1]["10 Yr"], 4.90)
+
+    def test_fred(self):
+        rows = brief.parse_fred("observation_date,DGS10\n2026-12-14,4.85\n2026-12-15,.\n2026-12-16,4.90\n")
+        self.assertEqual(rows[0], (dt.date(2026, 12, 16), 4.90))
+        self.assertEqual(len(rows), 2)
+
+    def test_rss(self):
+        now = dt.datetime(2026, 12, 17, 14, 0, tzinfo=UTC)
+        feed = """<rss><channel>
+          <item><title>Nvidia climbs as chip rally builds - Reuters</title><link>https://example.com/a</link>
+                <pubDate>Thu, 17 Dec 2026 12:30:00 GMT</pubDate><source url="https://reuters.com">Reuters</source></item>
+          <item><title>Nvidia climbs as chip rally builds - Reuters</title><link>https://example.com/dup</link>
+                <pubDate>Thu, 17 Dec 2026 12:31:00 GMT</pubDate><source>Reuters</source></item>
+          <item><title>Local bakery wins award</title><link>https://example.com/b</link><pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate></item>
+          <item><title>Intel outlook, a week ago</title><link>https://example.com/c</link><pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate></item>
+        </channel></rss>"""
+        items = brief.parse_rss(feed, now, words=brief.CHIP_WORDS)
+        self.assertEqual([i["title"] for i in items], ["Nvidia climbs as chip rally builds"])
+        self.assertEqual(items[0]["source"], "Reuters")
+        self.assertEqual(len(brief.parse_rss(feed, now)), 2)   # no topic filter: the recent off-topic item stays, the old one goes
+
+    def test_num(self):
+        self.assertEqual(brief.num("+1,234.50%"), 1234.5)
+        self.assertEqual(brief.num("UNCH"), 0.0)
+        self.assertIsNone(brief.num("n/a"))
+
+
+def sample():
+    def q(name, sym, last, prev, ext=None, closes=None):
+        return {"name": name, "symbol": sym, "last": last, "prev": prev, "change": last - prev, "pct": (last / prev - 1) * 100,
+                "time": None, "closes": closes or [prev * 0.97, prev * 0.99, prev, last], "extended": ext, "source": "Yahoo Finance"}
+    empty = {"name": "Russell 2000 futures", "symbol": "RTY=F", "last": None, "prev": None, "change": None, "pct": None,
+             "time": None, "closes": [], "extended": None, "source": None}
+    rate = lambda name, short, last, prev, live=True, asof=None, src="CNBC": {
+        "name": name, "short": short, "last": last, "prev": prev, "bp": round((last - prev) * 100, 1), "live": live, "asof": asof, "source": src}
+    return {"generated": "2026-12-17T14:05:00+00:00", "date": "2026-12-17", "session": "Pre-market", "slot": "morning",
+            "futures": [q("S&P 500 futures", "ES=F", 7010.0, 6980.0), q("Nasdaq 100 futures", "NQ=F", 25500.0, 25350.0),
+                        q("Dow futures", "YM=F", 48000.0, 47950.0), empty],
+            "indexes": [q("S&P 500", "^GSPC", 6974.08, 6893.46), q("Nasdaq Composite", "^IXIC", 23448.5, 23106.43),
+                        q("Dow Industrials", "^DJI", 47916.42, 47713.51), q("Russell 2000", "^RUT", 2606.77, 2585.55)],
+            "cross": [q("US dollar index", "DX-Y.NYB", 105.9, 105.97), q("Crude oil (WTI)", "CL=F", 71.2, 70.1),
+                      q("Gold", "GC=F", 3678.4, 3740.9), q("Bitcoin", "BTC-USD", 91250.0, 93100.0)],
+            "vix": q("VIX", "^VIX", 23.77, 25.4), "sox": q("PHLX Semiconductor index", "^SOX", 6100.0, 5950.0),
+            "semis": [q("NVIDIA", "NVDA", 180.0, 176.0, {"price": 182.0, "pct": 1.11, "label": "pre-market", "time": None}),
+                      q("AMD", "AMD", 240.0, 219.6), q("TSMC", "TSM", 301.0, 296.5), q("Intel", "INTC", 38.2, 38.9),
+                      q("Broadcom", "AVGO", 402.0, 395.0), q("Qualcomm", "QCOM", 171.0, 170.2)],
+            "rates": [rate("2-year Treasury", "2Y", 4.71, 4.69), rate("5-year Treasury", "5Y", 4.76, 4.72),
+                      rate("10-year Treasury", "10Y", 4.90, 4.84), rate("30-year Treasury", "30Y", 5.30, 5.24, False, "2026-12-16", "Treasury.gov")],
+            "curve": {"asof": "2026-12-16", "points": [["3M", 4.62], ["1Y", 4.66], ["2Y", 4.71], ["5Y", 4.76], ["10Y", 4.90], ["30Y", 5.30]]},
+            "stories": [{"title": "Stocks rebound as chipmakers rally", "source": "Example Wire", "link": "https://example.com/s", "time": "2026-12-17T11:30:00+00:00"}],
+            "headlines": [{"title": "Chip stocks <rally> & more", "source": "Example", "link": "https://example.com/x?a=1&b=2",
+                           "time": "2026-12-17T12:30:00+00:00"}],
+            "earnings": [{"symbol": "MU", "name": "Micron Technology", "cap": 1.4e11, "when": "after the close"}],
+            "log": ["ok    Yahoo ES=F"]}
+
+
+class Rendering(unittest.TestCase):
+    def test_talking_points(self):
+        points = brief.talking_points(sample())
+        self.assertIn("higher open", points[0])
+        self.assertIn("4.90%, up 6 basis points", points[1])
+        self.assertIn("+19 basis points against the 2-year", points[1])
+        self.assertIn("elevated", points[2])
+        self.assertIn("NVIDIA at +1.11%", points[3])
+        self.assertIn("Micron Technology", points[4])
+
+    def test_markdown_note_and_html(self):
+        data = sample()
+        md, page, note = brief.to_markdown(data), brief.to_html(data, ["2026-12-16"], "owner/repo"), brief.to_note(data)
+        self.assertIn("Thursday, December 17, 2026", md)
+        self.assertIn("6:05 am PT (9:05 am ET)", md)
+        self.assertIn("| 10-year Treasury | 4.90% | +6.0 bp | now |", md)
+        self.assertIn("Missing this run: Russell 2000 futures", md)
+        self.assertIn("Chip stocks &lt;rally&gt; &amp; more", page)   # headline text is escaped
+        self.assertNotIn("<rally>", page)
+        self.assertIn("7:30 am ET", page)
+        self.assertIn('href="archive/2026-12-16.html"', page)
+        self.assertIn("https://github.com/owner/repo", page)
+        self.assertEqual(page.count("<svg"), page.count("</svg>"))
+        self.assertTrue(note.startswith("Morning brief, Thursday, December 17, 2026"))
+        self.assertIn("Top story: Stocks rebound", note)
+
+    def test_empty_run_does_not_crash(self):
+        data = sample()
+        for row in data["futures"] + data["indexes"] + data["cross"] + data["semis"] + [data["vix"], data["sox"]]:
+            row.update(last=None, prev=None, change=None, pct=None, extended=None, source=None, closes=[])
+        for row in data["rates"]:
+            row.update(last=None, prev=None, bp=None)
+        data.update(stories=[], headlines=[], earnings=[], curve=None)
+        self.assertIn("No market data came back", brief.to_markdown(data))
+        self.assertIn("Nothing came back this run", brief.to_html(data))
+
+    def test_small_helpers(self):
+        self.assertTrue(brief.vix_read(12).startswith("calm"))
+        self.assertTrue(brief.vix_read(35).startswith("stressed"))
+        self.assertEqual(brief.spark([1, 2]), "")
+        self.assertIn("polyline", brief.spark([1, 2, 3]))
+        self.assertEqual(brief.cls(-1, "hide-s"), ' class="down hide-s"')
+        self.assertEqual(brief.session(dt.datetime(2026, 12, 17, 14, 5, tzinfo=UTC)), "Pre-market")
+        self.assertEqual(brief.session(dt.datetime(2026, 12, 17, 18, 0, tzinfo=UTC)), "Market open")
+        self.assertEqual(brief.session(dt.datetime(2026, 12, 19, 18, 0, tzinfo=UTC)), "Weekend")
+
+    def test_earnings(self):
+        rows = brief.parse_earnings(json.dumps({"data": {"rows": [
+            {"symbol": "MU", "name": "Micron Technology, Inc.", "marketCap": "$140,000,000,000", "time": "time-after-hours"},
+            {"symbol": "TINY", "name": "Tiny Co", "marketCap": "$90,000,000", "time": "time-pre-market"},
+            {"symbol": "NONE", "name": "No Cap", "marketCap": "N/A"}]}}))
+        self.assertEqual([(r["symbol"], r["name"], r["when"]) for r in rows], [("MU", "Micron Technology", "after the close")])
+
+
+class Schedule(unittest.TestCase):
+    def test_three_builds_a_day(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            at = lambda h, m=5, d=17: dt.datetime(2026, 12, d, h, m, tzinfo=UTC)
+            self.assertIsNone(brief.scheduled_slot(at(13), root)[0])              # 5:05 am PST
+            self.assertEqual(brief.scheduled_slot(at(14), root)[0], "morning")    # 6:05 am PST
+            (root / "data").mkdir()
+            (root / "data" / "latest.json").write_text(json.dumps({"date": "2026-12-17", "slot": "morning"}))
+            self.assertIsNone(brief.scheduled_slot(at(15), root)[0])              # 7:05 am: morning is done
+            self.assertEqual(brief.scheduled_slot(at(17), root)[0], "midday")     # 9:05 am
+            self.assertEqual(brief.scheduled_slot(at(21), root)[0], "close")      # 1:05 pm
+            self.assertIsNone(brief.scheduled_slot(at(21, d=19), root)[0])        # Saturday
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,47 @@
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests (no network)
+        run: python -m unittest discover -s tests -v
+
+      - name: Live data check
+        run: |
+          python brief.py --check --print > live.txt 2>&1 || echo "(brief.py exited with code $?)" >> live.txt
+          sed -n '/^Sources:/,$p' live.txt
+
+      - name: Report on the pull request
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          {
+            echo "### Live data check"
+            echo
+            echo '```'
+            sed -n '/^Sources:/,$p' live.txt | cut -c1-400 | head -n 90
+            echo '```'
+            echo
+            echo "<details><summary>The brief this run produced</summary>"
+            echo
+            sed '/^Sources:/,$d' live.txt
+            echo
+            echo "</details>"
+          } > comment.md
+          gh pr comment "$PR" --body-file comment.md
