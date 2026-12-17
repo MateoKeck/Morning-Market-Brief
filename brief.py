@@ -71,7 +71,7 @@ CHIP_WORDS = ["nvidia", "amd", "advanced micro", "tsmc", "taiwan semi", "intel",
 MARKET_WORDS = ["stock", "wall street", "s&p", "nasdaq", "dow", "futures", "fed", "treasury", "yield", "inflation", "rate",
                 "earnings", "market", "shares", "bond", "oil", "dollar", "tariff", "jobs", "economy", "rally", "selloff", "investors"]
 SKIP_TITLE = re.compile(r"^(i|my|we|our|should i|can i|how i)\b|should you buy|could be worth|history suggests|prediction|"
-                        r"millionaire|jim cramer|\bstocks? to (buy|watch|sell)\b|\$\d[\d,]* investment|here.s (why|how)|affair", re.I)
+                        r"millionaire|jim cramer|\\b(ftse|sensex|nifty|asx|tsx|dax)\\b|\bstocks? to (buy|watch|sell)\b|\$\d[\d,]* investment|here.s (why|how)|affair", re.I)
 SKIP_SOURCE = re.compile(r"motley fool|benzinga|insider monkey|24/7 wall|zacks|tipranks|seeking alpha|investorplace|marketbeat|"
                          r"simply wall|gurufocus|stocktwits|thestreet|investing\.com|finbold|ad hoc news", re.I)
 TOP_SOURCE = re.compile(r"reuters|bloomberg|cnbc|wall street journal|wsj|barron|financial times|marketwatch|associated press|ap news|"
@@ -209,12 +209,7 @@ def parse_cnbc(text: str) -> dict:
                         "label": "pre-market" if "PRE" in kind else "after hours", "time": None}
         out[q.get("symbol")] = {"last": last, "prev": prev, "change": change if change is not None else (last - prev if prev else None),
                                 "pct": pct, "time": None, "closes": [], "extended": extended}
-        if os.environ.get("BRIEF_DEBUG") and q.get("symbol") in ("NVDA", ".SPX", "@SP.1", "US10Y"):
-            DEBUG.append("raw " + json.dumps(q)[:900])
     return out
-
-
-DEBUG: list[str] = []
 
 
 def parse_spark(text: str) -> dict:
@@ -364,6 +359,13 @@ def feed_source(url: str) -> str:
     return "MarketWatch" if "dowjones" in url else ""
 
 
+def same_story(a: str, b: str) -> bool:
+    """True when two headlines share most of their longer words, which means two outlets ran the same story."""
+    words = lambda t: {w for w in re.findall(r"[a-z0-9]+", t.lower()) if len(w) > 3}
+    wa, wb = words(a), words(b)
+    return bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= 0.6
+
+
 def pick_news(feeds: list[str], label: str, now: dt.datetime, log: list, words: list[str], limit: int, hours: int, skip: set) -> list[dict]:
     """Merge several feeds, drop advice columns and stock-tip sites, and put the best-known outlets first."""
     pool, seen = [], set(skip)
@@ -378,12 +380,17 @@ def pick_news(feeds: list[str], label: str, now: dt.datetime, log: list, words: 
             item["top"] = bool(TOP_SOURCE.search(item["source"] or ""))
             pool.append(item)
     pool.sort(key=lambda i: (i["top"], i["time"]), reverse=True)
-    return pool[:limit]
+    picked: list[dict] = []
+    for item in pool:
+        if not any(same_story(item["title"], other["title"]) for other in picked):
+            picked.append(item)
+        if len(picked) == limit:
+            break
+    return picked
 
 
 def collect(now: dt.datetime) -> dict:
     log: list[str] = []
-    DEBUG.clear()
     symbols = [c for _, _, c in FUTURES + INDEXES + CROSS if c] + [VIX[2], SOX[2]] + [t for _, t in SEMIS] + [r[3] for r in RATES]
     cnbc = get(parse_cnbc, "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols="
                + urllib.parse.quote("|".join(symbols), safe="|@.=") + "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json",
@@ -414,6 +421,9 @@ def collect(now: dt.datetime) -> dict:
         series = get(parse_fred, "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS", "FRED VIX history", log)
         if series:
             vix["closes"] = [v for _, v in series[:21]][::-1] + [vix["last"]]
+            if not vix["change"]:
+                prior = series[1][1] if abs(series[0][1] - vix["last"]) < 0.005 else series[0][1]
+                vix.update(prev=prior, change=vix["last"] - prior, pct=(vix["last"] / prior - 1) * 100)
 
     # Treasury yields: live from CNBC or Yahoo when possible, official closing yields otherwise
     official = []
@@ -459,7 +469,7 @@ def collect(now: dt.datetime) -> dict:
     return {"generated": now.astimezone(dt.timezone.utc).isoformat(), "date": today,
             "session": session(now), "futures": futures, "indexes": indexes, "cross": cross, "vix": vix, "sox": sox,
             "semis": semis, "rates": rates, "curve": curve, "stories": stories, "headlines": headlines,
-            "earnings": earnings, "log": log + DEBUG}
+            "earnings": earnings, "log": log}
 
 
 # ---------------------------------------------------------------- words
@@ -535,6 +545,10 @@ def talking_points(data: dict) -> list[str]:
     return points
 
 
+def day_label(data: dict) -> str:
+    return "Today" if data.get("session") in ("Market open", "After the close") else "Last session"
+
+
 def heading(data: dict) -> tuple[str, str]:
     day = dt.date.fromisoformat(data["date"])
     return f"{day:%A}, {day:%B} {day.day}, {day.year}", f"{clock(data['generated'], PACIFIC)} ({clock(data['generated'])})"
@@ -580,7 +594,7 @@ def to_markdown(data: dict) -> str:
     out += ["", "## Volatility", f"VIX: **{vix['last']:.2f}** ({signed(vix['pct'])}). That is {vix_read(vix['last'])}."
             if vix["last"] is not None else "VIX: n/a"]
     out += table("Dollar, oil, gold, bitcoin", data["cross"])
-    out += ["", "## Semiconductors", "| Company | Ticker | Last | Day | Pre-market or after hours |", "| --- | --- | ---: | ---: | --- |"]
+    out += ["", "## Semiconductors", f"| Company | Ticker | Last | {day_label(data)} | Pre-market or after hours |", "| --- | --- | ---: | ---: | --- |"]
     for s in data["semis"]:
         ext = f"{price(s['extended']['price'])} ({signed(s['extended']['pct'])}, {s['extended']['label']})" if s["extended"] else ""
         out.append(f"| {s['name']} | {s['symbol']} | {price(s['last'])} | {signed(s['pct'])} | {ext} |")
@@ -772,7 +786,7 @@ def to_html(data: dict, archive: list[str] | None = None, repo: str = "") -> str
 <section><h2>Treasury yields</h2><table><tr><th>Maturity</th><th>Yield</th><th>Change</th><th class="hide-s">As of</th></tr>{rates}</table>{spread}{curve_chart(data.get('curve'))}</section>
 <section><h2>Volatility: the VIX</h2>{vix_block}
 <h2 style="margin-top:18px">Dollar, oil, gold, bitcoin</h2><table><tr><th></th><th>Last</th><th class="hide-s">Change</th><th>%</th></tr>{rows_html(data['cross'])}</table></section>
-<section class="wide"><h2>Semiconductors<small>the watchlist</small></h2><table><tr><th>Company</th><th>Last</th><th>Day</th><th>Latest</th><th class="hide-s">One month</th></tr>{semis}</table><p class="note">Latest is the newest pre-market or after-hours move.</p>{sox_line}</section>
+<section class="wide"><h2>Semiconductors<small>the watchlist</small></h2><table><tr><th>Company</th><th>Last</th><th>{day_label(data)}</th><th>Latest</th><th class="hide-s">One month</th></tr>{semis}</table><p class="note">Latest is the newest pre-market or after-hours move.</p>{sox_line}</section>
 {earnings}
 <section><h2>Top stories</h2><ul class="news">{news(data['stories'])}</ul></section>
 <section><h2>Semiconductor headlines</h2><ul class="news">{news(data['headlines'])}</ul></section>

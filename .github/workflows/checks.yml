@@ -21,8 +21,6 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Live data check
-        env:
-          BRIEF_DEBUG: "1"
         run: |
           python brief.py --check --print > live.txt 2>&1 || echo "(brief.py exited with code $?)" >> live.txt
           sed -n '/^Sources:/,$p' live.txt

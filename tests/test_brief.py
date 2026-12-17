@@ -86,6 +86,10 @@ class Parsers(unittest.TestCase):
         self.assertFalse(brief.SKIP_TITLE.search("Treasury yields climb ahead of the Fed decision"))
         self.assertTrue(brief.SKIP_SOURCE.search("The Motley Fool"))
         self.assertTrue(brief.TOP_SOURCE.search("Reuters"))
+        self.assertTrue(brief.SKIP_TITLE.search("UK Stock Market Today: FTSE 100 Futures Slip"))
+        self.assertTrue(brief.same_story("EXCLUSIVE: SpaceX developing in-house AI chip with Broadcom, sources say",
+                                         "SpaceX Developing An in-House AI Chip With Broadcom: Reuters"))
+        self.assertFalse(brief.same_story("Treasury yields rise before the Fed", "Nvidia suppliers rally in Asia"))
 
     def test_treasury(self):
         rows = brief.parse_treasury('Date,"1 Mo","2 Yr","10 Yr","30 Yr"\n12/15/2026,4.60,4.69,4.84,5.24\n12/16/2026,4.61,4.71,4.90,5.30\n')
