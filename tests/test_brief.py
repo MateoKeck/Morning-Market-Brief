@@ -229,8 +229,9 @@ class Output(unittest.TestCase):
     def test_no_prices_is_a_failed_run(self):
         import tempfile, io, contextlib
         data = sample()
-        for row in data["futures"] + data["indexes"] + data["semis"] + [data["vix"]]:
+        for row in data["futures"] + data["indexes"] + data["cross"] + data["semis"] + [data["vix"], data["sox"]]:
             row.update(last=None, prev=None, change=None, pct=None, extended=None)
+        self.assertTrue(all(r["last"] is not None for r in data["rates"]))   # the rates are still there
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "empty.json"
             path.write_text(json.dumps(data))

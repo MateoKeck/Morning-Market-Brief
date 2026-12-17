@@ -58,6 +58,7 @@ CROSS = [("US dollar index", "DX-Y.NYB", ".DXY"), ("Crude oil (WTI)", "CL=F", "@
          ("Gold", "GC=F", "@GC.1"), ("Bitcoin", "BTC-USD", "BTC.CM=")]
 CHIP_TICKERS = {"NVDA", "AMD", "TSM", "INTC", "AVGO", "QCOM", "MU", "ASML", "AMAT", "LRCX", "KLAC", "TXN", "ADI", "MRVL",
                 "ON", "NXPI", "MCHP", "ARM", "SMCI", "WDC", "STX", "GFS", "MPWR", "SWKS", "QRVO", "TER"}
+FRED_INDEX = {"^GSPC": "SP500", "^IXIC": "NASDAQCOM", "^DJI": "DJIA"}   # daily closes for the index charts
 OPTIONAL = {"Russell 2000 futures", "Bitcoin"}   # left off the page when no source has them
 VIX = ("VIX", "^VIX", ".VIX")
 SOX = ("PHLX Semiconductor index", "^SOX", ".SOX")
@@ -422,8 +423,16 @@ def collect(now: dt.datetime) -> dict:
         if row["last"] is not None and len(row["closes"]) < 3:
             row["closes"] = get(parse_nasdaq_history, f"https://api.nasdaq.com/api/quote/{row['symbol']}/historical?assetclass=stocks"
                                 f"&fromdate={start}&limit=30&todate={now.date().isoformat()}", f"Nasdaq history {row['symbol']}", log) or []
+    since = (now - dt.timedelta(days=45)).date().isoformat()
+    for row in indexes:
+        series_id = FRED_INDEX.get(row["symbol"])
+        if series_id and row["last"] is not None and len(row["closes"]) < 3:
+            series = get(parse_fred, f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={since}", f"FRED {series_id} history", log)
+            if series:
+                closes = [v for _, v in series[:21]][::-1]
+                row["closes"] = closes + ([row["last"]] if abs(closes[-1] - row["last"]) > 0.005 else [])
     if vix["last"] is not None and len(vix["closes"]) < 3:
-        series = get(parse_fred, "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS", "FRED VIX history", log)
+        series = get(parse_fred, f"https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd={since}", "FRED VIX history", log)
         if series:
             vix["closes"] = [v for _, v in series[:21]][::-1] + [vix["last"]]
             if not vix["change"]:
@@ -718,7 +727,7 @@ def cls(value: float | None, extra: str = "") -> str:
     return f' class="{" ".join(names)}"' if names else ""
 
 
-def rows_html(rows: list[dict], bars: bool = False) -> str:
+def rows_html(rows: list[dict], bars: bool = False, charts: bool = False) -> str:
     out = ""
     for r in rows:
         bar = ""
@@ -728,7 +737,8 @@ def rows_html(rows: list[dict], bars: bool = False) -> str:
             bar = f'<span class="bar"><i style="{side}"></i></span>'
         out += (f"<tr><td>{html.escape(r['name'])}</td><td>{price(r['last'])}</td>"
                 f"<td{cls(r['change'], 'hide-s')}>{signed(r['change'], 2, '')}</td>"
-                f"<td{tone(r['pct'])}>{signed(r['pct'])}{bar}</td></tr>")
+                f"<td{tone(r['pct'])}>{signed(r['pct'])}{bar}</td>"
+                + (f"<td class=\"hide-s\">{spark(r['closes'], 80, 24)}</td>" if charts else "") + "</tr>")
     return out
 
 
@@ -778,7 +788,8 @@ def to_html(data: dict, archive: list[str] | None = None, repo: str = "") -> str
 
     earnings = ""
     if data["earnings"]:
-        chips = "".join(f"<li{' class=\"hot\"' if x['symbol'] in CHIP_TICKERS else ''}>{e(x['name'] or x['symbol'])}<small>{e(x['symbol'])} {e(x['when'])}</small></li>" for x in data["earnings"])
+        hot = lambda x: ' class="hot"' if x["symbol"] in CHIP_TICKERS else ""
+        chips = "".join(f"<li{hot(x)}>{e(x['name'] or x['symbol'])}<small>{e(x['symbol'])} {e(x['when'])}</small></li>" for x in data["earnings"])
         earnings = f"<section class=\"wide\"><h2>Earnings today<small>largest companies reporting</small></h2><ul class=\"chips\">{chips}</ul></section>"
     glossary = "".join(f"<dt>{e(t)}</dt><dd>{e(d)}</dd>" for t, d in GLOSSARY)
     missing = gaps(data)
@@ -795,7 +806,7 @@ def to_html(data: dict, archive: list[str] | None = None, repo: str = "") -> str
 <section class="wide read"><h2>The 30-second read</h2><ul>{read}</ul>
 <button class="copy" type="button" id="copy">Copy as a client note</button><textarea id="note" hidden>{note}</textarea></section>
 <section><h2>Futures<small>where stocks are leaning</small></h2><table><tr><th>Contract</th><th>Last</th><th class="hide-s">Change</th><th>%</th></tr>{rows_html(data['futures'], True)}</table></section>
-<section><h2>Major indexes<small>latest session</small></h2><table><tr><th>Index</th><th>Last</th><th class="hide-s">Change</th><th>%</th></tr>{rows_html(data['indexes'], True)}</table></section>
+<section><h2>Major indexes<small>latest session</small></h2><table><tr><th>Index</th><th>Last</th><th class="hide-s">Change</th><th>%</th><th class="hide-s">One month</th></tr>{rows_html(data['indexes'], charts=True)}</table></section>
 <section><h2>Treasury yields</h2><table><tr><th>Maturity</th><th>Yield</th><th>Change</th><th class="hide-s">As of</th></tr>{rates}</table>{spread}{curve_chart(data.get('curve'))}</section>
 <section><h2>Volatility: the VIX</h2>{vix_block}
 <h2 style="margin-top:18px">Dollar, oil, gold, bitcoin</h2><table><tr><th></th><th>Last</th><th class="hide-s">Change</th><th>%</th></tr>{rows_html(data['cross'])}</table></section>

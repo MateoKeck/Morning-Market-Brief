@@ -8,7 +8,24 @@ permissions:
   pull-requests: write
 
 jobs:
-  checks:
+  tests:
+    name: Unit tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.12"]   # the oldest version the README promises, and the one the schedule uses
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests (no network)
+        run: python -m unittest discover -s tests -v
+
+  live:
+    name: Live data check
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -16,9 +33,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Unit tests (no network)
-        run: python -m unittest discover -s tests -v
 
       - name: Live data check
         run: |
@@ -45,5 +59,6 @@ jobs:
             echo
             echo "</details>"
           } > comment.md
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
           # A pull request from a fork gets a read-only token, so a failed comment must not fail the job.
-          gh pr comment "$PR" --body-file comment.md || echo "Could not post the comment (read-only token). The report is in this log."
+          gh pr comment "$PR" --body-file comment.md || echo "Could not post the comment (read-only token). The report is in this run's summary."
