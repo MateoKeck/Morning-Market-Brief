@@ -82,7 +82,7 @@ TOP_SOURCE = re.compile(r"reuters|bloomberg|cnbc|wall street journal|wsj|barron|
                         r"ee times|tom.s hardware|ars technica|south china morning post|semafor|yahoo finance|the economist", re.I)
 # Words that mark a story about the US stock market itself; such stories go first among the top stories.
 # Whole words only, so "Fed:" and "Fed's" count and "FedEx" does not.
-US_MARKET_WORDS = re.compile(r"\b(stocks|wall street|s&p|nasdaq|dow|futures|fed|treasury|yields?|inflation|earnings|rally|sell-?off|investors)\b", re.I)
+US_MARKET_WORDS = re.compile(r"\b(stocks?|wall street|s&p|nasdaq|dow|futures|fed|treasury|yields?|inflation|earnings|rally|sell-?off|investors)\b", re.I)
 GOOGLE = "https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
 STORY_FEEDS = ["https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
                "https://feeds.content.dowjones.io/public/rss/mw_marketpulse",

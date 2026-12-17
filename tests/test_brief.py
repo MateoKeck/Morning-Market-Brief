@@ -95,6 +95,7 @@ class Parsers(unittest.TestCase):
         self.assertEqual(brief.relevance("ExxonMobil invests $14.5 billion in Papua New Guinea"), 0)
         self.assertEqual(brief.relevance("Fed: Rates will stay higher for longer"), 1)
         self.assertEqual(brief.relevance("Dow: a record close"), 1)
+        self.assertEqual(brief.relevance("US stock market hits record"), 1)
         self.assertEqual(brief.relevance("Fed’s Powell speaks as stocks slip"), 2)
         self.assertEqual(brief.relevance("FedEx shares fall"), 0)   # "FedEx" is not the Fed; "shares" alone is not a market word here
 
