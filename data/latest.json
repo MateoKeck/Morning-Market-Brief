@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-17T09:34:48.953588+00:00",
+ "generated": "2026-12-17T09:58:26.664381+00:00",
  "date": "2026-12-17",
  "session": "Pre-market",
  "futures": [
   {
    "name": "S&P 500 futures",
    "symbol": "ES=F",
-   "last": 7101.75,
+   "last": 7122.25,
    "prev": 7032.75,
-   "pct": 0.98,
-   "change": 69.0,
+   "pct": 1.27,
+   "change": 89.5,
    "time": null,
    "closes": [],
    "extended": null,
@@ -18,10 +18,10 @@
   {
    "name": "Nasdaq 100 futures",
    "symbol": "NQ=F",
-   "last": 26958.0,
+   "last": 27038.75,
    "prev": 26520.25,
-   "pct": 1.65,
-   "change": 437.75,
+   "pct": 1.96,
+   "change": 518.5,
    "time": null,
    "closes": [],
    "extended": null,
@@ -30,10 +30,10 @@
   {
    "name": "Dow futures",
    "symbol": "YM=F",
-   "last": 48502.0,
+   "last": 48618.0,
    "prev": 48319.0,
-   "pct": 0.38,
-   "change": 183.0,
+   "pct": 0.62,
+   "change": 299.0,
    "time": null,
    "closes": [],
    "extended": null,
@@ -160,10 +160,10 @@
   {
    "name": "US dollar index",
    "symbol": "DX-Y.NYB",
-   "last": 106.273,
+   "last": 106.294,
    "prev": 106.618,
-   "pct": -0.32,
-   "change": -0.345,
+   "pct": -0.3,
+   "change": -0.324,
    "time": null,
    "closes": [],
    "extended": null,
@@ -172,10 +172,10 @@
   {
    "name": "Crude oil (WTI)",
    "symbol": "CL=F",
-   "last": 79.88,
-   "prev": 78.33999999999999,
-   "pct": 1.97,
-   "change": 1.54,
+   "last": 79.68,
+   "prev": 78.34,
+   "pct": 1.71,
+   "change": 1.34,
    "time": null,
    "closes": [],
    "extended": null,
@@ -184,10 +184,10 @@
   {
    "name": "Gold",
    "symbol": "GC=F",
-   "last": 3700.2,
+   "last": 3701.2,
    "prev": 3638.7999999999997,
-   "pct": 1.69,
-   "change": 61.4,
+   "pct": 1.71,
+   "change": 62.4,
    "time": null,
    "closes": [],
    "extended": null,
@@ -196,10 +196,10 @@
   {
    "name": "Bitcoin",
    "symbol": "BTC-USD",
-   "last": 44992.28,
+   "last": 44927.22,
    "prev": 43766.71,
-   "pct": 2.8,
-   "change": 1225.57,
+   "pct": 2.65,
+   "change": 1160.51,
    "time": null,
    "closes": [],
    "extended": null,
@@ -209,10 +209,10 @@
  "vix": {
   "name": "VIX",
   "symbol": "^VIX",
-  "last": 22.04,
-  "prev": 23.77,
-  "pct": -7.28,
-  "change": -1.73,
+  "last": 21.94,
+  "prev": 23.770000000000003,
+  "pct": -7.7,
+  "change": -1.83,
   "time": null,
   "closes": [
    25.46,
@@ -236,7 +236,7 @@
    23.25,
    24.61,
    25.4,
-   22.04
+   21.94
   ],
   "extended": null,
   "source": "CNBC"
@@ -287,8 +287,8 @@
     123.28
    ],
    "extended": {
-    "price": 129.61,
-    "pct": 5.13,
+    "price": 129.19,
+    "pct": 4.79,
     "label": "pre-market",
     "time": null
    },
@@ -327,8 +327,8 @@
     454.45
    ],
    "extended": {
-    "price": 472.89,
-    "pct": 4.06,
+    "price": 471.0,
+    "pct": 3.64,
     "label": "pre-market",
     "time": null
    },
@@ -367,8 +367,8 @@
     333.4
    ],
    "extended": {
-    "price": 343.37,
-    "pct": 2.99,
+    "price": 343.2,
+    "pct": 2.94,
     "label": "pre-market",
     "time": null
    },
@@ -407,8 +407,8 @@
     53.65
    ],
    "extended": {
-    "price": 55.5,
-    "pct": 3.45,
+    "price": 55.42,
+    "pct": 3.3,
     "label": "pre-market",
     "time": null
    },
@@ -447,8 +447,8 @@
     360.68
    ],
    "extended": {
-    "price": 367.43,
-    "pct": 1.87,
+    "price": 367.0,
+    "pct": 1.75,
     "label": "pre-market",
     "time": null
    },
@@ -487,8 +487,8 @@
     157.21
    ],
    "extended": {
-    "price": 160.8,
-    "pct": 2.28,
+    "price": 160.97,
+    "pct": 2.39,
     "label": "pre-market",
     "time": null
    },
@@ -519,9 +519,9 @@
   {
    "name": "10-year Treasury",
    "short": "10Y",
-   "last": 4.945,
-   "prev": 4.8950000000000005,
-   "bp": 5.0,
+   "last": 4.943,
+   "prev": 4.895,
+   "bp": 4.8,
    "live": true,
    "asof": null,
    "source": "CNBC"
@@ -529,9 +529,9 @@
   {
    "name": "30-year Treasury",
    "short": "30Y",
-   "last": 5.344,
-   "prev": 5.297000000000001,
-   "bp": 4.7,
+   "last": 5.345,
+   "prev": 5.297,
+   "bp": 4.8,
    "live": true,
    "asof": null,
    "source": "CNBC"
@@ -568,17 +568,17 @@
  },
  "stories": [
   {
+   "title": "U.S. Stock Futures Rise, Putting Major Indexes Back on Course for 2026 Gains",
+   "source": "The Wall Street Journal",
+   "link": "https://www.wsj.com/finance/stocks/u-s-stock-futures-rise-putting-major-indexes-back-on-course-for-2026-gains-3ec3025c?mod=rss_markets_main",
+   "time": "2026-12-17T09:41:00+00:00",
+   "top": true
+  },
+  {
    "title": "Wall Street is growing wary of AI debt. Here\u2019s what it will still finance",
    "source": "CNBC",
    "link": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html",
    "time": "2026-12-17T06:00:01+00:00",
-   "top": true
-  },
-  {
-   "title": "Asian shares advance, led by tech stocks after Wall Street rallies to its best day in weeks",
-   "source": "Yahoo Finance",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOczYxUU14VGFtUGx1czVmNW1SckJFNmx2N2lXcmZkUlVyNlhCYmtVT3YxSVAtQVU0MVhzRjBPd2I4VXNCWlpaN0d6anBLZ1ZkaGJraGhZZzdKNDN6b2MtQTJnSHRlNlo5eU1ENlN5LTZoOTE2QjQ1QlRMazN4cEVBbUdaSHBxT3lDdElIbkk4YlNES0NLREYtUlRmSDFVM1lzRzlB?oc=5",
-   "time": "2026-12-17T05:06:00+00:00",
    "top": true
   },
   {
@@ -596,14 +596,42 @@
    "top": true
   },
   {
-   "title": "Uber snaps record losing streak as robotaxi pressure drags on the stock",
-   "source": "CNBC",
-   "link": "https://www.cnbc.com/2026/12/16/uber-stock-robotaxi-pressures.html",
-   "time": "2026-12-16T22:45:46+00:00",
+   "title": "US stocks rally, powered by tech shares",
+   "source": "Reuters",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObWJZSE1KUmZuVF9nclFsaDZkZHFESThiVjg5VXBseHIyVmVSTlFUd1ZSRHZ1V0RZaTYzRzFyYldxMEJiX1NjZE9RRXk3SFY3YmE4MUwtSGZfdVk5TmYxaG1qQ0VFNEJ4Y3FjMDlNNnRGNExFT1pFQWRqYkR1dGJZVVBMUl9ja3NyOVBvTy1IYVUzdVlFLVd0aA?oc=5",
+   "time": "2026-12-17T00:14:49+00:00",
    "top": true
   }
  ],
  "headlines": [
+  {
+   "title": "Top Democrat probes whether DOJ, FBI shielded Nvidia CEO in chip-smuggling case",
+   "source": "Reuters",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPVWRfaG1iZzZjaXIxc0lSdEhyYXRVT1VTQjhKdEQycDRUMGU1RmZGMWxUV0pETlczVDhEQlFSTlBpY2JoZEpsampLRFBWR2VzTDg4Y3lmUTJRVjBkanhHNkthdkpjMUFrbEd0SFdCNUk3dWhPS3loZU5QSm5ET1d2a2NnSU5iTUp5QmExd2cxR05rQ1cyTlZqVXF0OVpGY0xUVXdoWWtOWUI0VlZVSHo3cG81RUc3ZVNhM21TNFdmOEN3bnRsbXQw?oc=5",
+   "time": "2026-12-17T09:50:47+00:00",
+   "top": true
+  },
+  {
+   "title": "Nvidia's H200 is most advanced chip US will sell to China but limit will rise, Bessent says",
+   "source": "Reuters",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUnRCaHhrZHJjWmlhX3pJdUVGV2VyUlRxX0xIN3phQ01RNXVPeGxxcGE2a0IxNUctTmJlQUgyQlpTX3FJVU1lR2VkVjZJaHhHRTlLSHVueFJhWXBkaHdhNkxXejJYUUdrdWVmUlhoT0xmYUxmLUZGUmlybTA3dGhMM0s5UWw3R3gtZHpFdE9VVFpZS0hpOWlqdVBVNlpxMl9OSmF6Ny1nUG5hNVpqVGZCV1V0SGFHbWc0RmNxMDlmNDhCYXVLRExDdFFR?oc=5",
+   "time": "2026-12-17T09:40:18+00:00",
+   "top": true
+  },
+  {
+   "title": "Nvidia Trades for Less Than 8 Times Forward Earnings While Growing Revenue 103%. Is It the Bargain of the Decade?",
+   "source": "Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdW44WjBQbGNKd20zcnN2Nm9vamI4YzFZeHF4OHdOa3I5b2lqRVllSDViTjhqWEU0bDI5TEpwSzlvOGEzVElwMnQwazBGU05KTF9fZ0UtNlJSOHNUeVJVT2lMVm93R0t4d1lSekYzWHNkSGlUb0VhMGh4Y29raV9lMUNzZHg5YWhTWDd4RGpRWGxYUTRJYnc?oc=5",
+   "time": "2026-12-17T09:26:01+00:00",
+   "top": true
+  },
+  {
+   "title": "Nvidia Shares Extend Losses as Accounts, Huang Future in Focus",
+   "source": "WSJ",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTDZwcUtoZUJzWWkwcE41c1dFUDhmVVpvdklKenNfWjdGRnJ4LXJvOUYxeG5ITnZVTTJ3UklUUXRBY1FjZUY4cEgzNUFlbWlzZnV4ci1HQmt0c1RlNWxFb0NvR3FRQzdFS1E5bWRXVWZLWnJzcmVNcHNZdUR6VlZvekpvME1SMjltM01kOG11ZkZsWFh0M2thM3hrWC1KN0p1UzVIcG90clQ?oc=5",
+   "time": "2026-12-17T07:59:52+00:00",
+   "top": true
+  },
   {
    "title": "Chinese companies hunt for access to AI chips in cat-and-mouse game with US",
    "source": "Reuters",
@@ -616,34 +644,6 @@
    "source": "South China Morning Post",
    "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQcWs5SnlwUkZQWVZSYTVxcnU4MUFyM05HSEE1czU0Z19PYkt0WUxaNE9KWHl2MFI4eVJEdzFjeGV2RkdYMXVNN2lYWGFLMlpULXYxZXRJazd1djMxLWJrZzljU1lJSzJjY1dZN3lmSENjRFVoalNNODNNRHFIVTdKUmdsdlNCOHBSdlVGUjdSXzNLRFdXNFlPZnNGSU83SnJHVmFBdmtlQUxEdm1wNER3STIwZHlKYVM4b3hVQ2R3UkFYaXdVX3N5Q2p2S3otNnBHYk1v0gHTAUFVX3lxTE9MbTdyMGMxN2VzTzYzQ0hsT1Qtcmh3ME5WaFB2VHVFdDJtbVlNWGRwc2d6bk5wQU14NUdWdjA1Q0V2ZUxPZXRlcVlSMnI2SjVYWGF6UGpIZk1LT1Q3SkIxNjZLQ3hBaGZnSm1VZ2pmd3B5Z19lUUhHWVd3NDUwS3JDaWI4X1FvUGJIX2pGaTFwLWkzSk00NHFIMnBpa3pUandTNDBOSlYydU9kaDZOZDhpUk1jVEQyT0pPNlRpdUlFc1pNY29pZjhyQjRFaUl4YWRRY28?oc=5",
    "time": "2026-12-17T06:02:26+00:00",
-   "top": true
-  },
-  {
-   "title": "Cantor Fitzgerald defends Nvidia trades ahead of Lutnick hearing in US Senate",
-   "source": "Reuters",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxONUJ4QXBDRXlxUWllXzBYX21FempTWmM5SkFPYXB2amFHTGhzVXhJdHN5eFVmRGlEV3RVVTl1UVowNUFZYjFlY21rOHBwOG10X0JjZVBoTTJaNWc5a2p2SUx5dEphSnc2NXFxX2tpUGhaV3p6S1ZuWjc5U0NHUVFhaUVyMF90djdDbVJTdGZNaDlNT2JVVW52VWVBZFNXZ1hjUU41TlotV2JjcVpMV05CdU9ZaXRuazdhR1F2eFRtdWJXOWtrMGpPRUJB?oc=5",
-   "time": "2026-12-17T05:20:37+00:00",
-   "top": true
-  },
-  {
-   "title": "California police nab more than $200 million in stolen Nvidia chips",
-   "source": "Reuters",
-   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPRl9SbEFObUd1dldtMy1kenYwY0F0X1pscUI0dnlYbUxnWDBuaEloeTJvVnRUNHVsWHUySGxnMUJqRS03OVpURXllNjROSnJVaVhwWjFuM1FDT2NuT2NpWUFSYTZ4dUViSTB0QUhuQXV5RTd1b1F3TFQtcFM4VmR6em5SX285YkxOQjBFa3Q0NC1idjJjcEFjZjdvSFFJd3RlUHVqYjUxU3E5S2tC?oc=5",
-   "time": "2026-12-17T04:41:16+00:00",
-   "top": true
-  },
-  {
-   "title": "EXCLUSIVE: SpaceX developing in-house AI chip with Broadcom, sources say",
-   "source": "Reuters",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdFFINHVCZm4zcDFHbHc1UjQ5a1lrNDRVLXZXbHlzc0RQaXhNMWxVV3k2TVZIMFdWRi15aXl2dkNKa0V4U21heEZCZUpXNjg5MS1LdE1RTm5nVDVycENWY196N0NEUkcxVzhTVXlIMHZ4RlZvaWQwdmdOVl90Q0JxZGlGQTlTLWR3SW5mdFhEVzVJWndjaGkwdnFNMHAxYm1SQkdSYXJhcDdZR0ZSbVdwRWpUb0tfRVdPZ1Aw?oc=5",
-   "time": "2026-12-17T03:08:25+00:00",
-   "top": true
-  },
-  {
-   "title": "Nvidia is better off keeping Jensen Huang as CEO, Dan Ives says",
-   "source": "CNBC",
-   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZlJ4cEdTME52LVJLWkp3RnBraGxGYVdFVG1kSWNCU015OHc4cTIxaHFRYk5EQU1WUmNLbk9JUGJ1cEI1dUNTTkVod1lYY3ZDc2ZCWjFZNnpRZFNGS1puU3RHQmItNXA0OTFNc1VjZWE4SVBJeUxhM29zdHphSjFXZk8yMkdGcmpnTmlWUUNZTW0xRW1HbzVxc1owMXY2djdZc0s5R1VMOXA?oc=5",
-   "time": "2026-12-17T02:09:58+00:00",
    "top": true
   }
  ],
@@ -706,12 +706,12 @@
   "ok    FRED DJIA history (32)",
   "ok    FRED VIX history (32)",
   "ok    Treasury.gov 2026 (240)",
-  "ok    Top stories feeds.content.dowjones.io (13)",
+  "ok    Top stories feeds.content.dowjones.io (14)",
   "ok    Top stories feeds.content.dowjones.io (0)",
-  "ok    Top stories www.cnbc.com (9)",
+  "ok    Top stories www.cnbc.com (10)",
   "ok    Top stories www.cnbc.com (2)",
-  "ok    Top stories news.google.com (35)",
-  "ok    Chip news news.google.com (97)",
+  "ok    Top stories news.google.com (19)",
+  "ok    Chip news news.google.com (98)",
   "ok    Chip news news.google.com (69)",
   "FAIL  Chip news feeds.finance.yahoo.com: HTTPError: HTTP Error 429: Too Many Requests",
   "ok    Nasdaq earnings (7)"
