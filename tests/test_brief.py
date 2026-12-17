@@ -235,6 +235,10 @@ class Rendering(unittest.TestCase):
         self.assertEqual(brief.sources(data), "CNBC, Treasury.gov, Yahoo Finance")
         del data["log"]
         self.assertEqual(brief.sources(data), "CNBC, Treasury.gov, Yahoo Finance")
+        data["log"] = ["ok    Treasury.gov 2026 (1)"]                    # fetched, but nothing on the page uses it
+        data["curve"] = None
+        data["rates"][3]["source"] = "CNBC"
+        self.assertEqual(brief.sources(data), "CNBC, Yahoo Finance")
 
     def test_empty_run_does_not_crash(self):
         data = sample()
