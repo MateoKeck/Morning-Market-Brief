@@ -2,6 +2,10 @@
 
 A one-page read of the market before the open, built automatically every weekday.
 
+**See the latest brief:** https://mateokeck.github.io/Morning-Market-Brief/
+
+![The Morning Market Brief page](docs/preview.png)
+
 It answers the questions an equity salesperson needs answered before the first call of the day:
 where are stocks leaning, what are rates doing, how nervous is the market, what is moving in
 semiconductors, and what are the stories everyone will be talking about.
@@ -120,6 +124,8 @@ GitHub runs `brief.py` on a schedule (see `.github/workflows/brief.yml`). Nothin
 Each build updates the page (`docs/index.html`), the brief as text (`brief.md`) and the latest numbers
 (`data/latest.json`). The morning build also saves a dated copy of the page (`docs/archive/`) and of the numbers
 (`data/history/`), which later builds that day leave alone, so there is a record of every morning.
+
+The page is served by GitHub Pages from the `docs` folder (Settings, Pages, Deploy from a branch, `main`, `/docs`).
 
 ## Run it yourself
 

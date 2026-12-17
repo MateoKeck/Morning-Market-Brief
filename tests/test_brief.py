@@ -90,6 +90,9 @@ class Parsers(unittest.TestCase):
         self.assertTrue(brief.same_story("EXCLUSIVE: SpaceX developing in-house AI chip with Broadcom, sources say",
                                          "SpaceX Developing An in-House AI Chip With Broadcom: Reuters"))
         self.assertFalse(brief.same_story("Treasury yields rise before the Fed", "Nvidia suppliers rally in Asia"))
+        self.assertEqual(brief.relevance("Stocks rally as Treasury yields fall"), 2)
+        self.assertEqual(brief.relevance("Wall Street is growing wary of AI debt"), 1)
+        self.assertEqual(brief.relevance("ExxonMobil invests $14.5 billion in Papua New Guinea"), 0)
 
     def test_treasury(self):
         rows = brief.parse_treasury('Date,"1 Mo","2 Yr","10 Yr","30 Yr"\n12/15/2026,4.60,4.69,4.84,5.24\n12/16/2026,4.61,4.71,4.90,5.30\n')

@@ -80,6 +80,9 @@ SKIP_SOURCE = re.compile(r"motley fool|benzinga|insider monkey|24/7 wall|zacks|t
 TOP_SOURCE = re.compile(r"reuters|bloomberg|cnbc|wall street journal|wsj|barron|financial times|marketwatch|associated press|ap news|"
                         r"nikkei|new york times|investor.s business daily|axios|the information|fortune|techcrunch|the verge|digitimes|"
                         r"ee times|tom.s hardware|ars technica|south china morning post|semafor|yahoo finance|the economist", re.I)
+# Words that mark a story about the US stock market itself; such stories go first among the top stories.
+US_MARKET_WORDS = ["stocks", "wall street", "s&p", "nasdaq", "dow ", "futures", "fed ", "fed's", "treasury", "yields",
+                   "inflation", "earnings", "rally", "selloff", "sell-off", "investors"]
 GOOGLE = "https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
 STORY_FEEDS = ["https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
                "https://feeds.content.dowjones.io/public/rss/mw_marketpulse",
@@ -372,8 +375,16 @@ def same_story(a: str, b: str) -> bool:
     return bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= 0.6
 
 
-def pick_news(feeds: list[str], label: str, now: dt.datetime, log: list, words: list[str], limit: int, hours: int, skip: set) -> list[dict]:
-    """Merge several feeds, drop advice columns and stock-tip sites, and put the best-known outlets first."""
+def relevance(title: str) -> int:
+    """0, 1 or 2: how squarely a headline is about the US stock market."""
+    low = title.lower() + " "
+    return min(sum(w in low for w in US_MARKET_WORDS), 2)
+
+
+def pick_news(feeds: list[str], label: str, now: dt.datetime, log: list, words: list[str], limit: int, hours: int, skip: set,
+              rank=None) -> list[dict]:
+    """Merge several feeds, drop advice columns and stock-tip sites, and put the best-known outlets first.
+    `rank` scores a title; higher scores go ahead of newer items from the same tier of outlet."""
     pool, seen = [], set(skip)
     for feed in feeds:
         found = get(parse_rss, feed, f"{label} {urllib.parse.urlparse(feed).netloc}", log, now=now, words=words,
@@ -385,7 +396,7 @@ def pick_news(feeds: list[str], label: str, now: dt.datetime, log: list, words: 
             seen.add(key)
             item["top"] = bool(TOP_SOURCE.search(item["source"] or ""))
             pool.append(item)
-    pool.sort(key=lambda i: (i["top"], i["time"]), reverse=True)
+    pool.sort(key=lambda i: (i["top"], rank(i["title"]) if rank else 0, i["time"]), reverse=True)
     picked: list[dict] = []
     for item in pool:
         if not any(same_story(item["title"], other["title"]) for other in picked):
@@ -474,7 +485,7 @@ def collect(now: dt.datetime) -> dict:
         if all(v is not None for _, v in points):
             curve = {"asof": official[0][0].isoformat(), "points": points}
 
-    stories = pick_news(STORY_FEEDS, "Top stories", now, log, MARKET_WORDS, 5, 18, set())
+    stories = pick_news(STORY_FEEDS, "Top stories", now, log, MARKET_WORDS, 5, 18, set(), rank=relevance)
     taken = {re.sub(r"[^a-z0-9]+", " ", s["title"].lower()).strip() for s in stories}
     headlines = pick_news(CHIP_FEEDS, "Chip news", now, log, CHIP_WORDS, 6, 30, taken)
     today = now.astimezone(EASTERN).date().isoformat()
