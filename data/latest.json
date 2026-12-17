@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-17T16:26:20.289682+00:00",
+ "generated": "2026-12-17T18:18:56.620731+00:00",
  "date": "2026-12-17",
  "session": "Market open",
  "futures": [
   {
    "name": "S&P 500 futures",
    "symbol": "ES=F",
-   "last": 7210.25,
+   "last": 7247.0,
    "prev": 7032.75,
-   "pct": 2.52,
-   "change": 177.5,
+   "pct": 3.05,
+   "change": 214.25,
    "time": null,
    "closes": [],
    "extended": null,
@@ -18,10 +18,10 @@
   {
    "name": "Nasdaq 100 futures",
    "symbol": "NQ=F",
-   "last": 27442.25,
+   "last": 27589.75,
    "prev": 26520.25,
-   "pct": 3.48,
-   "change": 922.0,
+   "pct": 4.03,
+   "change": 1069.5,
    "time": null,
    "closes": [],
    "extended": null,
@@ -30,10 +30,10 @@
   {
    "name": "Dow futures",
    "symbol": "YM=F",
-   "last": 49097.0,
+   "last": 49300.0,
    "prev": 48319.0,
-   "pct": 1.61,
-   "change": 778.0,
+   "pct": 2.03,
+   "change": 981.0,
    "time": null,
    "closes": [],
    "extended": null,
@@ -44,10 +44,10 @@
   {
    "name": "S&P 500",
    "symbol": "^GSPC",
-   "last": 7151.51,
+   "last": 7182.58,
    "prev": 6974.08,
-   "pct": 2.54,
-   "change": 177.43,
+   "pct": 2.99,
+   "change": 208.5,
    "time": null,
    "closes": [
     7340.53,
@@ -71,7 +71,7 @@
     6984.58,
     6893.46,
     6974.08,
-    7151.51
+    7182.58
    ],
    "extended": null,
    "source": "CNBC"
@@ -79,10 +79,10 @@
   {
    "name": "Nasdaq Composite",
    "symbol": "^IXIC",
-   "last": 24245.828,
-   "prev": 23448.499,
-   "pct": 3.4,
-   "change": 797.329,
+   "last": 24365.211,
+   "prev": 23448.498,
+   "pct": 3.91,
+   "change": 916.713,
    "time": null,
    "closes": [
     24328.38,
@@ -106,7 +106,7 @@
     23308.75,
     23106.43,
     23448.5,
-    24245.828
+    24365.211
    ],
    "extended": null,
    "source": "CNBC"
@@ -114,10 +114,10 @@
   {
    "name": "Dow Industrials",
    "symbol": "^DJI",
-   "last": 48723.42,
+   "last": 48897.95,
    "prev": 47916.42,
-   "pct": 1.68,
-   "change": 807.0,
+   "pct": 2.05,
+   "change": 981.53,
    "time": null,
    "closes": [
     50759.42,
@@ -141,7 +141,7 @@
     48499.55,
     47713.51,
     47916.42,
-    48723.42
+    48897.95
    ],
    "extended": null,
    "source": "CNBC"
@@ -149,10 +149,10 @@
   {
    "name": "Russell 2000",
    "symbol": "^RUT",
-   "last": 2655.428,
-   "prev": 2606.7709999999997,
-   "pct": 1.87,
-   "change": 48.657,
+   "last": 2664.108,
+   "prev": 2606.7720000000004,
+   "pct": 2.2,
+   "change": 57.336,
    "time": null,
    "closes": [],
    "extended": null,
@@ -163,10 +163,10 @@
   {
    "name": "US dollar index",
    "symbol": "DX-Y.NYB",
-   "last": 106.147,
+   "last": 106.171,
    "prev": 106.61800000000001,
-   "pct": -0.44,
-   "change": -0.471,
+   "pct": -0.42,
+   "change": -0.447,
    "time": null,
    "closes": [],
    "extended": null,
@@ -175,10 +175,10 @@
   {
    "name": "Crude oil (WTI)",
    "symbol": "CL=F",
-   "last": 81.42,
+   "last": 81.36,
    "prev": 78.34,
-   "pct": 3.93,
-   "change": 3.08,
+   "pct": 3.85,
+   "change": 3.02,
    "time": null,
    "closes": [],
    "extended": null,
@@ -187,10 +187,10 @@
   {
    "name": "Gold",
    "symbol": "GC=F",
-   "last": 3695.0,
+   "last": 3733.4,
    "prev": 3638.8,
-   "pct": 1.54,
-   "change": 56.2,
+   "pct": 2.6,
+   "change": 94.6,
    "time": null,
    "closes": [],
    "extended": null,
@@ -199,10 +199,10 @@
   {
    "name": "Bitcoin",
    "symbol": "BTC-USD",
-   "last": 45605.8,
+   "last": 46304.98,
    "prev": 43766.71000000001,
-   "pct": 4.2,
-   "change": 1839.09,
+   "pct": 5.8,
+   "change": 2538.27,
    "time": null,
    "closes": [],
    "extended": null,
@@ -212,10 +212,10 @@
  "vix": {
   "name": "VIX",
   "symbol": "^VIX",
-  "last": 20.94,
+  "last": 20.51,
   "prev": 23.770000000000003,
-  "pct": -11.91,
-  "change": -2.83,
+  "pct": -13.71,
+  "change": -3.26,
   "time": null,
   "closes": [
    24.56,
@@ -239,7 +239,7 @@
    24.61,
    25.4,
    23.77,
-   20.94
+   20.51
   ],
   "extended": null,
   "source": "CNBC"
@@ -247,10 +247,10 @@
  "sox": {
   "name": "PHLX Semiconductor index",
   "symbol": "^SOX",
-  "last": 10020.149,
+  "last": 10074.553,
   "prev": 9369.93,
-  "pct": 6.94,
-  "change": 650.219,
+  "pct": 7.52,
+  "change": 704.623,
   "time": null,
   "closes": [],
   "extended": null,
@@ -260,10 +260,10 @@
   {
    "name": "NVIDIA",
    "symbol": "NVDA",
-   "last": 135.94,
+   "last": 137.66,
    "prev": 123.28,
-   "pct": 10.27,
-   "change": 12.66,
+   "pct": 11.66,
+   "change": 14.38,
    "time": null,
    "closes": [
     156.14,
@@ -295,10 +295,10 @@
   {
    "name": "AMD",
    "symbol": "AMD",
-   "last": 495.05,
-   "prev": 454.45,
-   "pct": 8.93,
-   "change": 40.6,
+   "last": 499.67,
+   "prev": 454.45000000000005,
+   "pct": 9.95,
+   "change": 45.22,
    "time": null,
    "closes": [
     504.28,
@@ -330,10 +330,10 @@
   {
    "name": "TSMC",
    "symbol": "TSM",
-   "last": 353.84,
-   "prev": 333.4,
-   "pct": 6.13,
-   "change": 20.44,
+   "last": 355.11,
+   "prev": 333.40000000000003,
+   "pct": 6.51,
+   "change": 21.71,
    "time": null,
    "closes": [
     373.45,
@@ -365,10 +365,10 @@
   {
    "name": "Intel",
    "symbol": "INTC",
-   "last": 57.99,
-   "prev": 53.650000000000006,
-   "pct": 8.09,
-   "change": 4.34,
+   "last": 57.8,
+   "prev": 53.65,
+   "pct": 7.74,
+   "change": 4.15,
    "time": null,
    "closes": [
     55.47,
@@ -400,10 +400,10 @@
   {
    "name": "Broadcom",
    "symbol": "AVGO",
-   "last": 381.24,
+   "last": 384.42,
    "prev": 360.68,
-   "pct": 5.7,
-   "change": 20.56,
+   "pct": 6.58,
+   "change": 23.74,
    "time": null,
    "closes": [
     333.4,
@@ -435,10 +435,10 @@
   {
    "name": "Qualcomm",
    "symbol": "QCOM",
-   "last": 166.09,
-   "prev": 157.21,
-   "pct": 5.65,
-   "change": 8.88,
+   "last": 166.79,
+   "prev": 157.22,
+   "pct": 6.09,
+   "change": 9.57,
    "time": null,
    "closes": [
     168.52,
@@ -472,9 +472,9 @@
   {
    "name": "2-year Treasury",
    "short": "2Y",
-   "last": 4.793,
+   "last": 4.804,
    "prev": 4.713,
-   "bp": 8.0,
+   "bp": 9.1,
    "live": true,
    "asof": null,
    "source": "CNBC"
@@ -482,9 +482,9 @@
   {
    "name": "5-year Treasury",
    "short": "5Y",
-   "last": 4.807,
-   "prev": 4.723000000000001,
-   "bp": 8.4,
+   "last": 4.816,
+   "prev": 4.723,
+   "bp": 9.3,
    "live": true,
    "asof": null,
    "source": "CNBC"
@@ -492,9 +492,9 @@
   {
    "name": "10-year Treasury",
    "short": "10Y",
-   "last": 4.971,
+   "last": 4.979,
    "prev": 4.8950000000000005,
-   "bp": 7.6,
+   "bp": 8.4,
    "live": true,
    "asof": null,
    "source": "CNBC"
@@ -502,9 +502,9 @@
   {
    "name": "30-year Treasury",
    "short": "30Y",
-   "last": 5.362,
+   "last": 5.37,
    "prev": 5.297,
-   "bp": 6.5,
+   "bp": 7.3,
    "live": true,
    "asof": null,
    "source": "CNBC"
@@ -541,10 +541,24 @@
  },
  "stories": [
   {
-   "title": "S&P 500, Nasdaq jump 2% as chips extend rally; Lutnick testimony in focus",
+   "title": "Nasdaq vaults over 3% as Nvidia leads chip rebound; Lutnick defends export curbs",
    "source": "Reuters",
    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5",
-   "time": "2026-12-17T15:28:29+00:00",
+   "time": "2026-12-17T17:25:08+00:00",
+   "top": true
+  },
+  {
+   "title": "Stellantis stock rebounds as automaker \u2018firmly denies\u2019 plans for a capital raise",
+   "source": "CNBC",
+   "link": "https://www.cnbc.com/2026/12/17/stellantis-stla-stock-capital-raise.html",
+   "time": "2026-12-17T17:08:07+00:00",
+   "top": true
+  },
+  {
+   "title": "Stock Market Today: Stock Market News And Analysis",
+   "source": "Investor's Business Daily",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8zdGl1MmxTM2JJa2pLNlFSWVhuZUd1ekRIeVpDcGVqckVJcloxaWlnRHJ3b0hqb291NXk4dlo0SmRQNlhDaGpubDh6ZWNTUHZiYVhjOVJINUxSYXE0NHRiNVE2OW51R2h4N1daaXRIdzVBR1UxT0g4?oc=5",
+   "time": "2026-12-17T15:38:00+00:00",
    "top": true
   },
   {
@@ -560,63 +574,49 @@
    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNcF9qT0ZNZk5EWm1GUUV0U2JubzFuMjVqSnJDeTF2M1pISlJXckx2eVZPSDhlX0l2aUhkTnRJcUtkQThPVEQtWHRXSkhPQzR4S243dl90LWdVR3FjS3NFbnRMSHhXMUVSZVVCQUR6d0tJaUEwb01LdlNyYlNTSWQ0LTVzRThVNUotSENDckVIeEpiYmo1Y01SeVp5SmQ2aHU4azZNM0syZWQ3d3g2V2RsUklVSmRwZWhPenc?oc=5",
    "time": "2026-12-17T13:49:00+00:00",
    "top": true
-  },
-  {
-   "title": "Dow Jones Futures Rise With Micron Earnings, Lutnick Testimony Due; Seven New Buys",
-   "source": "Investor's Business Daily",
-   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQTE1HRnV6QTN4WTNRYjhHNmVZZU9nN0E1TUdYWGVScEgtcjJyT0xHYkNNVWpCLU5UVHpORE1FN1czNE9DdzdJZVFLalV2VXRwV0hjbTJQNFI1RHdjcHV0MThHMU5PRTF3clZDLWhnOEtnNTNRQWNYU3daQkViSVZ5aVRpZ0hRZGFFNl8yTldGWXFqN3J2clpFZ2ZUZjRkNVJuLTgtd0JEMG0yS1lnZG5GWTJncG8yZWU5VWtMWnVRMHRnd2plVWtpaXhYZUotRXBOa3hN?oc=5",
-   "time": "2026-12-17T13:12:00+00:00",
-   "top": true
-  },
-  {
-   "title": "Wall Street Extends Tech Rally As All Three Index Futures Advance \u2014 MU, BB, RKLB, WULF Stocks In Focus",
-   "source": "Yahoo Finance",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOOEhkbGhGUnZRVHJNdEo0WkNDQW1FRVNuOWlteVAtNGk4b1VkWV9xcVZtUHprNE5ySWZHSlNCOXl0dHZVbk1lZzRkcy16TzdUM1FzS3lhVWxCTl8tZGpfTUc2bThKSEl4ZVhVUkFVYWFoMW9xZnBMX2xmNXprMThqc05scTVjNnI2M0JqT3VNQVAtY0hJRWNuTHBaOA?oc=5",
-   "time": "2026-12-17T10:41:38+00:00",
-   "top": true
   }
  ],
  "headlines": [
   {
-   "title": "Nvidia Stock Rises As Commerce Secretary Decries 'Fake News'",
-   "source": "Investor's Business Daily",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbHNFZEQ2Y1VqMjAzRmx6SEh3QXVVcXpDTFdWenhFRW80Zm4xY0Mwb3RyRjZVbVpPcWZ1RWdIU0Q2UDF1OE1lQVU1aHN5eVdjbU1VWkY0MWtZODhQaHhUVndoOTNRWmdkMzA3aWJwOVZzenhWY2gtTk9sOXpuYWZpdmhrZzRRdDIwYmpDaEZLX3RCWHU2UGRZ?oc=5",
-   "time": "2026-12-17T16:03:00+00:00",
+   "title": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing",
+   "source": "AP News",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWWwyYkNQZ1lTNmN0cENRQ0RyWXJ2dnZLdVl1SG45U29XMWloMDNZNjJycWlqbnhpY0c4c0F5elBjb09LT2FDNFRSZ3VtOEctZU1feWZPUlhQYVBBOGJqWGhscEN3UEFxdXgwSkVuaFBjakNZZWhXdGZ3dDJwRmlpNmp4cWFDSVA1TEpoRWlqcU1SR2N5clM3cXFiaVhKaW1NS2lSck1hZw?oc=5",
+   "time": "2026-12-17T18:10:00+00:00",
    "top": true
   },
   {
-   "title": "Lutnick faces Congress over Nvidia chip-smuggling allegations",
-   "source": "Axios",
-   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5EMFJoZDlVZll4a1ZWTktrbmdJbFZYR0hQOWl2WHVITTBFTFNSQTh0amFmaFdtUklWcjY5dGlabnFPUTExcWw5WlllX2RGeGF5LXp0T3MtdGM3RzEtelRvME15bDFnUEc2QVBMMU5vNW1CeEZDQjlHVklMRng?oc=5",
-   "time": "2026-12-17T15:37:35+00:00",
-   "top": true
-  },
-  {
-   "title": "Commerce Secretary Lutnick expects indictment of key figure in Nvidia scandal",
+   "title": "Lutnick expects indictment of key figure in Nvidia scandal, faces fiery Senate criticism",
    "source": "Reuters",
    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMjgzZE03NmFIYUtfSlVEWXNhaGtaTm1iejItVGtNaGp6aW1LUGVVMUtndXVtYTdQTmljamRINmVZZ1JCb1JmbmZJUXE5Nkd4aTc5RVh4aFJoTmxHa2ZlTzJlekdybUdjX2VCcnV0Y1VlVjh3b0Fid2VSbHltS3NLYjh4bkpEdlZOYU5xYzdsQzdmRm9FOUx6Vkk4cmdLdlNXZGh2c3d1QjN0VjNiTzVKZVFGZw?oc=5",
-   "time": "2026-12-17T15:35:39+00:00",
+   "time": "2026-12-17T17:58:09+00:00",
    "top": true
   },
   {
-   "title": "Musk Denies SpaceX, Broadcom Chip Report; Pledges Shares To Trump Accounts",
-   "source": "Investor's Business Daily",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQUE5wNW82MDI4bkpBSG9CT19Ed2thMm5iTlc0Sm1fcG1ueWdhVk9DbEFIMUZyTnZDN21Gb1lPeE9sX3dENENKUHFsdEY5akVrN1RUdWFjbUNpcVdpeXFMc25xQVM1d01ULU1PeG0tQVUzcl9MLU5oeHlFYk80UklRSGVzYU5FTXl6N2dLdk13UVhaVWdaaUhrTW1R?oc=5",
-   "time": "2026-12-17T15:30:00+00:00",
+   "title": "Four takeaways from Commerce Secretary Lutnick's testimony on Nvidia",
+   "source": "Reuters",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOX0JaTkYzRHlMY1IwbkpVSXI5bkhqaDhsWThNOUQ2THVVVUVnckkxMjFRdDhGOEp2bGxBaXdEV1FhNDBVT2U3cEoxUWFPbE5qdVUyXzVRRjBSMTBQRGp4UkI4M3RHOTg2akQ3UkxPQTVJV3pEMHFaaTJsLXBmUEdyNlJtUjJ4enBNNE5RbzIxR0dRdFJieHV5UTUzZUxCM0Y0azdabGRsTzBwd0Z1WjU2Wkdn?oc=5",
+   "time": "2026-12-17T17:53:31+00:00",
    "top": true
   },
   {
-   "title": "Nvidia\u2019s stock is on track for its biggest gain since the day of Jensen Huang\u2019s return",
+   "title": "Lutnick stands ground, blasts media in heated Nvidia hearing",
+   "source": "Axios",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5EMFJoZDlVZll4a1ZWTktrbmdJbFZYR0hQOWl2WHVITTBFTFNSQTh0amFmaFdtUklWcjY5dGlabnFPUTExcWw5WlllX2RGeGF5LXp0T3MtdGM3RzEtelRvME15bDFnUEc2QVBMMU5vNW1CeEZDQjlHVklMRng?oc=5",
+   "time": "2026-12-17T17:53:05+00:00",
+   "top": true
+  },
+  {
+   "title": "Lutnick hit with bipartisan backlash as he defends his handling of Nvidia\u2019s advanced chips at Senate hearing",
    "source": "MarketWatch",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOSm1HaW5GRVNtS25BckNKdG5zRk1xU1hwMzEtYlRlUjc1Qm9Bb2czTEI3WTFTWV9yY3lxQlNLbTA1UzluUURBa1BWTHJHS0Rzb084VXNUVHVHUWFsNDZjLTFPbG9XaTJQbU5lb081NFZuSmtVLTJON25TNWpwQWZCNl9jMkctSS04VDl2ODdFMjV4TGd5bElvY3pGTnVXUDdHcmNVSVRjSzBBdDRKRHVWdm55dlFLZXNtREZUNWtsU2xsUUQ1aHc?oc=5",
-   "time": "2026-12-17T15:30:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPdzhBUWdzcDNhTEU2aFE5Q2hYMDNHa2VMazZaRWJkSU5BLWpuUkFRRTVSbU5yRXJFbHE2QUp4SjJJRlBDUkJKSzBjVUNwZjZUOXkxZzlZalNOd1VFT3Z0SUREckZnUlk0eU1VS19hbFI3aHRWTjNyVW8zbk9NM3M3dXlwcVI5LTBRMEF6U3JVelVQMnlvQ2xKSWlmOWZfQno4bm5MdWlwamJwVUh5VkFtMUlkM0RjUUo0WGVwZG5fOFpsWlhsU1hBTVNfUlNVTlRZZkdpRnVlZG94UE5wSmhzajJYSFdBNWM?oc=5",
+   "time": "2026-12-17T17:47:00+00:00",
    "top": true
   },
   {
-   "title": "Nvidia and Anthropic: The Unlikely Dream Team Saving the Stock Market",
-   "source": "Barron's",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQY2VTaU9sMEZqSW4tTTBkdmJtYmtoc0xxMmtXQVVoX2xNT2tJTjhFRUZuLU12LUttMnN3aFZHVlZ5dnNLekZ3UDRCU1dhT0xkRk5jdzJSVHg2dEFFNEp2Rm9yTTNURUNrY2NwckphWlVTWkM0d2h1Q0Y1R01MM1pKNw?oc=5",
-   "time": "2026-12-17T15:13:00+00:00",
+   "title": "Nvidia\u2019s board told to testify publicly about chip smuggling next year",
+   "source": "TechCrunch",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQmFVd0IzZ21yQ2VWQ1g3Mmg1YmpCM0ZvMTlNdzVtVVBlQ21Wbkx0MkpkQjI0VE1ZUmY3Q2xZR1hIejltbk0tU2doenNESmpYaXAyb0RqbFc3NmR0OWYtRHFGMTJ3V3dxM2ZmTV9heE9MN1NUUGhpa0ZwaDJvcGRvcDVvelo2T1lmWExpQjZLb2tpMlQ4azY4M2VwV0MtXzFtaVdPbjFkZw?oc=5",
+   "time": "2026-12-17T17:42:57+00:00",
    "top": true
   }
  ],
@@ -624,37 +624,37 @@
   {
    "symbol": "MU",
    "name": "Micron Technology",
-   "cap": 841926970000.0,
+   "cap": 908226790000.0,
    "when": "after the close"
   },
   {
    "symbol": "ACN",
    "name": "Accenture",
-   "cap": 152815714000.0,
+   "cap": 148199981000.0,
    "when": "before the open"
   },
   {
    "symbol": "CTAS",
    "name": "Cintas",
-   "cap": 85978669000.0,
+   "cap": 86399566000.0,
    "when": "before the open"
   },
   {
    "symbol": "NKE",
    "name": "Nike",
-   "cap": 50203439000.0,
+   "cap": 49891525000.0,
    "when": "after the close"
   },
   {
    "symbol": "GIS",
    "name": "General Mills",
-   "cap": 16404201500.0,
+   "cap": 16195673100.0,
    "when": "before the open"
   },
   {
    "symbol": "FDS",
    "name": "FactSet Research Systems",
-   "cap": 10274818000.0,
+   "cap": 10669488100.0,
    "when": "before the open"
   }
  ],
@@ -673,15 +673,15 @@
   "ok    FRED DJIA history (32)",
   "ok    FRED VIX history (33)",
   "ok    Treasury.gov 2026 (240)",
-  "ok    Top stories feeds.content.dowjones.io (13)",
+  "ok    Top stories feeds.content.dowjones.io (12)",
   "ok    Top stories feeds.content.dowjones.io (0)",
-  "ok    Top stories www.cnbc.com (9)",
-  "ok    Top stories www.cnbc.com (3)",
-  "ok    Top stories news.google.com (34)",
-  "ok    Chip news news.google.com (91)",
-  "ok    Chip news news.google.com (74)",
+  "ok    Top stories www.cnbc.com (11)",
+  "ok    Top stories www.cnbc.com (2)",
+  "ok    Top stories news.google.com (40)",
+  "ok    Chip news news.google.com (92)",
+  "ok    Chip news news.google.com (80)",
   "FAIL  Chip news feeds.finance.yahoo.com: HTTPError: HTTP Error 429: Too Many Requests",
   "ok    Nasdaq earnings (6)"
  ],
- "slot": null
+ "slot": "midday"
 }
