@@ -55,9 +55,37 @@ class Parsers(unittest.TestCase):
             {"symbol": "NVDA", "last": "1,180.50", "change": "-5.50", "ExtendedMktQuote": {"type": "PRE_MKT", "last": "1,190.00", "change_pct": "+0.80%"}},
             {"symbol": "BAD"}]}}))
         self.assertEqual(got["US10Y"]["last"], 4.895)
+        self.assertAlmostEqual(got["US10Y"]["prev"], 4.839)
         self.assertAlmostEqual(got["NVDA"]["prev"], 1186.0)
+        self.assertAlmostEqual(got["NVDA"]["pct"], -5.5 / 1186.0 * 100)
         self.assertEqual(got["NVDA"]["extended"]["label"], "pre-market")
         self.assertNotIn("BAD", got)
+
+    def test_cnbc_prefers_its_own_change(self):
+        # after the close CNBC repeats the close as previous_day_closing; the change fields still hold the day's move
+        got = brief.parse_cnbc(json.dumps({"FormattedQuoteResult": {"FormattedQuote": [
+            {"symbol": ".SPX", "last": "6,974.08", "change": "+80.62", "change_pct": "+1.17%", "previous_day_closing": "6,974.08"}]}}))
+        self.assertAlmostEqual(got[".SPX"]["pct"], 1.17)
+        self.assertAlmostEqual(got[".SPX"]["prev"], 6893.46)
+
+    def test_spark_both_shapes(self):
+        one = brief.parse_spark(json.dumps({"NVDA": {"close": [1, 2, None, 3]}, "AMD": {"close": [1]}}))
+        self.assertEqual(one, {"NVDA": [1, 2, 3]})
+        two = brief.parse_spark(json.dumps({"spark": {"result": [{"symbol": "^VIX", "response": [{"indicators": {"quote": [{"close": [20, 21, 22]}]}}]}]}}))
+        self.assertEqual(two, {"^VIX": [20, 21, 22]})
+        with self.assertRaises(ValueError):
+            brief.parse_spark("{}")
+
+    def test_nasdaq_history(self):
+        rows = [{"date": "12/16/2026", "close": "$123.28"}, {"date": "12/15/2026", "close": "$120.00"}, {"date": "12/14/2026", "close": "$119.50"}]
+        self.assertEqual(brief.parse_nasdaq_history(json.dumps({"data": {"tradesTable": {"rows": rows}}})), [119.5, 120.0, 123.28])
+
+    def test_news_filters(self):
+        self.assertTrue(brief.SKIP_TITLE.search("I retired at 45 with $5 million. Why can I only justify splurging?"))
+        self.assertTrue(brief.SKIP_TITLE.search("Nvidia Stock Is Down. History Suggests a $5,000 Investment Could Be Worth This Much"))
+        self.assertFalse(brief.SKIP_TITLE.search("Treasury yields climb ahead of the Fed decision"))
+        self.assertTrue(brief.SKIP_SOURCE.search("The Motley Fool"))
+        self.assertTrue(brief.TOP_SOURCE.search("Reuters"))
 
     def test_treasury(self):
         rows = brief.parse_treasury('Date,"1 Mo","2 Yr","10 Yr","30 Yr"\n12/15/2026,4.60,4.69,4.84,5.24\n12/16/2026,4.61,4.71,4.90,5.30\n')

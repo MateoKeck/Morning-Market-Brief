@@ -51,11 +51,12 @@ def load_watchlist() -> list[tuple[str, str]]:
 
 # name, Yahoo symbol, CNBC symbol (the second source, used when Yahoo does not answer)
 FUTURES = [("S&P 500 futures", "ES=F", "@SP.1"), ("Nasdaq 100 futures", "NQ=F", "@ND.1"),
-           ("Dow futures", "YM=F", "@DJ.1"), ("Russell 2000 futures", "RTY=F", None)]
+           ("Dow futures", "YM=F", "@DJ.1"), ("Russell 2000 futures", "RTY=F", "@RTY.1")]
 INDEXES = [("S&P 500", "^GSPC", ".SPX"), ("Nasdaq Composite", "^IXIC", ".IXIC"),
            ("Dow Industrials", "^DJI", ".DJI"), ("Russell 2000", "^RUT", ".RUT")]
 CROSS = [("US dollar index", "DX-Y.NYB", ".DXY"), ("Crude oil (WTI)", "CL=F", "@CL.1"),
-         ("Gold", "GC=F", "@GC.1"), ("Bitcoin", "BTC-USD", None)]
+         ("Gold", "GC=F", "@GC.1"), ("Bitcoin", "BTC-USD", "BTC.CM=")]
+OPTIONAL = {"Russell 2000 futures", "Bitcoin"}   # left off the page when no source has them
 VIX = ("VIX", "^VIX", ".VIX")
 SOX = ("PHLX Semiconductor index", "^SOX", ".SOX")
 SEMIS = load_watchlist()
@@ -67,13 +68,23 @@ RATES = [("2-year Treasury", "2Y", "2 Yr", "US2Y", None, "DGS2"),
 CURVE = [("3M", "3 Mo"), ("1Y", "1 Yr"), ("2Y", "2 Yr"), ("5Y", "5 Yr"), ("10Y", "10 Yr"), ("30Y", "30 Yr")]
 CHIP_WORDS = ["nvidia", "amd", "advanced micro", "tsmc", "taiwan semi", "intel", "broadcom", "qualcomm",
               "semiconductor", "chipmaker", "chip stock", "chips", "micron", "asml", "foundry"]
-STORY_FEEDS = ["https://www.cnbc.com/id/20910258/device/rss/rss.html",
-               "https://feeds.content.dowjones.io/public/rss/mw_topstories",
-               "https://news.google.com/rss/search?q=" + urllib.parse.quote("stock market today Wall Street when:12h")
-               + "&hl=en-US&gl=US&ceid=US:en"]
-CHIP_FEEDS = ["https://news.google.com/rss/search?q=" + urllib.parse.quote(
-                  "(Nvidia OR AMD OR TSMC OR Intel OR Broadcom OR Qualcomm OR semiconductor) stock when:1d")
-              + "&hl=en-US&gl=US&ceid=US:en",
+MARKET_WORDS = ["stock", "wall street", "s&p", "nasdaq", "dow", "futures", "fed", "treasury", "yield", "inflation", "rate",
+                "earnings", "market", "shares", "bond", "oil", "dollar", "tariff", "jobs", "economy", "rally", "selloff", "investors"]
+SKIP_TITLE = re.compile(r"^(i|my|we|our|should i|can i|how i)\b|should you buy|could be worth|history suggests|prediction|"
+                        r"millionaire|jim cramer|\bstocks? to (buy|watch|sell)\b|\$\d[\d,]* investment|here.s (why|how)|affair", re.I)
+SKIP_SOURCE = re.compile(r"motley fool|benzinga|insider monkey|24/7 wall|zacks|tipranks|seeking alpha|investorplace|marketbeat|"
+                         r"simply wall|gurufocus|stocktwits|thestreet|investing\.com|finbold|ad hoc news", re.I)
+TOP_SOURCE = re.compile(r"reuters|bloomberg|cnbc|wall street journal|wsj|barron|financial times|marketwatch|associated press|ap news|"
+                        r"nikkei|new york times|investor.s business daily|axios|the information|fortune|techcrunch|the verge|digitimes|"
+                        r"ee times|tom.s hardware|ars technica|south china morning post|semafor|yahoo finance|the economist", re.I)
+GOOGLE = "https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
+STORY_FEEDS = ["https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+               "https://feeds.content.dowjones.io/public/rss/mw_marketpulse",
+               "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+               "https://www.cnbc.com/id/20910258/device/rss/rss.html",
+               GOOGLE.format(q=urllib.parse.quote("stock market Wall Street futures when:12h"))]
+CHIP_FEEDS = [GOOGLE.format(q=urllib.parse.quote("(Nvidia OR AMD OR TSMC OR Intel OR Broadcom OR Qualcomm OR semiconductor) when:1d")),
+              GOOGLE.format(q=urllib.parse.quote("semiconductor chip stocks when:1d")),
               "https://feeds.finance.yahoo.com/rss/2.0/headline?s=" + ",".join(t for _, t in SEMIS) + "&region=US&lang=en-US"]
 
 
@@ -107,7 +118,7 @@ def get(parse, url: str, label: str, log: list, **kw):
     except Exception as err:
         log.append(f"PARSE {label}: {type(err).__name__} {str(err)[:80]} | starts {body[:160]!r}")
         return None
-    log.append(f"ok    {label}")
+    log.append(f"ok    {label}" + (f" ({len(out)})" if isinstance(out, (list, dict)) else ""))
     return out
 
 
@@ -177,18 +188,18 @@ def parse_yahoo_extended(text: str) -> dict | None:
 
 
 def parse_cnbc(text: str) -> dict:
-    """CNBC quote service -> {symbol: {last, prev, extended}}."""
+    """CNBC quote service -> {symbol: {last, prev, change, pct, extended}}."""
     quotes = (json.loads(text).get("FormattedQuoteResult") or {}).get("FormattedQuote") or []
     if isinstance(quotes, dict):
         quotes = [quotes]
     out = {}
     for q in quotes:
-        last, change = num(q.get("last")), num(q.get("change"))
-        prev = num(q.get("previous_day_closing"))
-        if prev is None and last is not None and change is not None:
-            prev = last - change
+        last, change, pct = num(q.get("last")), num(q.get("change")), num(q.get("change_pct"))
         if last is None:
             continue
+        prev = last - change if change is not None else num(q.get("previous_day_closing"))
+        if pct is None and prev:
+            pct = (last / prev - 1) * 100
         ext = q.get("ExtendedMktQuote") or {}
         ext_last, ext_pct = num(ext.get("last")), num(ext.get("change_pct"))
         extended = None
@@ -196,7 +207,31 @@ def parse_cnbc(text: str) -> dict:
             kind = str(ext.get("type") or "").upper()
             extended = {"price": ext_last, "pct": ext_pct,
                         "label": "pre-market" if "PRE" in kind else "after hours", "time": None}
-        out[q.get("symbol")] = {"last": last, "prev": prev, "time": None, "closes": [], "extended": extended}
+        out[q.get("symbol")] = {"last": last, "prev": prev, "change": change if change is not None else (last - prev if prev else None),
+                                "pct": pct, "time": None, "closes": [], "extended": extended}
+        if os.environ.get("BRIEF_DEBUG") and q.get("symbol") in ("NVDA", ".SPX", "@SP.1", "US10Y"):
+            DEBUG.append("raw " + json.dumps(q)[:900])
+    return out
+
+
+DEBUG: list[str] = []
+
+
+def parse_spark(text: str) -> dict:
+    """Yahoo spark API (one call, many symbols) -> {symbol: [recent closes]}. Accepts both response shapes."""
+    data, out = json.loads(text), {}
+    if "spark" in data:
+        for item in (data["spark"].get("result") or []):
+            resp = (item.get("response") or [{}])[0]
+            closes = ((resp.get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
+            out[item.get("symbol")] = [round(c, 4) for c in closes if c is not None][-22:]
+    else:
+        for symbol, body in data.items():
+            if isinstance(body, dict):
+                out[symbol] = [round(c, 4) for c in (body.get("close") or []) if c is not None][-22:]
+    out = {k: v for k, v in out.items() if len(v) >= 3}
+    if not out:
+        raise ValueError("no series")
     return out
 
 
@@ -233,7 +268,7 @@ def parse_fred(text: str) -> list[tuple[dt.date, float]]:
     return rows
 
 
-def parse_rss(text: str, now: dt.datetime, words: list[str] | None = None, max_age_hours: int = 30) -> list[dict]:
+def parse_rss(text: str, now: dt.datetime, words: list[str] | None = None, max_age_hours: int = 30, default_source: str = "") -> list[dict]:
     """RSS feed -> [{title, source, link, time}] for recent items, newest first. `words` keeps only on-topic titles."""
     items, seen = [], set()
     root = ET.fromstring(text)
@@ -255,7 +290,7 @@ def parse_rss(text: str, now: dt.datetime, words: list[str] | None = None, max_a
         if not -3600 < (now - when).total_seconds() < max_age_hours * 3600:
             continue
         seen.add(key)
-        items.append({"title": title, "source": source or feed_name, "link": (item.findtext("link") or "").strip(),
+        items.append({"title": title, "source": source or default_source or feed_name, "link": (item.findtext("link") or "").strip(),
                       "time": when.astimezone(dt.timezone.utc).isoformat()})
     items.sort(key=lambda i: i["time"], reverse=True)
     return items
@@ -280,26 +315,20 @@ def parse_earnings(text: str, floor: float = 10e9) -> list[dict]:
 YAHOO = "https://query{n}.finance.yahoo.com/v8/finance/chart/{sym}?{args}"
 
 
-def yahoo(symbol: str, args: str, parse, log: list, label: str):
-    for n in (1, 2):
-        out = get(parse, YAHOO.format(n=n, sym=urllib.parse.quote(symbol), args=args), f"Yahoo {label}", log)
-        if out is not None:
-            return out
-    return None
-
-
 def quote(name, symbol, cnbc_symbol, cnbc, log, extended=False) -> dict:
-    """One row: Yahoo first, CNBC second. Never raises."""
+    """One row: CNBC first, Yahoo second. Never raises."""
     row = {"name": name, "symbol": symbol, "last": None, "prev": None, "pct": None, "change": None,
            "time": None, "closes": [], "extended": None, "source": None}
-    got = yahoo(symbol, "range=1mo&interval=1d", parse_yahoo_daily, log, symbol)
-    if got:
-        row.update(got, source="Yahoo Finance")
-        if extended:
-            row["extended"] = yahoo(symbol, "range=1d&interval=5m&includePrePost=true", parse_yahoo_extended, [], symbol)
-    elif cnbc_symbol and cnbc.get(cnbc_symbol):
+    if cnbc_symbol and cnbc.get(cnbc_symbol):
         row.update(cnbc[cnbc_symbol], source="CNBC")
-    if row["last"] is not None and row["prev"]:
+    else:
+        got = get(parse_yahoo_daily, YAHOO.format(n=1, sym=urllib.parse.quote(symbol), args="range=1mo&interval=1d"), f"Yahoo {symbol}", log)
+        if got:
+            row.update(got, source="Yahoo Finance")
+            if extended:
+                row["extended"] = get(parse_yahoo_extended, YAHOO.format(n=1, sym=urllib.parse.quote(symbol),
+                                      args="range=1d&interval=5m&includePrePost=true"), f"Yahoo {symbol} extended", [])
+    if row["last"] is not None and row["prev"] and row["pct"] is None:
         row["change"] = row["last"] - row["prev"]
         row["pct"] = (row["last"] / row["prev"] - 1) * 100
     return row
@@ -310,23 +339,81 @@ def session(now: dt.datetime) -> str:
     minutes = local.hour * 60 + local.minute
     if local.weekday() >= 5:
         return "Weekend"
+    if minutes < 4 * 60:
+        return "Overnight"
     if minutes < 9 * 60 + 30:
         return "Pre-market"
     return "Market open" if minutes < 16 * 60 else "After the close"
 
 
+def parse_nasdaq_history(text: str) -> list[float]:
+    """Nasdaq historical prices -> recent closes, oldest first."""
+    rows = (((json.loads(text).get("data") or {}).get("tradesTable") or {}).get("rows")) or []
+    closes = [num(r.get("close")) for r in rows]
+    closes = [c for c in closes if c is not None][:22][::-1]
+    if len(closes) < 3:
+        raise ValueError("fewer than three closes")
+    return closes
+
+
+def feed_source(url: str) -> str:
+    if "cnbc.com" in url:
+        return "CNBC"
+    if "RSSMarketsMain" in url:
+        return "The Wall Street Journal"
+    return "MarketWatch" if "dowjones" in url else ""
+
+
+def pick_news(feeds: list[str], label: str, now: dt.datetime, log: list, words: list[str], limit: int, hours: int, skip: set) -> list[dict]:
+    """Merge several feeds, drop advice columns and stock-tip sites, and put the best-known outlets first."""
+    pool, seen = [], set(skip)
+    for feed in feeds:
+        found = get(parse_rss, feed, f"{label} {urllib.parse.urlparse(feed).netloc}", log, now=now, words=words,
+                    max_age_hours=hours, default_source=feed_source(feed)) or []
+        for item in found:
+            key = re.sub(r"[^a-z0-9]+", " ", item["title"].lower()).strip()
+            if key in seen or SKIP_TITLE.search(item["title"]) or SKIP_SOURCE.search(item["source"] or ""):
+                continue
+            seen.add(key)
+            item["top"] = bool(TOP_SOURCE.search(item["source"] or ""))
+            pool.append(item)
+    pool.sort(key=lambda i: (i["top"], i["time"]), reverse=True)
+    return pool[:limit]
+
+
 def collect(now: dt.datetime) -> dict:
     log: list[str] = []
+    DEBUG.clear()
     symbols = [c for _, _, c in FUTURES + INDEXES + CROSS if c] + [VIX[2], SOX[2]] + [t for _, t in SEMIS] + [r[3] for r in RATES]
     cnbc = get(parse_cnbc, "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols="
-               + urllib.parse.quote("|".join(symbols), safe="|@.") + "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json",
+               + urllib.parse.quote("|".join(symbols), safe="|@.=") + "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json",
                "CNBC quotes", log) or {}
 
-    futures = [quote(n, y, c, cnbc, log) for n, y, c in FUTURES]
+    def keep(rows):
+        return [r for r in rows if r["last"] is not None or r["name"] not in OPTIONAL]
+
+    futures = keep([quote(n, y, c, cnbc, log) for n, y, c in FUTURES])
     indexes = [quote(n, y, c, cnbc, log) for n, y, c in INDEXES]
-    cross = [quote(n, y, c, cnbc, log) for n, y, c in CROSS]
+    cross = keep([quote(n, y, c, cnbc, log) for n, y, c in CROSS])
     vix, sox = quote(*VIX, cnbc, log), quote(*SOX, cnbc, log)
     semis = [quote(n, t, t, cnbc, log, extended=True) for n, t in SEMIS]
+
+    # One-month history for the small charts: one Yahoo call for everything, then Nasdaq and FRED as backups
+    need = [r for r in futures + indexes + cross + semis + [vix, sox] if r["last"] is not None and len(r["closes"]) < 3]
+    if need:
+        series = get(parse_spark, "https://query1.finance.yahoo.com/v8/finance/spark?symbols="
+                     + urllib.parse.quote(",".join(r["symbol"] for r in need), safe=",") + "&range=1mo&interval=1d", "Yahoo history", log) or {}
+        for row in need:
+            row["closes"] = series.get(row["symbol"], [])
+    start = (now - dt.timedelta(days=45)).date().isoformat()
+    for row in semis:
+        if row["last"] is not None and len(row["closes"]) < 3:
+            row["closes"] = get(parse_nasdaq_history, f"https://api.nasdaq.com/api/quote/{row['symbol']}/historical?assetclass=stocks"
+                                f"&fromdate={start}&limit=30&todate={now.date().isoformat()}", f"Nasdaq history {row['symbol']}", log) or []
+    if vix["last"] is not None and len(vix["closes"]) < 3:
+        series = get(parse_fred, "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS", "FRED VIX history", log)
+        if series:
+            vix["closes"] = [v for _, v in series[:21]][::-1] + [vix["last"]]
 
     # Treasury yields: live from CNBC or Yahoo when possible, official closing yields otherwise
     official = []
@@ -343,7 +430,7 @@ def collect(now: dt.datetime) -> dict:
         if hit and hit["last"] and hit["prev"]:
             row.update(last=hit["last"], prev=hit["prev"], live=True, source="CNBC")
         elif ysym:
-            got = yahoo(ysym, "range=5d&interval=1d", parse_yahoo_daily, log, ysym)
+            got = get(parse_yahoo_daily, YAHOO.format(n=1, sym=urllib.parse.quote(ysym), args="range=5d&interval=1d"), f"Yahoo {ysym}", log)
             if got and got["prev"]:
                 scale = 10 if got["last"] > 20 else 1   # some feeds quote the yield times ten
                 row.update(last=got["last"] / scale, prev=got["prev"] / scale, live=True, source="Yahoo Finance")
@@ -363,23 +450,16 @@ def collect(now: dt.datetime) -> dict:
         if all(v is not None for _, v in points):
             curve = {"asof": official[0][0].isoformat(), "points": points}
 
-    def first_feed(feeds, words, label):
-        for feed in feeds:
-            items = get(parse_rss, feed, f"{label} {urllib.parse.urlparse(feed).netloc}", log, now=now, words=words)
-            if items and len(items) >= 3:
-                return items
-        return []
-
-    stories = first_feed(STORY_FEEDS, None, "Top stories")[:5]
-    seen = {s["title"] for s in stories}
-    headlines = [h for h in first_feed(CHIP_FEEDS, CHIP_WORDS, "Chip news") if h["title"] not in seen][:6]
+    stories = pick_news(STORY_FEEDS, "Top stories", now, log, MARKET_WORDS, 5, 18, set())
+    taken = {re.sub(r"[^a-z0-9]+", " ", s["title"].lower()).strip() for s in stories}
+    headlines = pick_news(CHIP_FEEDS, "Chip news", now, log, CHIP_WORDS, 6, 30, taken)
     today = now.astimezone(EASTERN).date().isoformat()
     earnings = get(parse_earnings, f"https://api.nasdaq.com/api/calendar/earnings?date={today}", "Nasdaq earnings", log) or []
 
-    return {"generated": now.astimezone(dt.timezone.utc).isoformat(), "date": now.astimezone(PACIFIC).date().isoformat(),
+    return {"generated": now.astimezone(dt.timezone.utc).isoformat(), "date": today,
             "session": session(now), "futures": futures, "indexes": indexes, "cross": cross, "vix": vix, "sox": sox,
             "semis": semis, "rates": rates, "curve": curve, "stories": stories, "headlines": headlines,
-            "earnings": earnings, "log": log}
+            "earnings": earnings, "log": log + DEBUG}
 
 
 # ---------------------------------------------------------------- words
@@ -760,7 +840,7 @@ def scheduled_slot(now: dt.datetime, root: Path) -> tuple[str | None, str]:
         return None, f"nothing is due at {clock(now.isoformat(), PACIFIC)}"
     try:
         old = json.loads((root / "data" / "latest.json").read_text(encoding="utf8"))
-        if old.get("date") == local.date().isoformat() and old.get("slot") == due[-1]:
+        if old.get("date") == now.astimezone(EASTERN).date().isoformat() and old.get("slot") == due[-1]:
             return None, f"the {due[-1]} build is already done"
     except (OSError, ValueError):
         pass
