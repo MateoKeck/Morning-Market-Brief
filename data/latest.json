@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-17T08:40:05.787297+00:00",
+ "generated": "2026-12-17T09:34:48.953588+00:00",
  "date": "2026-12-17",
- "session": "Overnight",
+ "session": "Pre-market",
  "futures": [
   {
    "name": "S&P 500 futures",
    "symbol": "ES=F",
-   "last": 7093.25,
+   "last": 7101.75,
    "prev": 7032.75,
-   "pct": 0.86,
-   "change": 60.5,
+   "pct": 0.98,
+   "change": 69.0,
    "time": null,
    "closes": [],
    "extended": null,
@@ -18,10 +18,10 @@
   {
    "name": "Nasdaq 100 futures",
    "symbol": "NQ=F",
-   "last": 26883.75,
+   "last": 26958.0,
    "prev": 26520.25,
-   "pct": 1.37,
-   "change": 363.5,
+   "pct": 1.65,
+   "change": 437.75,
    "time": null,
    "closes": [],
    "extended": null,
@@ -30,10 +30,10 @@
   {
    "name": "Dow futures",
    "symbol": "YM=F",
-   "last": 48533.0,
+   "last": 48502.0,
    "prev": 48319.0,
-   "pct": 0.44,
-   "change": 214.0,
+   "pct": 0.38,
+   "change": 183.0,
    "time": null,
    "closes": [],
    "extended": null,
@@ -160,10 +160,10 @@
   {
    "name": "US dollar index",
    "symbol": "DX-Y.NYB",
-   "last": 106.337,
-   "prev": 106.61800000000001,
-   "pct": -0.26,
-   "change": -0.281,
+   "last": 106.273,
+   "prev": 106.618,
+   "pct": -0.32,
+   "change": -0.345,
    "time": null,
    "closes": [],
    "extended": null,
@@ -172,10 +172,10 @@
   {
    "name": "Crude oil (WTI)",
    "symbol": "CL=F",
-   "last": 79.76,
-   "prev": 78.34,
-   "pct": 1.81,
-   "change": 1.42,
+   "last": 79.88,
+   "prev": 78.33999999999999,
+   "pct": 1.97,
+   "change": 1.54,
    "time": null,
    "closes": [],
    "extended": null,
@@ -184,10 +184,10 @@
   {
    "name": "Gold",
    "symbol": "GC=F",
-   "last": 3691.2,
+   "last": 3700.2,
    "prev": 3638.7999999999997,
-   "pct": 1.44,
-   "change": 52.4,
+   "pct": 1.69,
+   "change": 61.4,
    "time": null,
    "closes": [],
    "extended": null,
@@ -196,10 +196,10 @@
   {
    "name": "Bitcoin",
    "symbol": "BTC-USD",
-   "last": 45133.69,
+   "last": 44992.28,
    "prev": 43766.71,
-   "pct": 3.12,
-   "change": 1366.98,
+   "pct": 2.8,
+   "change": 1225.57,
    "time": null,
    "closes": [],
    "extended": null,
@@ -209,10 +209,10 @@
  "vix": {
   "name": "VIX",
   "symbol": "^VIX",
-  "last": 22.48,
+  "last": 22.04,
   "prev": 23.77,
-  "pct": -5.43,
-  "change": -1.29,
+  "pct": -7.28,
+  "change": -1.73,
   "time": null,
   "closes": [
    25.46,
@@ -236,7 +236,7 @@
    23.25,
    24.61,
    25.4,
-   22.48
+   22.04
   ],
   "extended": null,
   "source": "CNBC"
@@ -287,8 +287,8 @@
     123.28
    ],
    "extended": {
-    "price": 128.34,
-    "pct": 4.1,
+    "price": 129.61,
+    "pct": 5.13,
     "label": "pre-market",
     "time": null
    },
@@ -327,8 +327,8 @@
     454.45
    ],
    "extended": {
-    "price": 465.6,
-    "pct": 2.45,
+    "price": 472.89,
+    "pct": 4.06,
     "label": "pre-market",
     "time": null
    },
@@ -367,8 +367,8 @@
     333.4
    ],
    "extended": {
-    "price": 341.5,
-    "pct": 2.43,
+    "price": 343.37,
+    "pct": 2.99,
     "label": "pre-market",
     "time": null
    },
@@ -407,8 +407,8 @@
     53.65
    ],
    "extended": {
-    "price": 54.78,
-    "pct": 2.11,
+    "price": 55.5,
+    "pct": 3.45,
     "label": "pre-market",
     "time": null
    },
@@ -447,8 +447,8 @@
     360.68
    ],
    "extended": {
-    "price": 362.8,
-    "pct": 0.59,
+    "price": 367.43,
+    "pct": 1.87,
     "label": "pre-market",
     "time": null
    },
@@ -487,8 +487,8 @@
     157.21
    ],
    "extended": {
-    "price": 159.66,
-    "pct": 1.56,
+    "price": 160.8,
+    "pct": 2.28,
     "label": "pre-market",
     "time": null
    },
@@ -499,9 +499,9 @@
   {
    "name": "2-year Treasury",
    "short": "2Y",
-   "last": 4.74,
+   "last": 4.747,
    "prev": 4.713,
-   "bp": 2.7,
+   "bp": 3.4,
    "live": true,
    "asof": null,
    "source": "CNBC"
@@ -509,9 +509,9 @@
   {
    "name": "5-year Treasury",
    "short": "5Y",
-   "last": 4.76,
+   "last": 4.768,
    "prev": 4.723,
-   "bp": 3.7,
+   "bp": 4.5,
    "live": true,
    "asof": null,
    "source": "CNBC"
@@ -519,9 +519,9 @@
   {
    "name": "10-year Treasury",
    "short": "10Y",
-   "last": 4.935,
-   "prev": 4.895,
-   "bp": 4.0,
+   "last": 4.945,
+   "prev": 4.8950000000000005,
+   "bp": 5.0,
    "live": true,
    "asof": null,
    "source": "CNBC"
@@ -529,9 +529,9 @@
   {
    "name": "30-year Treasury",
    "short": "30Y",
-   "last": 5.335,
-   "prev": 5.297,
-   "bp": 3.8,
+   "last": 5.344,
+   "prev": 5.297000000000001,
+   "bp": 4.7,
    "live": true,
    "asof": null,
    "source": "CNBC"
@@ -568,27 +568,6 @@
  },
  "stories": [
   {
-   "title": "ExxonMobil invests $14.5 billion in Papua New Guinea as the country eyes Asian energy market",
-   "source": "CNBC",
-   "link": "https://www.cnbc.com/2026/12/17/exxonmobil-papua-new-guinea-lng-asia.html",
-   "time": "2026-12-17T08:01:06+00:00",
-   "top": true
-  },
-  {
-   "title": "BOE Rate-Rise Expectations Could Support Sterling in Near Term",
-   "source": "The Wall Street Journal",
-   "link": "https://www.wsj.com/finance/currencies/yen-consolidates-as-bojs-two-day-meeting-kicks-off-0a945f6c?mod=rss_markets_main",
-   "time": "2026-12-17T07:58:00+00:00",
-   "top": true
-  },
-  {
-   "title": "U.S. Treasury Yields Rise; Europe Focuses on German Funding Plans, BOE and ECB Meetings",
-   "source": "The Wall Street Journal",
-   "link": "https://www.wsj.com/finance/investing/u-s-treasury-yields-rise-europe-focuses-on-german-funding-plans-boe-and-ecb-meetings-67c21b49?mod=rss_markets_main",
-   "time": "2026-12-17T07:10:00+00:00",
-   "top": true
-  },
-  {
    "title": "Wall Street is growing wary of AI debt. Here\u2019s what it will still finance",
    "source": "CNBC",
    "link": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html",
@@ -596,10 +575,31 @@
    "top": true
   },
   {
-   "title": "Asian Stocks Mixed as Investors Weigh Tech Deals, Fed Outlook",
-   "source": "The Wall Street Journal",
-   "link": "https://www.wsj.com/finance/stocks/asian-stocks-mostly-higher-as-investors-weigh-tech-deals-fed-outlook-c898f50c?mod=rss_markets_main",
-   "time": "2026-12-17T05:42:00+00:00",
+   "title": "Asian shares advance, led by tech stocks after Wall Street rallies to its best day in weeks",
+   "source": "Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOczYxUU14VGFtUGx1czVmNW1SckJFNmx2N2lXcmZkUlVyNlhCYmtVT3YxSVAtQVU0MVhzRjBPd2I4VXNCWlpaN0d6anBLZ1ZkaGJraGhZZzdKNDN6b2MtQTJnSHRlNlo5eU1ENlN5LTZoOTE2QjQ1QlRMazN4cEVBbUdaSHBxT3lDdElIbkk4YlNES0NLREYtUlRmSDFVM1lzRzlB?oc=5",
+   "time": "2026-12-17T05:06:00+00:00",
+   "top": true
+  },
+  {
+   "title": "Dow Jones Futures Rise With Micron Earnings, Lutnick Testimony Due; Seven New Buys",
+   "source": "Investor's Business Daily",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQTE1HRnV6QTN4WTNRYjhHNmVZZU9nN0E1TUdYWGVScEgtcjJyT0xHYkNNVWpCLU5UVHpORE1FN1czNE9DdzdJZVFLalV2VXRwV0hjbTJQNFI1RHdjcHV0MThHMU5PRTF3clZDLWhnOEtnNTNRQWNYU3daQkViSVZ5aVRpZ0hRZGFFNl8yTldGWXFqN3J2clpFZ2ZUZjRkNVJuLTgtd0JEMG0yS1lnZG5GWTJncG8yZWU5VWtMWnVRMHRnd2plVWtpaXhYZUotRXBOa3hN?oc=5",
+   "time": "2026-12-17T04:07:00+00:00",
+   "top": true
+  },
+  {
+   "title": "Dow, S&P 500, Nasdaq Futures Edge Higher Overnight After Tech-Led Rebound \u2014 BB, LEN, JBL, SCHW, SNDK, LEN In Focus",
+   "source": "Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPNnhwMTh2Wkk4dHZHdUZWb2ktWllEQVBpRld5Tkg2S1VUV0xZa3RWQVRLTFRyMVlVQmFKZHpJWUJ1dURBWEExTGd0aE8yMjhVQ1VCM0ZtaHpqOTlaQmphTlBMSEZKS1VXNHIzS0FBYXJ4WHBEME9PTGlER0Y1TTZ2Rkc0V3F3S3lzR2tocm9peVJMSTA?oc=5",
+   "time": "2026-12-17T03:44:00+00:00",
+   "top": true
+  },
+  {
+   "title": "Uber snaps record losing streak as robotaxi pressure drags on the stock",
+   "source": "CNBC",
+   "link": "https://www.cnbc.com/2026/12/16/uber-stock-robotaxi-pressures.html",
+   "time": "2026-12-16T22:45:46+00:00",
    "top": true
   }
  ],
@@ -608,7 +608,7 @@
    "title": "Chinese companies hunt for access to AI chips in cat-and-mouse game with US",
    "source": "Reuters",
    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeWdsSWt5TEhQb0dsRElmSGJ0OVUxUng2WTBCRk1BTF9yZkVUT2pFY3BydnZ6dUs5dEVGOEVFUWwxeFlMVkNDRkljbGpQU3gzNy13eEdNSm1tNkswal96YmZpc3kxWlZkU0FWSmZpamMwbldLcTZERFgyaXY1WHRqMERqR1dNSFRuTmlZWldVSi1IMVJyc1FEQW5mUUJ2RTVod1NxaEhJbzczcWtfVnBpNFc0UFk3dXRVc0E?oc=5",
-   "time": "2026-12-17T07:32:28+00:00",
+   "time": "2026-12-17T07:38:24+00:00",
    "top": true
   },
   {
@@ -708,9 +708,9 @@
   "ok    Treasury.gov 2026 (240)",
   "ok    Top stories feeds.content.dowjones.io (13)",
   "ok    Top stories feeds.content.dowjones.io (0)",
-  "ok    Top stories www.cnbc.com (11)",
+  "ok    Top stories www.cnbc.com (9)",
   "ok    Top stories www.cnbc.com (2)",
-  "ok    Top stories news.google.com (36)",
+  "ok    Top stories news.google.com (35)",
   "ok    Chip news news.google.com (97)",
   "ok    Chip news news.google.com (69)",
   "FAIL  Chip news feeds.finance.yahoo.com: HTTPError: HTTP Error 429: Too Many Requests",
