@@ -91,16 +91,17 @@ class Parsers(unittest.TestCase):
                                          "SpaceX Developing An in-House AI Chip With Broadcom: Reuters"))
         self.assertFalse(brief.same_story("Treasury yields rise before the Fed", "Nvidia suppliers rally in Asia"))
         self.assertEqual(brief.relevance("Stocks rise as Treasury yields fall"), 2)
-        self.assertEqual(brief.relevance("Wall Street is growing wary of AI debt"), 1)
-        self.assertEqual(brief.relevance("ExxonMobil invests $14.5 billion in Papua New Guinea"), 0)
-        self.assertEqual(brief.relevance("Fed: Rates will stay higher for longer"), 1)
-        self.assertEqual(brief.relevance("Dow: a record close"), 1)
-        self.assertEqual(brief.relevance("US stock market hits record"), 1)
-        self.assertEqual(brief.relevance("US markets slide on tariff fears"), 1)
-        self.assertEqual(brief.relevance("Oil investors rally as prices rise"), 0)   # generic words do not count
-        self.assertEqual(brief.relevance("US stocks slide as tariffs rise"), 1)
+        self.assertEqual(brief.relevance("US stocks slide as tariffs rise"), 2)
+        self.assertEqual(brief.relevance("US stock market hits record"), 2)
+        self.assertEqual(brief.relevance("US markets slide on tariff fears"), 2)
+        self.assertEqual(brief.relevance("Wall Street is growing wary of AI debt"), 2)
+        self.assertEqual(brief.relevance("Dow: a record close"), 2)
         self.assertEqual(brief.relevance("Fed’s Powell speaks as stocks slip"), 2)
-        self.assertEqual(brief.relevance("FedEx shares fall"), 0)   # "FedEx" is not the Fed; "shares" alone is not a market word here
+        self.assertEqual(brief.relevance("Fed: Rates will stay higher for longer"), 1)
+        self.assertEqual(brief.relevance("Oil climbs as inflation and earnings worries build"), 1)   # macro only: below any stock story
+        self.assertEqual(brief.relevance("Oil investors rally as prices rise"), 0)                  # generic words do not count
+        self.assertEqual(brief.relevance("ExxonMobil invests $14.5 billion in Papua New Guinea"), 0)
+        self.assertEqual(brief.relevance("FedEx shares fall"), 0)                                   # "FedEx" is not the Fed
 
     def test_treasury(self):
         rows = brief.parse_treasury('Date,"1 Mo","2 Yr","10 Yr","30 Yr"\n12/15/2026,4.60,4.69,4.84,5.24\n12/16/2026,4.61,4.71,4.90,5.30\n')
