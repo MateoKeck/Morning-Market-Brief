@@ -72,7 +72,7 @@ CURVE = [("3M", "3 Mo"), ("1Y", "1 Yr"), ("2Y", "2 Yr"), ("5Y", "5 Yr"), ("10Y",
 CHIP_WORDS = ["nvidia", "amd", "advanced micro", "tsmc", "taiwan semi", "intel", "broadcom", "qualcomm",
               "semiconductor", "chipmaker", "chip stock", "chips", "micron", "asml", "foundry"]
 MARKET_WORDS = ["stock", "wall street", "s&p", "nasdaq", "dow", "futures", "fed", "treasury", "yield", "inflation", "rate",
-                "earnings", "market", "shares", "bond", "oil", "dollar", "tariff", "jobs", "economy", "rally", "selloff", "investors"]
+                "earnings", "market", "shares", "equities", "bond", "oil", "dollar", "tariff", "jobs", "economy", "rally", "selloff", "investors"]
 SKIP_TITLE = re.compile(r"^(i|my|we|our|should i|can i|how i)\b|should you buy|could be worth|history suggests|prediction|"
                         r"millionaire|jim cramer|\b(ftse|sensex|nifty|asx|tsx|dax)\b|\bstocks? to (buy|watch|sell)\b|\$\d[\d,]* investment|here.s (why|how)|affair", re.I)
 SKIP_SOURCE = re.compile(r"motley fool|benzinga|insider monkey|24/7 wall|zacks|tipranks|seeking alpha|investorplace|marketbeat|"
@@ -80,6 +80,20 @@ SKIP_SOURCE = re.compile(r"motley fool|benzinga|insider monkey|24/7 wall|zacks|t
 TOP_SOURCE = re.compile(r"reuters|bloomberg|cnbc|wall street journal|wsj|barron|financial times|marketwatch|associated press|ap news|"
                         r"nikkei|new york times|investor.s business daily|axios|the information|fortune|techcrunch|the verge|digitimes|"
                         r"ee times|tom.s hardware|ars technica|south china morning post|semafor|yahoo finance|the economist", re.I)
+# Ranking the top stories. A story about the US stock market scores 2. A macro story (the Fed, yields, inflation,
+# earnings) or a story about another country's stock market scores 1. Anything else scores 0.
+# Whole words only, so "Fed:" and "Fed's" count and "FedEx" does not. "S&P Global" is the company, not the index.
+# "US" must be in capitals, so "tell us which stocks" does not count. A place name marks an overseas story only when
+# it describes the market ("Asian stocks", "stocks in Europe"), not when it is the news ("stocks slide as China ...").
+# This is a keyword ranking, so it orders the five stories shown; it does not decide which stories qualify.
+_US = r"(?-i:U\.?S\.?)"
+_PLACE = r"(asian?|europe(an)?|chin(a|ese)|japan(ese)?|india(n)?|hong kong|uk|british|german(y)?|korean?|emerging)"
+_EQUITY = r"(stocks?|shares|equities)"
+US_WORDS = re.compile(rf"\b(wall street|s&p(?! global)|nasdaq|dow|{_US} markets?|{_US}( [\w-]+){{0,2}} {_EQUITY})\b", re.I)
+ABROAD_WORDS = re.compile(rf"\b{_PLACE}('s)? markets?\b|\b{_PLACE}('s)?( [\w-]+){{0,2}} {_EQUITY}\b|"
+                          rf"\b({_EQUITY}|markets?) (in|across) {_PLACE}\b", re.I)
+STOCK_WORDS = re.compile(r"\b(stocks?|equities)\b", re.I)
+MACRO_WORDS = re.compile(r"\b(fed|treasury|yields?|inflation|earnings)\b", re.I)
 GOOGLE = "https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
 STORY_FEEDS = ["https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
                "https://feeds.content.dowjones.io/public/rss/mw_marketpulse",
@@ -372,8 +386,21 @@ def same_story(a: str, b: str) -> bool:
     return bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= 0.6
 
 
-def pick_news(feeds: list[str], label: str, now: dt.datetime, log: list, words: list[str], limit: int, hours: int, skip: set) -> list[dict]:
-    """Merge several feeds, drop advice columns and stock-tip sites, and put the best-known outlets first."""
+def relevance(title: str) -> int:
+    """2 for a headline about the US stock market, 1 for a macro or overseas-market story, 0 for anything else."""
+    if US_WORDS.search(title):
+        return 2
+    if ABROAD_WORDS.search(title):
+        return 1
+    if STOCK_WORDS.search(title):
+        return 2
+    return 1 if MACRO_WORDS.search(title) else 0
+
+
+def pick_news(feeds: list[str], label: str, now: dt.datetime, log: list, words: list[str], limit: int, hours: int, skip: set,
+              rank=None) -> list[dict]:
+    """Merge several feeds, drop advice columns and stock-tip sites, and put the best-known outlets first.
+    `rank` scores a title; higher scores go ahead of newer items from the same tier of outlet."""
     pool, seen = [], set(skip)
     for feed in feeds:
         found = get(parse_rss, feed, f"{label} {urllib.parse.urlparse(feed).netloc}", log, now=now, words=words,
@@ -385,7 +412,7 @@ def pick_news(feeds: list[str], label: str, now: dt.datetime, log: list, words: 
             seen.add(key)
             item["top"] = bool(TOP_SOURCE.search(item["source"] or ""))
             pool.append(item)
-    pool.sort(key=lambda i: (i["top"], i["time"]), reverse=True)
+    pool.sort(key=lambda i: (i["top"], rank(i["title"]) if rank else 0, i["time"]), reverse=True)
     picked: list[dict] = []
     for item in pool:
         if not any(same_story(item["title"], other["title"]) for other in picked):
@@ -474,7 +501,7 @@ def collect(now: dt.datetime) -> dict:
         if all(v is not None for _, v in points):
             curve = {"asof": official[0][0].isoformat(), "points": points}
 
-    stories = pick_news(STORY_FEEDS, "Top stories", now, log, MARKET_WORDS, 5, 18, set())
+    stories = pick_news(STORY_FEEDS, "Top stories", now, log, MARKET_WORDS, 5, 18, set(), rank=relevance)
     taken = {re.sub(r"[^a-z0-9]+", " ", s["title"].lower()).strip() for s in stories}
     headlines = pick_news(CHIP_FEEDS, "Chip news", now, log, CHIP_WORDS, 6, 30, taken)
     today = now.astimezone(EASTERN).date().isoformat()
