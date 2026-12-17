@@ -617,9 +617,9 @@ def sources(data: dict) -> str:
     if data.get("curve"):                      # the yield curve is drawn from Treasury.gov's daily rates
         used.add("Treasury.gov")
     for line in data.get("log") or []:
-        hit = re.match(r"ok\s+(FRED|Nasdaq)\b.*\((\d+)\)$", line)
+        hit = re.match(r"ok\s+(FRED|Nasdaq|Yahoo history)\b.*\((\d+)\)$", line)
         if hit and int(hit.group(2)) > 0:
-            used.add(hit.group(1))
+            used.add("Yahoo Finance" if hit.group(1).startswith("Yahoo") else hit.group(1))
     return ", ".join(sorted(used)) or "none"
 
 

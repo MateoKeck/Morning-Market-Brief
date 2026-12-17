@@ -239,6 +239,11 @@ class Rendering(unittest.TestCase):
         data["curve"] = None
         data["rates"][3]["source"] = "CNBC"
         self.assertEqual(brief.sources(data), "CNBC, Yahoo Finance")
+        for row in data["futures"] + data["indexes"] + data["cross"] + data["semis"] + [data["vix"], data["sox"]]:
+            row["source"] = "CNBC" if row["source"] else None
+        self.assertEqual(brief.sources(data), "CNBC")
+        data["log"] = ["ok    Yahoo history (38)"]                       # Yahoo supplied the chart history
+        self.assertEqual(brief.sources(data), "CNBC, Yahoo Finance")
 
     def test_empty_run_does_not_crash(self):
         data = sample()
