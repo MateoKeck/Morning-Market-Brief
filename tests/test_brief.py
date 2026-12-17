@@ -225,6 +225,26 @@ class Rendering(unittest.TestCase):
         self.assertTrue(note.startswith("Morning brief, Thursday, December 17, 2026"))
         self.assertIn("Top story: Stocks rebound", note)
 
+    def test_source_line_names_data_sources_not_news_outlets(self):
+        data = sample()
+        data["log"] = ["ok    CNBC quotes (23)", "FAIL  Yahoo history: HTTPError", "ok    Nasdaq history NVDA (22)", "ok    Nasdaq earnings (0)",
+                       "ok    FRED VIX history (32)", "ok    Top stories news.google.com (35)"]
+        self.assertEqual(brief.sources(data), "CNBC, FRED, Nasdaq, Treasury.gov, Yahoo Finance")
+        self.assertNotIn("Example", brief.sources(data))                 # outlets are credited on each headline instead
+        data["log"] = ["ok    Nasdaq earnings (0)"]                      # nothing came back, so no credit
+        self.assertEqual(brief.sources(data), "CNBC, Treasury.gov, Yahoo Finance")
+        del data["log"]
+        self.assertEqual(brief.sources(data), "CNBC, Treasury.gov, Yahoo Finance")
+        data["log"] = ["ok    Treasury.gov 2026 (1)"]                    # fetched, but nothing on the page uses it
+        data["curve"] = None
+        data["rates"][3]["source"] = "CNBC"
+        self.assertEqual(brief.sources(data), "CNBC, Yahoo Finance")
+        for row in data["futures"] + data["indexes"] + data["cross"] + data["semis"] + [data["vix"], data["sox"]]:
+            row["source"] = "CNBC" if row["source"] else None
+        self.assertEqual(brief.sources(data), "CNBC")
+        data["log"] = ["ok    Yahoo history (38)"]                       # Yahoo supplied the chart history
+        self.assertEqual(brief.sources(data), "CNBC, Yahoo Finance")
+
     def test_empty_run_does_not_crash(self):
         data = sample()
         for row in data["futures"] + data["indexes"] + data["cross"] + data["semis"] + [data["vix"], data["sox"]]:

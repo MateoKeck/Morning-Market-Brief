@@ -610,9 +610,16 @@ def gaps(data: dict) -> list[str]:
 
 
 def sources(data: dict) -> str:
+    """Where the numbers came from: the quote sources, plus the history sources behind the charts.
+    News outlets are not listed here because each headline already names its own."""
     rows = data["futures"] + data["indexes"] + data["cross"] + data["semis"] + data["rates"] + [data["vix"], data["sox"]]
     used = {r["source"] for r in rows if r["source"]}
-    used |= {h["source"] for h in data["stories"][:1] + data["headlines"][:1] if h.get("source")}
+    if data.get("curve"):                      # the yield curve is drawn from Treasury.gov's daily rates
+        used.add("Treasury.gov")
+    for line in data.get("log") or []:
+        hit = re.match(r"ok\s+(FRED|Nasdaq|Yahoo history)\b.*\((\d+)\)$", line)
+        if hit and int(hit.group(2)) > 0:
+            used.add("Yahoo Finance" if hit.group(1).startswith("Yahoo") else hit.group(1))
     return ", ".join(sorted(used)) or "none"
 
 
