@@ -22,6 +22,8 @@ jobs:
   brief:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      skip: ${{ steps.build.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -70,3 +72,30 @@ jobs:
             echo "cc @${OWNER}"
           } > /tmp/issue.md
           gh issue create --title "Morning brief: $(TZ=America/Los_Angeles date +'%a %b %-d')" --label brief --body-file /tmp/issue.md
+
+  # GitHub does not rebuild a Pages site for commits pushed by a workflow, so the page is published here instead.
+  # This needs Pages switched on once, with "GitHub Actions" as the source (Settings, Pages).
+  # Until then this job has nowhere to publish, so it is allowed to fail without failing the brief.
+  publish:
+    name: Publish the page
+    needs: brief
+    if: needs.brief.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # includes the brief the job above just saved
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4

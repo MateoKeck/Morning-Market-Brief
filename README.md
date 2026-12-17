@@ -125,7 +125,8 @@ Each build updates the page (`docs/index.html`), the brief as text (`brief.md`) 
 (`data/latest.json`). The morning build also saves a dated copy of the page (`docs/archive/`) and of the numbers
 (`data/history/`), which later builds that day leave alone, so there is a record of every morning.
 
-The page is served by GitHub Pages from the `docs` folder (Settings, Pages, Deploy from a branch, `main`, `/docs`).
+The page is published to GitHub Pages by the same workflow after every build. Pages has to be switched on once:
+Settings, Pages, and choose **GitHub Actions** as the source.
 
 ## Run it yourself
 

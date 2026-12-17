@@ -93,6 +93,10 @@ class Parsers(unittest.TestCase):
         self.assertEqual(brief.relevance("Stocks rally as Treasury yields fall"), 2)
         self.assertEqual(brief.relevance("Wall Street is growing wary of AI debt"), 1)
         self.assertEqual(brief.relevance("ExxonMobil invests $14.5 billion in Papua New Guinea"), 0)
+        self.assertEqual(brief.relevance("Fed: Rates will stay higher for longer"), 1)
+        self.assertEqual(brief.relevance("Dow: a record close"), 1)
+        self.assertEqual(brief.relevance("Fed’s Powell speaks as stocks slip"), 2)
+        self.assertEqual(brief.relevance("FedEx shares fall"), 0)   # "FedEx" is not the Fed; "shares" alone is not a market word here
 
     def test_treasury(self):
         rows = brief.parse_treasury('Date,"1 Mo","2 Yr","10 Yr","30 Yr"\n12/15/2026,4.60,4.69,4.84,5.24\n12/16/2026,4.61,4.71,4.90,5.30\n')

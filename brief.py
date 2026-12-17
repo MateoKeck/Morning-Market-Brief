@@ -81,8 +81,8 @@ TOP_SOURCE = re.compile(r"reuters|bloomberg|cnbc|wall street journal|wsj|barron|
                         r"nikkei|new york times|investor.s business daily|axios|the information|fortune|techcrunch|the verge|digitimes|"
                         r"ee times|tom.s hardware|ars technica|south china morning post|semafor|yahoo finance|the economist", re.I)
 # Words that mark a story about the US stock market itself; such stories go first among the top stories.
-US_MARKET_WORDS = ["stocks", "wall street", "s&p", "nasdaq", "dow ", "futures", "fed ", "fed's", "treasury", "yields",
-                   "inflation", "earnings", "rally", "selloff", "sell-off", "investors"]
+# Whole words only, so "Fed:" and "Fed's" count and "FedEx" does not.
+US_MARKET_WORDS = re.compile(r"\b(stocks|wall street|s&p|nasdaq|dow|futures|fed|treasury|yields?|inflation|earnings|rally|sell-?off|investors)\b", re.I)
 GOOGLE = "https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
 STORY_FEEDS = ["https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
                "https://feeds.content.dowjones.io/public/rss/mw_marketpulse",
@@ -377,8 +377,7 @@ def same_story(a: str, b: str) -> bool:
 
 def relevance(title: str) -> int:
     """0, 1 or 2: how squarely a headline is about the US stock market."""
-    low = title.lower() + " "
-    return min(sum(w in low for w in US_MARKET_WORDS), 2)
+    return min(len({m.lower() for m in US_MARKET_WORDS.findall(title)}), 2)
 
 
 def pick_news(feeds: list[str], label: str, now: dt.datetime, log: list, words: list[str], limit: int, hours: int, skip: set,
