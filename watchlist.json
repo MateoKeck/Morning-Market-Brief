@@ -1,0 +1,10 @@
+{
+  "semiconductors": [
+    {"name": "NVIDIA", "ticker": "NVDA"},
+    {"name": "AMD", "ticker": "AMD"},
+    {"name": "TSMC", "ticker": "TSM"},
+    {"name": "Intel", "ticker": "INTC"},
+    {"name": "Broadcom", "ticker": "AVGO"},
+    {"name": "Qualcomm", "ticker": "QCOM"}
+  ]
+}

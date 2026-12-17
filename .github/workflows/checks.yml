@@ -1,0 +1,62 @@
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The runner no longer offers Python 3.9, so one of the tests checks that the code
+      # stays within what Python 3.9 accepts.
+      - name: Unit tests (no network)
+        run: python -m unittest discover -s tests -v
+
+  live:
+    name: Live data check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Live data check
+        run: |
+          python brief.py --check --print > live.txt 2>&1 || echo "(brief.py exited with code $?)" >> live.txt
+          sed -n '/^Sources:/,$p' live.txt
+
+      - name: Report on the pull request
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          [ -f live.txt ] || echo "Sources: the live check did not run, because an earlier step failed." > live.txt
+          {
+            echo "### Live data check"
+            echo
+            echo '```'
+            sed -n '/^Sources:/,$p' live.txt | cut -c1-400 | head -n 90
+            echo '```'
+            echo
+            echo "<details><summary>The brief this run produced</summary>"
+            echo
+            sed '/^Sources:/,$d' live.txt
+            echo
+            echo "</details>"
+          } > comment.md
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+          # A pull request from a fork gets a read-only token, so a failed comment must not fail the job.
+          gh pr comment "$PR" --body-file comment.md || echo "Could not post the comment (read-only token). The report is in this run's summary."
