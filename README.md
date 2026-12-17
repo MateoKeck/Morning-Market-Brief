@@ -28,61 +28,61 @@ semiconductors, and what are the stories everyone will be talking about.
 
 <!-- BRIEF:START -->
 **Thursday, December 17, 2026**  
-Market open, built at 8:17 am PT (11:17 am ET)
+Market open, built at 8:26 am PT (11:26 am ET)
 
 ## The 30-second read
-- Futures point to gains: S&P 500 futures +2.37%, Nasdaq 100 futures +3.24%.
+- Stocks are higher today: S&P 500 +2.54%, Nasdaq Composite +3.40%.
 - The 10-year Treasury yield is 4.97%, up 7.6 basis points from the prior close. It yields +18 basis points against the 2-year.
-- The VIX is 21.0, which is elevated (20 to 30 means investors are nervous).
-- The semiconductor index moved +6.46% today, against +2.46% for the S&P 500.
-- In semiconductors, the biggest pre-market move is NVIDIA at +5.97%.
+- The VIX is 20.9, which is elevated (20 to 30 means investors are nervous).
+- The semiconductor index moved +6.94% today, against +2.54% for the S&P 500.
+- In semiconductors, the biggest move today is NVIDIA at +10.27%.
 - Micron Technology reports earnings after the close. Also reporting today: Accenture, Cintas, Nike.
 
 ## Futures
 | | Last | Change | % |
 | --- | ---: | ---: | ---: |
-| S&P 500 futures | 7,199.75 | +167.00 | +2.37% |
-| Nasdaq 100 futures | 27,380.75 | +860.50 | +3.24% |
-| Dow futures | 49,061.00 | +742.00 | +1.54% |
+| S&P 500 futures | 7,210.25 | +177.50 | +2.52% |
+| Nasdaq 100 futures | 27,442.25 | +922.00 | +3.48% |
+| Dow futures | 49,097.00 | +778.00 | +1.61% |
 
 ## Major indexes
 | | Last | Change | % |
 | --- | ---: | ---: | ---: |
-| S&P 500 | 7,145.45 | +171.37 | +2.46% |
-| Nasdaq Composite | 24,214.94 | +766.45 | +3.27% |
-| Dow Industrials | 48,709.24 | +792.82 | +1.65% |
-| Russell 2000 | 2,652.80 | +46.03 | +1.77% |
+| S&P 500 | 7,151.51 | +177.43 | +2.54% |
+| Nasdaq Composite | 24,245.83 | +797.33 | +3.40% |
+| Dow Industrials | 48,723.42 | +807.00 | +1.68% |
+| Russell 2000 | 2,655.43 | +48.66 | +1.87% |
 
 ## Treasury yields
 | Maturity | Yield | Change | As of |
 | --- | ---: | ---: | --- |
 | 2-year Treasury | 4.79% | +8.0 bp | now |
-| 5-year Treasury | 4.80% | +8.2 bp | now |
+| 5-year Treasury | 4.81% | +8.4 bp | now |
 | 10-year Treasury | 4.97% | +7.6 bp | now |
-| 30-year Treasury | 5.36% | +6.4 bp | now |
+| 30-year Treasury | 5.36% | +6.5 bp | now |
 
 ## Volatility
-VIX: **20.97** (-11.78%). That is elevated (20 to 30 means investors are nervous).
+VIX: **20.94** (-11.91%). That is elevated (20 to 30 means investors are nervous).
 
 ## Dollar, oil, gold, bitcoin
 | | Last | Change | % |
 | --- | ---: | ---: | ---: |
-| US dollar index | 106.21 | -0.41 | -0.38% |
-| Crude oil (WTI) | 81.32 | +2.98 | +3.80% |
-| Gold | 3,690.20 | +51.40 | +1.41% |
-| Bitcoin | 45,509.75 | +1,743.04 | +3.98% |
+| US dollar index | 106.15 | -0.47 | -0.44% |
+| Crude oil (WTI) | 81.42 | +3.08 | +3.93% |
+| Gold | 3,695.00 | +56.20 | +1.54% |
+| Bitcoin | 45,605.80 | +1,839.09 | +4.20% |
 
 ## Semiconductors
-| Company | Ticker | Last | Today | Pre-market or after hours |
-| --- | --- | ---: | ---: | --- |
-| NVIDIA | NVDA | 134.84 | +9.38% | 130.64 (+5.97%, pre-market) |
-| AMD | AMD | 492.28 | +8.32% | 474.43 (+4.40%, pre-market) |
-| TSMC | TSM | 353.10 | +5.91% | 344.81 (+3.42%, pre-market) |
-| Intel | INTC | 57.51 | +7.20% | 54.92 (+2.37%, pre-market) |
-| Broadcom | AVGO | 380.02 | +5.36% | 368.89 (+2.28%, pre-market) |
-| Qualcomm | QCOM | 165.60 | +5.34% | 162.12 (+3.12%, pre-market) |
+| Company | Ticker | Last | Today |
+| --- | --- | ---: | ---: |
+| NVIDIA | NVDA | 135.94 | +10.27% |
+| AMD | AMD | 495.05 | +8.93% |
+| TSMC | TSM | 353.84 | +6.13% |
+| Intel | INTC | 57.99 | +8.09% |
+| Broadcom | AVGO | 381.24 | +5.70% |
+| Qualcomm | QCOM | 166.09 | +5.65% |
 
-PHLX Semiconductor index: 9,975.56 (+6.46%)
+PHLX Semiconductor index: 10,020.15 (+6.94%)
 
 ## Earnings today
 - Micron Technology (MU) after the close
@@ -97,15 +97,15 @@ PHLX Semiconductor index: 9,975.56 (+6.46%)
 - [Wall Street Futures Point to Further Gains as Technology Shares Advance and Jobless Claims Decline: Dow Jones, S&P, Nasdaq](https://news.google.com/rss/articles/CBMinwFBVV95cUxOS29OTTNtTGVxOUhSRDVPZUhiZWhYZmR3RklLeVE5RjZTTTFwVW1yNjV4d3lOaENkd1Bjc3lrTWZXRTdtVWJySTNNc0FEa0VhZXd5Mmc2eXNDWmVjc2h2VmhlR3ltSHdtOFJjb2xOMGh1aW9yc0Rudk03UXFjRlgtTWxpZHhwTU1EVFFYRXF5SjVmUXptdy14dGVsQmplVTA?oc=5) Yahoo Finance, 9:20 am ET
 - [U.S. Stock Futures Rise, Putting Major Indexes Back on Course for 2026 Gains](https://news.google.com/rss/articles/CBMiugFBVV95cUxNcF9qT0ZNZk5EWm1GUUV0U2JubzFuMjVqSnJDeTF2M1pISlJXckx2eVZPSDhlX0l2aUhkTnRJcUtkQThPVEQtWHRXSkhPQzR4S243dl90LWdVR3FjS3NFbnRMSHhXMUVSZVVCQUR6d0tJaUEwb01LdlNyYlNTSWQ0LTVzRThVNUotSENDckVIeEpiYmo1Y01SeVp5SmQ2aHU4azZNM0syZWQ3d3g2V2RsUklVSmRwZWhPenc?oc=5) WSJ, 8:49 am ET
 - [Dow Jones Futures Rise With Micron Earnings, Lutnick Testimony Due; Seven New Buys](https://news.google.com/rss/articles/CBMi0wFBVV95cUxQTE1HRnV6QTN4WTNRYjhHNmVZZU9nN0E1TUdYWGVScEgtcjJyT0xHYkNNVWpCLU5UVHpORE1FN1czNE9DdzdJZVFLalV2VXRwV0hjbTJQNFI1RHdjcHV0MThHMU5PRTF3clZDLWhnOEtnNTNRQWNYU3daQkViSVZ5aVRpZ0hRZGFFNl8yTldGWXFqN3J2clpFZ2ZUZjRkNVJuLTgtd0JEMG0yS1lnZG5GWTJncG8yZWU5VWtMWnVRMHRnd2plVWtpaXhYZUotRXBOa3hN?oc=5) Investor's Business Daily, 8:12 am ET
-- [The Search for Value in the Stock Market Has Become Really Weird](https://www.wsj.com/finance/stocks/the-search-for-value-in-the-stock-market-has-become-really-weird-2cae9248?mod=rss_markets_main) The Wall Street Journal, 5:30 am ET
+- [Wall Street Extends Tech Rally As All Three Index Futures Advance — MU, BB, RKLB, WULF Stocks In Focus](https://news.google.com/rss/articles/CBMimwFBVV95cUxOOEhkbGhGUnZRVHJNdEo0WkNDQW1FRVNuOWlteVAtNGk4b1VkWV9xcVZtUHprNE5ySWZHSlNCOXl0dHZVbk1lZzRkcy16TzdUM1FzS3lhVWxCTl8tZGpfTUc2bThKSEl4ZVhVUkFVYWFoMW9xZnBMX2xmNXprMThqc05scTVjNnI2M0JqT3VNQVAtY0hJRWNuTHBaOA?oc=5) Yahoo Finance, 5:41 am ET
 
 ## Semiconductor headlines
-- [Nvidia Stock Gets a Boost From Lutnick’s Senate Grilling](https://news.google.com/rss/articles/CBMiggFBVV95cUxOR001S2pGdGdaNHR4UzhKc1NEY0U1eHkyQVp3RGlyc2xDc1B4QkpoYUU5bHljNE9lbW5mdWZzZUVsdUozeXd5UVJmV2pfUjJKX0hrTF9GM0RxdXNRN0xsc2NrVmlZZ1ZQcmExaXlHOFg3bDZZLWZJQlZQQlVuQW5TM013?oc=5) Barron's, 10:52 am ET
-- [Battered Broadcom Stock Looks Like a Buy on Custom Chip Boom](https://news.google.com/rss/articles/CBMinwFBVV95cUxQQVZHNDNwN0V0V0VvcDdNQ1pTell6OHgyU3oxdElMLXRQUEVQV2Fmb2lzd0ZzTUVmTzZtdl9DQVVFLXFPalZvRlZNVng1SkZnR29Da24tcHU5dEszaFh4UUg1OXJXbGZCNGp3YkF2UjhEbjI3R25fWW1ycEgxakZDcFVRVHpTLUpiZTRxZzI0dHF3d2pGOGdsZU9wb3M2NFU?oc=5) Yahoo Finance, 10:50 am ET
+- [Nvidia Stock Rises As Commerce Secretary Decries 'Fake News'](https://news.google.com/rss/articles/CBMilwFBVV95cUxPbHNFZEQ2Y1VqMjAzRmx6SEh3QXVVcXpDTFdWenhFRW80Zm4xY0Mwb3RyRjZVbVpPcWZ1RWdIU0Q2UDF1OE1lQVU1aHN5eVdjbU1VWkY0MWtZODhQaHhUVndoOTNRWmdkMzA3aWJwOVZzenhWY2gtTk9sOXpuYWZpdmhrZzRRdDIwYmpDaEZLX3RCWHU2UGRZ?oc=5) Investor's Business Daily, 11:03 am ET
 - [Lutnick faces Congress over Nvidia chip-smuggling allegations](https://news.google.com/rss/articles/CBMifEFVX3lxTE5EMFJoZDlVZll4a1ZWTktrbmdJbFZYR0hQOWl2WHVITTBFTFNSQTh0amFmaFdtUklWcjY5dGlabnFPUTExcWw5WlllX2RGeGF5LXp0T3MtdGM3RzEtelRvME15bDFnUEc2QVBMMU5vNW1CeEZDQjlHVklMRng?oc=5) Axios, 10:37 am ET
 - [Commerce Secretary Lutnick expects indictment of key figure in Nvidia scandal](https://news.google.com/rss/articles/CBMiswFBVV95cUxNMjgzZE03NmFIYUtfSlVEWXNhaGtaTm1iejItVGtNaGp6aW1LUGVVMUtndXVtYTdQTmljamRINmVZZ1JCb1JmbmZJUXE5Nkd4aTc5RVh4aFJoTmxHa2ZlTzJlekdybUdjX2VCcnV0Y1VlVjh3b0Fid2VSbHltS3NLYjh4bkpEdlZOYU5xYzdsQzdmRm9FOUx6Vkk4cmdLdlNXZGh2c3d1QjN0VjNiTzVKZVFGZw?oc=5) Reuters, 10:35 am ET
 - [Musk Denies SpaceX, Broadcom Chip Report; Pledges Shares To Trump Accounts](https://news.google.com/rss/articles/CBMimgFBVV95cUxQUE5wNW82MDI4bkpBSG9CT19Ed2thMm5iTlc0Sm1fcG1ueWdhVk9DbEFIMUZyTnZDN21Gb1lPeE9sX3dENENKUHFsdEY5akVrN1RUdWFjbUNpcVdpeXFMc25xQVM1d01ULU1PeG0tQVUzcl9MLU5oeHlFYk80UklRSGVzYU5FTXl6N2dLdk13UVhaVWdaaUhrTW1R?oc=5) Investor's Business Daily, 10:30 am ET
 - [Nvidia’s stock is on track for its biggest gain since the day of Jensen Huang’s return](https://news.google.com/rss/articles/CBMixgFBVV95cUxOSm1HaW5GRVNtS25BckNKdG5zRk1xU1hwMzEtYlRlUjc1Qm9Bb2czTEI3WTFTWV9yY3lxQlNLbTA1UzluUURBa1BWTHJHS0Rzb084VXNUVHVHUWFsNDZjLTFPbG9XaTJQbU5lb081NFZuSmtVLTJON25TNWpwQWZCNl9jMkctSS04VDl2ODdFMjV4TGd5bElvY3pGTnVXUDdHcmNVSVRjSzBBdDRKRHVWdm55dlFLZXNtREZUNWtsU2xsUUQ1aHc?oc=5) MarketWatch, 10:30 am ET
+- [Nvidia and Anthropic: The Unlikely Dream Team Saving the Stock Market](https://news.google.com/rss/articles/CBMigAFBVV95cUxQY2VTaU9sMEZqSW4tTTBkdmJtYmtoc0xxMmtXQVVoX2xNT2tJTjhFRUZuLU12LUttMnN3aFZHVlZ5dnNLekZ3UDRCU1dhT0xkRk5jdzJSVHg2dEFFNEp2Rm9yTTNURUNrY2NwckphWlVTWkM0d2h1Q0Y1R01MM1pKNw?oc=5) Barron's, 10:13 am ET
 
 ---
 Data: CNBC, FRED, Nasdaq, Treasury.gov. Prices can be delayed by 15 minutes or more. A study tool, not investment advice.
