@@ -27,76 +27,81 @@ semiconductors, and what are the stories everyone will be talking about.
 ## Today's brief
 
 <!-- BRIEF:START -->
-**Monday, December 21, 2026**  
-After the close, built at 1:37 pm PT (4:37 pm ET)
+**Tuesday, December 22, 2026**  
+Market open, built at 11:53 am PT (2:53 pm ET)
 
 ## The 30-second read
-- Stocks closed higher: S&P 500 +0.66%, Nasdaq Composite +0.52%.
-- The 10-year Treasury yield is 5.02%, up 3.7 basis points from the prior close. It yields +16 basis points against the 2-year.
-- The VIX is 17.0, which is normal (15 to 20).
-- The semiconductor index moved -0.68% today, against +0.66% for the S&P 500.
-- In semiconductors, the biggest after hours move is Intel at -0.59%.
+- Stocks are lower today: S&P 500 -0.61%, Nasdaq Composite -1.27%.
+- The 10-year Treasury yield is 5.02%, up 0.7 basis points from the prior close. It yields +17 basis points against the 2-year.
+- The VIX is 17.6, which is normal (15 to 20).
+- The semiconductor index moved -4.80% today, against -0.61% for the S&P 500.
+- In semiconductors, the biggest move today is AMD at -6.63%.
+- Reporting earnings today: BHP Group Limited, Paychex.
 
 ## Futures
 | | Last | Change | % |
 | --- | ---: | ---: | ---: |
-| S&P 500 futures | 7,418.00 | +46.00 | +0.62% |
-| Nasdaq 100 futures | 28,179.75 | +61.50 | +0.22% |
-| Dow futures | 50,238.00 | +235.00 | +0.47% |
+| S&P 500 futures | 7,376.25 | -38.50 | -0.52% |
+| Nasdaq 100 futures | 27,784.75 | -392.75 | -1.39% |
+| Dow futures | 50,127.00 | -80.00 | -0.16% |
 
 ## Major indexes
 | | Last | Change | % |
 | --- | ---: | ---: | ---: |
-| S&P 500 | 7,349.16 | +47.83 | +0.66% |
-| Nasdaq Composite | 25,017.28 | +129.10 | +0.52% |
-| Dow Industrials | 49,799.83 | +225.20 | +0.45% |
-| Russell 2000 | 2,695.66 | +8.49 | +0.32% |
+| S&P 500 | 7,304.67 | -44.49 | -0.61% |
+| Nasdaq Composite | 24,699.22 | -318.07 | -1.27% |
+| Dow Industrials | 49,718.67 | -81.16 | -0.16% |
+| Russell 2000 | 2,677.44 | -18.22 | -0.68% |
 
 ## Treasury yields
 | Maturity | Yield | Change | As of |
 | --- | ---: | ---: | --- |
-| 2-year Treasury | 4.86% | +4.3 bp | now |
-| 5-year Treasury | 4.86% | +4.4 bp | now |
-| 10-year Treasury | 5.02% | +3.7 bp | now |
-| 30-year Treasury | 5.40% | +2.9 bp | now |
+| 2-year Treasury | 4.84% | -0.9 bp | now |
+| 5-year Treasury | 4.86% | -0.1 bp | now |
+| 10-year Treasury | 5.02% | +0.7 bp | now |
+| 30-year Treasury | 5.41% | +1.3 bp | now |
 
 ## Volatility
-VIX: **17.00** (-2.24%). That is normal (15 to 20).
+VIX: **17.61** (+3.59%). That is normal (15 to 20).
 
 ## Dollar, oil, gold, bitcoin
 | | Last | Change | % |
 | --- | ---: | ---: | ---: |
-| US dollar index | 106.18 | -0.11 | -0.10% |
-| Crude oil (WTI) | 82.02 | +0.77 | +0.95% |
-| Gold | 3,635.90 | -42.00 | -1.14% |
-| Bitcoin | 44,732.04 | -1,982.05 | -4.24% |
+| US dollar index | 106.10 | -0.05 | -0.05% |
+| Crude oil (WTI) | 84.41 | +2.74 | +3.35% |
+| Gold | 3,613.40 | -22.50 | -0.62% |
+| Bitcoin | 45,295.39 | +668.86 | +1.50% |
 
 ## Semiconductors
-| Company | Ticker | Last | Today | Pre-market or after hours |
-| --- | --- | ---: | ---: | --- |
-| NVIDIA | NVDA | 141.44 | +0.16% | 141.59 (+0.11%, after hours) |
-| AMD | AMD | 504.94 | -1.54% | 503.85 (-0.22%, after hours) |
-| TSMC | TSM | 358.04 | +0.84% | 357.75 (-0.08%, after hours) |
-| Intel | INTC | 59.20 | +0.68% | 58.85 (-0.59%, after hours) |
-| Broadcom | AVGO | 399.79 | +2.42% | 397.69 (-0.53%, after hours) |
-| Qualcomm | QCOM | 165.15 | -2.19% | 164.40 (-0.45%, after hours) |
+| Company | Ticker | Last | Today |
+| --- | --- | ---: | ---: |
+| NVIDIA | NVDA | 135.21 | -4.41% |
+| AMD | AMD | 471.44 | -6.63% |
+| TSMC | TSM | 345.76 | -3.43% |
+| Intel | INTC | 56.70 | -4.23% |
+| Broadcom | AVGO | 388.28 | -2.88% |
+| Qualcomm | QCOM | 162.08 | -1.86% |
 
-PHLX Semiconductor index: 10,125.62 (-0.68%)
+PHLX Semiconductor index: 9,640.04 (-4.80%)
+
+## Earnings today
+- BHP Group Limited (BHP)
+- Paychex (PAYX) before the open
 
 ## Top stories
-- [Stocks Climb but Tech Is Mixed](https://www.wsj.com/finance/stocks/stocks-climb-but-tech-is-mixed-5c69f012?mod=rss_markets_main) The Wall Street Journal, 4:24 pm ET
-- [U.S. Stocks Extend Winning Streak, but AI Jitters Persist](https://www.wsj.com/finance/stocks/stock-futures-edge-higher-ahead-of-holiday-shortened-week-02cbbc82?mod=rss_markets_main) The Wall Street Journal, 2:40 pm ET
-- [How wealthy investors use stock market volatility to save on taxes](https://www.cnbc.com/2026/12/21/how-wealthy-investors-use-stock-market-volatility-to-save-on-taxes.html) CNBC, 2:09 pm ET
-- [S&P 500 Set for Longest Winning Run Since October: Markets Wrap](https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5) Bloomberg.com, 1:31 pm ET
-- [Goldman and two other banks see a solar rebound in 2027. Here are their stock picks](https://www.cnbc.com/2026/12/21/solar-rebound-2027-favorite-stocks.html) CNBC, 1:27 pm ET
+- [Nvidia Downgrade, Chip-Trade Restrictions Weigh on Tech Stocks](https://www.wsj.com/finance/stocks/nasdaq-futures-fall-as-congress-moves-to-restrict-chip-exports-4fa37926?mod=rss_markets_main) The Wall Street Journal, 2:45 pm ET
+- [Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight](https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html) CNBC, 1:25 pm ET
+- [Wall St retreats on chip-export curbs, Nvidia extends losses on S&P move](https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5) Reuters, 1:22 pm ET
+- [Trump touts SpaceX stock gift. How Trump Accounts compare with 529s and custodial accounts](https://www.cnbc.com/2026/12/22/trump-accounts-529-plans-custodial-accounts-year-end-gifts.html) CNBC, 11:46 am ET
+- [US Stock Market Today: S&P 500 Futures Slip On China Chip Export Crackdown](https://news.google.com/rss/articles/CBMikgFBVV95cUxPcDFyM0JTVkxsVldNclp4TUNORDdadjN2aFVqZDhYeGNGSzZhUW8waC0tM3Q3dmxhenVMdTZQTkk0cTRsN29jTjZ5d3o2dERpYldyaFUwdkphWUp5RE1mYnV3emZkQndGZG54cHVpRkFVTmNCcXctRmZISzJPd3BMb3hhZVJwX1ZTMFNRWWU0OVQ1Zw?oc=5) Yahoo Finance, 8:10 am ET
 
 ## Semiconductor headlines
-- [3 Intel ETFs That Hold It Very Differently](https://news.google.com/rss/articles/CBMikAFBVV95cUxOSy1rZjRaMjZCSWNOblhqQ3pXZUdYbEYtUlkxZTg1ODJqenp5aW1GQzhkbkRuX0ZSMWQtV0FZQ2hvM215TWhjMVBMci1sRE9aai1pelFHelJ1TnJnWHRhS29pZDl2UlowRV9udlctb2ZqUVpqR3NwNGdSZXRvc0R5bDNGQkp6U2xEbGJBUjljeFc?oc=5) Yahoo Finance, 4:10 pm ET
-- [Nvidia CEO Jensen Huang apologizes again, says he's 'all in' with year-end message to employees](https://news.google.com/rss/articles/CBMi5gFBVV95cUxPRlA5XzZscDM4eGIxa1lRZXBJbWplcTdLVWh6QTQwS3AtdEJSNV9iZE1CTnpxajM1clNuTGJJRnUxMFJ6NmNrdlBfSTFrRjZlYWJNTzVzVTdtdmxqeEdxWVNPSGd1OWw1QUtYdzNkejJhM2JNX2NmZUVxN2RLeFRIWGhDUFBtZnNtQVJpVTNQVXl5MWhXcVUyYTUtNUNUbUxScFZRcl8zTmtHRV83ZTh0Tm43VndSdXA0bXhTTlZ3LU15Vkg3ZWVneVJMa0lrU2E1NkFNT2o1OFZubXBBQmI2NDloOFlSQQ?oc=5) Yahoo Finance, 3:06 pm ET
-- [Nvidia CEO Jensen Huang vows to work ‘tirelessly’ to regain trust. Here's his holiday letter to employees](https://news.google.com/rss/articles/CBMikAFBVV95cUxQdGJjVm5GcTlEbmxfZ3NLU3Y1LTdhX2xUZFJXZk85SGFaUWlibFdGWl9CcGxqYWMzX3FHX19McjZfNUpPallmb2tNUHotQlBtb0x5VUFRRGozN3Nvc0FxbDByVWxILVA5Q09HR3dBMERfeXNFamlRTDhaRDh1VWd3Um5LRHA5RTY0VWdpQlpURlfSAZYBQVVfeXFMT0xXYkstTWJTdlZ5U3A5MTU0MXVrYkZJYnVyNWdrSjRFQmE0eEVVZUVPdDJMd3R3SDAyQVBaUEZwREQ0WFFIUGhvSEc1eW05aE51N05QQjlwQTNXeTNkOWNPeFNHZjhaclM4QkVtbVZpTWVPYm82eFVWbnhCS2pZODhVbXVUVWJjLXAtWFlhSGdmTHpWOThR?oc=5) CNBC, 2:54 pm ET
-- [Nvidia’s Board Tells Congress It Had to Bring Jensen Huang Back](https://news.google.com/rss/articles/CBMilwFBVV95cUxQV25fVnVib3kwRXpDYmFKSXlsNVJ6UklxdE56aXpWdDFrU1dRWS1PRVZmQmlQaklpaUppWEU3Yk8xMVhQM0R6VGw0dGtXdTVxMjJYdFlxLTNYeWM1X3NCNGxhMUU3QWhkWEludUtjRU05S0FGc0ZJUkI2R3JOMkE1d2V5TlBGTzVPTlV1LTB2VnotX2swVXhj?oc=5) The New York Times, 2:31 pm ET
-- [AI chip export control bills up for House vote in Nvidia scandal's wake](https://news.google.com/rss/articles/CBMifEFVX3lxTFBLT2FwLU1QVVJndlNKZXQ1ODZBSUJCNUY0QkUzdUpGN25Hd3F0SGFuZ2hMenRjNG1XNW1aaW5VcEdqWTluTXFVN2JWZVFXMTlLaHlxczFldjdvcFRsQ2VQUkl6SDAxSV84Q1FxRnZsaXZqZnJSUThhYzE1QzjSAYIBQVVfeXFMT3J2aGtXdzZOdHBEWDVhcXlRVF9qWG04Ui12V0tzYlh5eWdIWEd3MG9hVzd5aVlKNkNmM3Z6c0RLNUlxVHpZSUxBaVpicS1teXJVMU5aNG1lVnp6UlJqSUFCa0pPQ0FSTnM1Qm9oQk1vaFh5RkxpcDRVeUR6QXBSYUdKUQ?oc=5) CNBC, 2:15 pm ET
-- [Jensen Huang Tries to Boost Morale at Nvidia, Says He’s ‘All In’](https://news.google.com/rss/articles/CBMisgFBVV95cUxQbXZ0dDNGemtPMTZzYzlaaUlqNHhZdUVIbHgwV1BXeW9MN3VxU0Frb2NCZklBbDJfZC1BVzRWQ3Z4Rk9GQXZTXzZ1N3JDaTdIVXZNc1lSU3NRWVEyMkNkZFF1SXFBellaazRNNy1KX3VVT2toVjFXZW5HQjd2czd1MjJRckhaaHdXTExoLVJBczRLMmtQTktmNExfbkhlazJhQVgxLXZWTC1zQlVxTi1zT0J3?oc=5) Bloomberg.com, 1:41 pm ET
+- [Nvidia forms interim team to keep firm running in a crisis, CEO Huang says](https://news.google.com/rss/articles/CBMivgFBVV95cUxPODJvWXBGU2lrdERMakdPdVBmUlpKZ1F6UnRjSmtUNnF2dm1xMS1rdnNwcm5QNVdyQ2Uta0VfN2JYUU5TdFVETGZ2c1lUOWs3dDlRRWxrSGtscGItcURaeFNaVGJTRVpLcms2R20ydFVReFFwOVBzRjlaSEQ2eUlnN3VCYTdSaFFLX1ZSUHp6RlJ6eDFwUjV1TXF2dmVQZVZIVG4yZFY0NDM2NVNxWUQ5VFkwdzZUbVdUYlkyNEZB?oc=5) Reuters, 2:35 pm ET
+- [Nvidia’s Credit Rating Cut by S&P on Senior Management ‘Failure’](https://news.google.com/rss/articles/CBMiswFBVV95cUxOZmQwS2djVjJiTjg5OS1fNllGT1BaQmtINnA3UU1mQ0oxaVYwZWlSV0pZcEJrRzZTSHhIMXp0eHNJM1dsVndHdDBxMlI2Tzc3amZ3TlBPRUNybklxdEh3X0JkQ3gxTnR2SzdEa3MwVXMwX1lsalh2MENodG55c1lpVXV0VHdJTjVEOGhTNDRfbmlVT1BFcWRYbml1SFNjSjktYTVyWlBFZzJmdy1DbE1NUUw5VQ?oc=5) Bloomberg.com, 2:01 pm ET
+- [S&P downgrades Nvidia by one notch amid governance concerns, export scrutiny](https://news.google.com/rss/articles/CBMihAFBVV95cUxNTHY0MV9sMHRpdVFMSUtKWl92cnpqSjJmc1dLVHVGN1dhLUNNNEpqMEY1eWxKaHowb3IwOW1Ha3lhQXVuUUp2LWpseHRHRVdlNDY2NUotX29YU0UtVlRTaHI1Zm1TR01uNkR0b2RESEF6ZG1hNWJrX1JSc2JNd1JPLTFPdGs?oc=5) Reuters, 1:47 pm ET
+- [Broadcom, Microsoft lead Wall Street's 2027 top tech picks](https://news.google.com/rss/articles/CBMioAFBVV95cUxPc29ZRDN0clZLMUNuaWV4elZ4cDY4WHZSZkNjeDQwUWR5VjVNX3dFR3pmeDdZWm41OXJyV3VuZUx1UUtYVHVkazNBczkxbnVsMk8xeWU1cndQRld2bVdBSklUTE04VEs0eEVHdFVsVWg1emlac1pvRDE4QTlVUTVNOV9yM2UzWjhDc3JGMVc4Q25vb3JSbnJHanFaci1ESHp5?oc=5) CNBC, 1:39 pm ET
+- [UVA files patent lawsuit against Broadcom, AT&T over Wi-Fi technology](https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUVlqVDJ2Ull5V2FNM2MtaEhBc0VoRDhEOGJ4TjR5OWR3TTc3NTBkMWR5ZXZmWVI0TVpwdUdvUUpweFM5cVJSa1RHZXMtTVlCdjhzM2Z2M3pKN3RYSzhOOEVmWXVhYnEwTUdtMW5PTVJlWFRVRWhmTE4tUTUyVTRlN3lsM2xVSVJpNDJERzk3MHdqSUU5ZVBOVWpna0NXOHVTbFg4ZktFTWNfdkY3cGk1V1FMM2hfYjJwYU5XYjEzcjI?oc=5) Reuters, 1:38 pm ET
+- [Nvidia Struck Gold in China With Compliance Shortcuts and Workarounds](https://news.google.com/rss/articles/CBMiakFVX3lxTE0tOW92NzhORENSUVhCNHEzSXF0Z1RmYlZjYnlubVJpbTB3d1NiWmYwYzZyWjI2N2hlTklhQ2JtbXBiUWh3QXVNcHpUeFNwZFFmNFRQUzBOLXNPY0NfcWlwX1F4b1BEM2cwTEE?oc=5) WSJ, 1:31 pm ET
 
 ---
 Data: CNBC, FRED, Nasdaq, Treasury.gov. Prices can be delayed by 15 minutes or more. A study tool, not investment advice.
