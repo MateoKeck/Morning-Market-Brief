@@ -1,74 +1,74 @@
 # Morning Market Brief
-**Wednesday, December 23, 2026**  
-After the close, built at 4:10 pm PT (7:10 pm ET)
+**Thursday, December 24, 2026**  
+Market open, built at 11:28 am PT (2:28 pm ET)
 
 ## The 30-second read
-- Stocks closed higher: S&P 500 +0.82%, Nasdaq Composite +1.14%.
-- The 10-year Treasury yield is 5.01%, down 1.3 basis points from the prior close. It yields +15 basis points against the 2-year.
-- The VIX is 15.7, which is normal (15 to 20).
-- The semiconductor index moved +1.75% today, against +0.82% for the S&P 500.
-- In semiconductors, the biggest after hours move is Intel at -0.41%.
+- Stocks are higher today: S&P 500 +0.71%, Nasdaq Composite +0.63%.
+- The 10-year Treasury yield is 5.03%, up 0.4 basis points from the prior close. It yields +18 basis points against the 2-year.
+- The VIX is 14.8, which is calm (under 15).
+- The semiconductor index moved -0.90% today, against +0.71% for the S&P 500.
+- In semiconductors, the biggest move today is Intel at -1.60%.
 
 ## Futures
 | | Last | Change | % |
 | --- | ---: | ---: | ---: |
-| S&P 500 futures | 7,452.00 | +10.50 | +0.14% |
-| Nasdaq 100 futures | 28,177.50 | +35.00 | +0.12% |
-| Dow futures | 50,565.00 | +81.00 | +0.16% |
+| S&P 500 futures | 7,490.25 | +48.75 | +0.66% |
+| Nasdaq 100 futures | 28,246.50 | +104.00 | +0.37% |
+| Dow futures | 50,857.00 | +373.00 | +0.74% |
 
 ## Major indexes
 | | Last | Change | % |
 | --- | ---: | ---: | ---: |
-| S&P 500 | 7,378.44 | +60.37 | +0.82% |
-| Nasdaq Composite | 25,028.96 | +282.98 | +1.14% |
-| Dow Industrials | 50,106.46 | +325.23 | +0.65% |
-| Russell 2000 | 2,688.78 | +11.91 | +0.45% |
+| S&P 500 | 7,430.93 | +52.49 | +0.71% |
+| Nasdaq Composite | 25,187.15 | +158.19 | +0.63% |
+| Dow Industrials | 50,539.15 | +432.69 | +0.86% |
+| Russell 2000 | 2,701.40 | +12.62 | +0.47% |
 
 ## Treasury yields
 | Maturity | Yield | Change | As of |
 | --- | ---: | ---: | --- |
-| 2-year Treasury | 4.86% | -0.5 bp | now |
-| 5-year Treasury | 4.86% | -0.9 bp | now |
-| 10-year Treasury | 5.01% | -1.3 bp | now |
-| 30-year Treasury | 5.41% | -1.3 bp | now |
+| 2-year Treasury | 4.86% | -1.0 bp | now |
+| 5-year Treasury | 4.86% | -0.7 bp | now |
+| 10-year Treasury | 5.03% | +0.4 bp | now |
+| 30-year Treasury | 5.43% | +0.8 bp | now |
 
 ## Volatility
-VIX: **15.68** (-9.63%). That is normal (15 to 20).
+VIX: **14.82** (-5.48%). That is calm (under 15).
 
 ## Dollar, oil, gold, bitcoin
 | | Last | Change | % |
 | --- | ---: | ---: | ---: |
-| US dollar index | 106.36 | +0.00 | +0.00% |
-| Crude oil (WTI) | 81.21 | -0.08 | -0.10% |
-| Gold | 3,632.00 | +13.40 | +0.37% |
-| Bitcoin | 46,935.51 | +473.31 | +1.02% |
+| US dollar index | 106.09 | -0.27 | -0.26% |
+| Crude oil (WTI) | 80.63 | -0.66 | -0.81% |
+| Gold | 3,651.50 | +32.90 | +0.91% |
+| Bitcoin | 48,419.86 | +1,283.67 | +2.72% |
 
 ## Semiconductors
-| Company | Ticker | Last | Today | Pre-market or after hours |
-| --- | --- | ---: | ---: | --- |
-| NVIDIA | NVDA | 140.81 | +4.36% | 140.69 (-0.09%, after hours) |
-| AMD | AMD | 487.62 | +2.52% | 486.92 (-0.14%, after hours) |
-| TSMC | TSM | 349.85 | +0.80% | 351.11 (+0.36%, after hours) |
-| Intel | INTC | 58.00 | +1.99% | 57.76 (-0.41%, after hours) |
-| Broadcom | AVGO | 399.65 | +2.75% | 399.99 (+0.09%, after hours) |
-| Qualcomm | QCOM | 164.19 | +1.48% | 164.20 (+0.01%, after hours) |
+| Company | Ticker | Last | Today |
+| --- | --- | ---: | ---: |
+| NVIDIA | NVDA | 141.83 | +0.72% |
+| AMD | AMD | 481.10 | -1.34% |
+| TSMC | TSM | 348.11 | -0.50% |
+| Intel | INTC | 57.07 | -1.60% |
+| Broadcom | AVGO | 398.38 | -0.32% |
+| Qualcomm | QCOM | 164.86 | +0.41% |
 
-PHLX Semiconductor index: 9,831.26 (+1.75%)
+PHLX Semiconductor index: 9,743.25 (-0.90%)
 
 ## Top stories
-- [Stock futures higher as chips stocks, trade deal extension bolster year-end rally: Live updates](https://news.google.com/rss/articles/CBMid0FVX3lxTE9NYk1EdTRmRU0tNXB5QXd6bkpHVFFydi1pR2Zkb2xvVXRIeVBNYUxXUU8zNkRYenhtaHBNdW1aSlJILXpEWlJqVm1iLU05NzI1WjhidDhmNXRNa3ZqTlQ3LXJFZ0RjcEt5WU5KejhzV1d3UDJNZ2pv?oc=5) CNBC, 6:03 pm ET
-- [Dow Jones Futures: Stocks Rally On China Trade Truce, Anthropic, SpaceX, Nvidia Lead](https://news.google.com/rss/articles/CBMivgFBVV95cUxNQ0wzbDZmVjAyQkkycF9JWXNDcl84eXdxclkxaGVhaG9GZ3F5SGFrVFlUZ2EzM2RZd2ZUV1NCM2wwTk1sb1d3eW5sQmZJOXlmOVJSMGxmRW96Q0hjRWFZYjRfRllIQTJTb1p0WXJJckxHaldwaEdpNC0wMEVKNzNwQ2NFMUpYQnc0ZFozeXgtZ2h4aXRvVzc2T29WNHZtdGF0dFozaXVLMkJpUWY1OU9xQnVXT2txM3Y2M0tOdWF3?oc=5) Investor's Business Daily, 5:09 pm ET
-- [U.S. Stocks Rise as AI Optimism Returns](https://www.wsj.com/finance/stocks/u-s-stocks-rise-as-ai-optimism-returns-ab1765dd?mod=rss_markets_main) The Wall Street Journal, 4:56 pm ET
-- [US Stock Futures Steady Ahead of Inflation Report: Markets Wrap](https://news.google.com/rss/articles/CBMilAFBVV95cUxQMWc1WnY5a3FMNGZQYWFWendwY3FXY21ZOW1UUG5yV1JFNWI0LUFpWVJ2bndSN2szRnpoTzVDY2o0RUppall0U2VlOVA2d3J1cXk5LWJxSUpJWk5BUzBMeV9Lek9ld2Vkdi1nSUNLN3JPRE0yVmt4S0RTcGN5Y1JPTjVsc1dNQjlhei1VUHhDOXd1eFcw?oc=5) Bloomberg.com, 4:40 pm ET
-- [Altimeter’s Gerstner got back into buying Nvidia and CoreWeave after stocks got ‘too cheap to ignore’](https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html) CNBC, 4:37 pm ET
+- [U.S. Stocks Climb as Santa Rally Window Opens](https://www.wsj.com/finance/stocks/u-s-stocks-climb-as-santa-rally-window-opens-1151efde?mod=rss_markets_main) The Wall Street Journal, 1:42 pm ET
+- [Trade Truce Helps Extend Stock Rally](https://www.wsj.com/finance/stocks/trade-truce-helps-extend-stock-rally-7bc092bb?mod=rss_markets_main) The Wall Street Journal, 1:21 pm ET
+- [Wall Street ends higher on Christmas Eve on trade optimism, megacap gains](https://news.google.com/rss/articles/CBMiswFBVV95cUxOR3ZJV0FWVFd5VzAtN3EtRV8tTllKZkNSTmF5OHFMbkp4eVc5bUJLNGhLTWlzNVh1UXNXbUZsM0R3VEd2NTZ1SlNtMlZZN0FsNi11M2JyZjJoT21sZ1F0OXJTSVJ3MDE3MFd6S09fczFXa0c3dGxVeEN0bjhhYTQ2dUItczU3a0FvTUlJckFSR09GRUFIZ3J3Q2dhRk9xU1VKZnJWRjlETENIbzBCYXZlR2JPbw?oc=5) Reuters, 1:02 pm ET
+- [Christmas Eve rally lifts our stocks — and why we’re not sweating Meta’s glasses setback](https://www.cnbc.com/investingclub/2026/12/24/christmas-eve-rally-lifts-our-stocks-and-why-were-not-sweating-metas-glasses-setback.html) CNBC, 11:44 am ET
+- [Stocks Rise After U.S., China Extend Trade Truce](https://www.wsj.com/finance/stocks/stock-futures-edge-higher-after-u-s-china-extend-trade-truce-4728ffc4?mod=rss_markets_main) The Wall Street Journal, 10:34 am ET
 
 ## Semiconductor headlines
-- [SK Hynix to Commit $10 Billion to AI, Semiconductor Fund](https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZEwxR3p2MFdZeXhnamRwSWRnejBoRFo4a19VcnhCVDNnQzh4RERuVncxa2lrT1dKN1pQVnhhZlAxT2dhUncwY2VlVmZfdmNCbFozaDdyVzM4UmMtanJhUXhlM1JjdWNkRDh5aFdhRE5aelprSkxLR2JCUnFhU29xUFlPdXd4djljemRYTEpGSFpiMHp6S0hya29jaG1aSklLZXczcU5kZHo?oc=5) Bloomberg.com, 5:57 pm ET
-- [Nvidia (NVDA) Has A Reported $250 Billion Order From A Major Customer](https://news.google.com/rss/articles/CBMinAFBVV95cUxPODRNZk0xRmpuTERpM0lHeHN3My1MeG1YX0xJeW1KVTVQMEdjOEIxZDZKdjJfMGJxenduXzdvQjJDSy1nS2ZqZ0JXMHNnNFl1N0xfcFlzS0twZGNhMXJ1LUlQdnlMM1c3LXMzRzMyTG9aNlBteG9reENaMVk5SmRfSTlHT29UWno0VkxTVGlXX0VQMFp4QllNRkpjODE?oc=5) Yahoo Finance, 5:09 pm ET
-- [US Stocks Rise as Key Inflation Print Cools, Nvidia Recovers](https://news.google.com/rss/articles/CBMitgFBVV95cUxOeGJVb081WDNBazR4R2h1TTB4UEY5QW1vcmVfX3JrN29PNHZNSWMwQ1FYeTlsQTRuc1BOZW9aOERkc2haQkIyVXNLaEZMSGJrYmQ1OWJieW1TdjZpZURZTGEyZWJyN2NuZnZCWGRMSnZfNzVRMWh6SjNJVmFaSFBGeFQwWTZGMTg0blVUMkprOEJick51cFpUSWlYNmV2N2xEVkVNek9ZS1ppbmpEVks0TzJQZ1lPUQ?oc=5) Bloomberg.com, 4:51 pm ET
-- [Qualcomm Inc. stock underperforms Wednesday when compared to competitors despite daily gains](https://news.google.com/rss/articles/CBMi5gFBVV95cUxPaC1Xek5BejFNSlFlN1R6U0pCd2g4QndQU2kydEFob01ha0prMDc5cWdZN0cySVFzNHN2X24zNHMxMkY2RDhUbU96a240YXVCMU5JbE13TC16YWp1bi0tRV9tVUNvV3g3RU5vRmhZRVlPUVRyU3I0clB5ajB5cnpWOVE2XzhXSUpYQVV6TFBaNUhoaVg0LWJMa001c2NSc2kxQXlWaEtrd2xHYjJ1N05WNVZJYm1jRGZ5d0JOQXVDN2xERks5bE9TUklSTDZrb0hoTmJKTnpVSEtZRC1US3F4Y19hVTZoUQ?oc=5) MarketWatch, 4:35 pm ET
-- [Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution](https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5) Reuters, 4:31 pm ET
-- [Nvidia Now Trades at 15 Times Earnings, Below the S&P 500. Is It a No-Brainer Buy?](https://news.google.com/rss/articles/CBMilgFBVV95cUxOWmlfYnVqZEdxWTBxcjVWdXRwSEUta09CdDNyU2szV0JHd1hpZWpMcXdpR1VWM0trcDl4S0N1eHVWTDhDZlZXYzhRMUhDRzBpQnFRLVIwMmVmYlhqbDNSak5xc1gyTWROY1NDZ25PNHA4MGc2SFoyOFgxMEt6cUtVUWVMV00ybFFmdWNfUFZEVmpDelNHM1E?oc=5) Yahoo Finance, 4:04 pm ET
+- [Investors shouldn't obsess over CEOs. Look at Nvidia and American Express.](https://news.google.com/rss/articles/CBMiugFBVV95cUxPVzViazZfenFsaXM4OUoyZ3pUY25FVGhKSVFuUDFSdXIyMDJVN29HV21NX1A1Nk9zVW9vRThPb0JOV0dOTEFrdzNYOFprOHpVQ1pTX3d1TGhTd284VGVMWUJFMFRFUDc4eDEzLUZnSFRpdFZrUGRxNHR3TWxHMng5SUVBeENzVWNwTzY5aUFEUlZ4Q1ZGY2k5UjBvRExkWDgyd3Z6TjJrZ1FqbF9HVGVaXzJ5UlhDdlhjMmc?oc=5) Yahoo Finance, 1:37 pm ET
+- [Broadcom Seen As 'Winner' In AI Race With Nvidia](https://news.google.com/rss/articles/CBMimAFBVV95cUxNYXZTNmFMU0RxYk9hUzViNWFCUExNT01ZcFM0UHZ0OGNuUWJqSFl4dlYxM3lRcmJnc2R6M3QzTXRrQ3RmaGU3bzVTeUNxR19kbWh0Q2JBVXd5ckVHQUE5bkF0a0lBWWNWN1pkb0tva2FFSWZQdFVXSEN0d3BaTlZkb2JWRks2azdNRFQ0LTBxVl95ZVpfWmZiSg?oc=5) Investor's Business Daily, 1:11 pm ET
+- [How Nvidia tumbled from its perch as the world’s most valuable company — in one chart](https://news.google.com/rss/articles/CBMiwAFBVV95cUxPbXZOM2tWTGNCQjE4NUtxQUNzd1dXSnhZTXI2RGRDVkNXUklwbTZQQ0tKUTFGUURtU1FISVltTW5ELWU1aGZYZ1lnUkhfZDNuM0VsbkNXY0RLOExEdWR6TmloRlJJbTJIcDVueE5SRkVTclBJMW9jN1NIVGpGajYxb2sxbDg5dmVFYVZPNV9CZ1YyTEdzME5IQ0VtelRzVG9PdG5NVXpadnp2ZDlpbmROLW1KcGlmU2JhYjRDWEE0YlY?oc=5) MarketWatch, 1:08 pm ET
+- [How Investors Are Reacting To Qualcomm Stock After New AI Chip Export Limits](https://news.google.com/rss/articles/CBMiogFBVV95cUxNM2Flck1FUEZSdUw0QmNBaS02SjAtUzRoRWVRWEU2QnctdkVLdDlxaVlBNW81Nm9Na1FPM09zNFRTOUdBaWt2Ujh4V3ByZWpzVkNBUFAwdWxhcndKZkxFWFNZYlFhbi1Sb0UyMzF1ZlNBTHhiSVMxX0hkNVlFdk02YmNyWlZncjk1TUdEcnk1UHR3T0picE5WUVZ1eXZVWVk4Y3c?oc=5) Yahoo Finance, 12:08 pm ET
+- [Singapore to charge Megaspeed, cloud firm at centre of Nvidia chip-smuggling scandal](https://news.google.com/rss/articles/CBMisgFBVV95cUxQbjZaT19aUWotZWlvS2QtUlNGamt5YVJsWkpHUUE2T3RUY3ZuNUVlcXhRSURFNkhqNXBVeVYtUzBSUFc0Uk5HaUticm5jbVpwOTF1bkZXd0FuRFJDTC1kWkFWNTAwa0JRN0JoREQ2eFZ3SGZ4a2ZZMW5hcGFRbHRjX3FXZElmX0NIN1dEZncwUmZrTzAzUFJYV2ZobnM1Qmo3SDVlX0s1eWctX25TcHZrTmR3?oc=5) Reuters, 12:06 pm ET
+- [Underweight Position in Nvidia Corp. (NVDA) Detracted as Shares Surged on AI Chip Demand](https://news.google.com/rss/articles/CBMipAFBVV95cUxOa3lsMEh0cVhCNnp3bnVhNi1ydTNDSjZZQUo0R2VNNzI2My1Za1VDMktwWVhpYlo2Ti1RVXY0dGItZzZROU5FNnByVnpnWlR5RXVSWW5Wamw5OF9ZU2dYRk9RUVB5VmdjRlF1LTdBNExDblJRdDNyMGpCeUlLOVJ0WHVEdXg3WUo1OVo3SlhTRS1VaG9Rcm1BeENSaWQ3dW5yby1oXw?oc=5) Yahoo Finance, 11:27 am ET
 
 ---
 Data: CNBC, FRED, Nasdaq, Treasury.gov. Prices can be delayed by 15 minutes or more. A study tool, not investment advice.
