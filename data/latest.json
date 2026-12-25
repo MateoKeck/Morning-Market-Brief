@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-25T19:16:09.682118+00:00",
+ "generated": "2026-12-25T23:51:21.842994+00:00",
  "date": "2026-12-25",
- "session": "Market open",
+ "session": "After the close",
  "futures": [
   {
    "name": "S&P 500 futures",
@@ -197,10 +197,10 @@
   {
    "name": "Bitcoin",
    "symbol": "BTC-USD",
-   "last": 49380.6,
+   "last": 49924.35,
    "prev": 48393.82,
-   "pct": 2.04,
-   "change": 986.78,
+   "pct": 3.16,
+   "change": 1530.53,
    "time": null,
    "closes": [],
    "extended": null,
@@ -287,7 +287,12 @@
     140.81,
     141.83
    ],
-   "extended": null,
+   "extended": {
+    "price": 140.86,
+    "pct": -0.68,
+    "label": "after hours",
+    "time": null
+   },
    "source": "CNBC"
   },
   {
@@ -322,7 +327,12 @@
     487.62,
     481.1
    ],
-   "extended": null,
+   "extended": {
+    "price": 479.5,
+    "pct": -0.33,
+    "label": "after hours",
+    "time": null
+   },
    "source": "CNBC"
   },
   {
@@ -357,7 +367,12 @@
     349.85,
     348.11
    ],
-   "extended": null,
+   "extended": {
+    "price": 347.1,
+    "pct": -0.29,
+    "label": "after hours",
+    "time": null
+   },
    "source": "CNBC"
   },
   {
@@ -392,7 +407,12 @@
     58.0,
     57.07
    ],
-   "extended": null,
+   "extended": {
+    "price": 56.74,
+    "pct": -0.58,
+    "label": "after hours",
+    "time": null
+   },
    "source": "CNBC"
   },
   {
@@ -427,7 +447,12 @@
     399.65,
     398.38
    ],
-   "extended": null,
+   "extended": {
+    "price": 396.79,
+    "pct": -0.4,
+    "label": "after hours",
+    "time": null
+   },
    "source": "CNBC"
   },
   {
@@ -462,7 +487,12 @@
     164.19,
     164.86
    ],
-   "extended": null,
+   "extended": {
+    "price": 164.86,
+    "pct": 0.0,
+    "label": "after hours",
+    "time": null
+   },
    "source": "CNBC"
   }
  ],
@@ -539,54 +569,61 @@
  },
  "stories": [
   {
-   "title": "Dow Jones Futures: Markets Closed For Christmas; Amazon, SpaceX, Visa Lead 10 Stocks Near Buy Points",
+   "title": "Alphabet Inc. (GOOG) stock price, news, quote and history",
+   "source": "Yahoo Finance UK",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBBdnVTMWMxbmx3MXluOVJzaDhoUkljNlN2Wk9FTFlVRDRTS0JmZDYxYUM5a0ZrNFg4WFZXbjZSMl9xNDVPYk53S0tfRDJXQm5JMGc?oc=5",
+   "time": "2026-12-25T20:27:19+00:00",
+   "top": true
+  },
+  {
+   "title": "Dow Jones Futures: Will Market Extend Santa Claus Rally? Amazon, SpaceX, Visa Lead 10 Stocks Near Buy Points",
    "source": "Investor's Business Daily",
    "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPQjRhYWE3bWFjTl85ZnpLX0hFNlByZHhhRmxCLTQ3c3BqaExFSEQzMDcxVDVfYmx5cENXZENTU05yQ2ZMVWJlX0JZWkdlTERYOVJRV3RpV05BVjFpb3JTR3JRSWJjX3daUWhaS2FNckhpOUtOVHlpS3NMZ2xOM1hLN0VUb0RsSzNDUnZwaDdLQ2hNM2NjcHMtU3Z4dkdDSjViM09EQUJDZ2pqZHJnOENUQVktU2ZqYzVWTGJZdTJPM25WR0pYX2pNVEdiWjdEVmttX1RpcXNR?oc=5",
-   "time": "2026-12-25T16:53:00+00:00",
+   "time": "2026-12-25T19:49:00+00:00",
    "top": true
   },
   {
-   "title": "Gold Feb 27 (GC=F) stock price, news, quote and history",
+   "title": "STX Developed Nordic UniversalI (Q2QK.Z) interactive stock chart",
    "source": "Yahoo Finance UK",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1makZJRjg2ZzBXd0JVYVdJbWE1amR1ampYcnVBamtVWUtSWlRRQ28zdHB0VFBDTjhyT0g2bWRKT29Ya2hhS2xET093eTdkUW5ObzRzVg?oc=5",
-   "time": "2026-12-25T15:56:41+00:00",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9Ic0x2X2w4MWg5TGNZUWJQc1hoby15dGw1cG90LWhzblhfRmF2UDdHVm12ZVo2QnZBS3hrWkVvS19yandMUy1DTmtyZWV5TDRCYkFFd0VnS2dqVVJj?oc=5",
+   "time": "2026-12-25T15:21:23+00:00",
    "top": true
   },
   {
-   "title": "E-mini S&P SmallCap 600 Mar 2028 Overview (SMCH28)",
-   "source": "Barron's",
-   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE83XzcwNE43cUM3Y2tSVTExSE1PSWo5RU5RSUJJeTFzU3gyY09CVVFKUDg1aGZyMDhXV0paclp1aUZ2UHpFQzRPT1o1RGktY3pGVE9teGV0VGdZUnJzS1VB?oc=5",
-   "time": "2026-12-25T11:32:25+00:00",
+   "title": "The Year in Dogecoin 2026: DOGE Gets Wall Street's Stamp\u2014And a Cold Shoulder",
+   "source": "Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNb2piMWZTc2V6bllZbHJ1S2xlLUhuSnZwSm5pQVJENWFpWDE4aWVCVk1LMld1a2EzYWlMWmxpYjVuMW5kS3FOVUNIR1NqY1Qxcm5tQndPS2t2OEprV0hyaHc5TFIyRGJjTjhZbU5DUVdCcUZzdDdzY3R1RFR1OHpMSXlDYjBFaG5RcGxRTkVZbGttUElrVFEzVQ?oc=5",
+   "time": "2026-12-25T14:01:03+00:00",
    "top": true
   },
   {
-   "title": "How Hedge Funds Built to Be Weatherproof Got Hit in the Market\u2019s AI Storms",
-   "source": "The Wall Street Journal",
-   "link": "https://www.wsj.com/finance/investing/this-years-market-swings-were-so-wild-that-even-weatherproof-hedge-funds-were-hit-2ec096bf?mod=rss_markets_main",
-   "time": "2026-12-25T10:30:00+00:00",
+   "title": "Asian Stocks Mixed as Trump Expresses Skepticism on Chip Restrictions",
+   "source": "WSJ",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOejU1MXQ3Zk0xNS1mdkFMYWw2QzMxMk80bFJaQVRzZFBYRGMxbHpCZ2NLN3I3VGVhS3o0NW56ZkRSTDFXRm9yYS1IVXpHTEEzUGZMdFNYQzhUS0JiNzJwQkM2bnlLNUlGLVk0OXRmVUNJZVZTajRTYWtGMTFfZjg5ekpXR0NPUVZKU2JvV0drWnRzQWh6ek5mNXZnRE5MZV8wYTFuTkRUQXZLRkZxMmM1MXl6QQ?oc=5",
+   "time": "2026-12-25T19:15:16+00:00",
    "top": true
-  },
-  {
-   "title": "Gold is poised to record its worst annual performance in 13 years, with Wall Street betting on a rebound next year",
-   "source": "\u5bcc\u9014\u725b\u725b",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQXgwN01HVUpZYTBiQ2ZWMU00RTRLVjIwcG5wRmxfdDUtNGdXRGhZR1VOQXZhd19FZFU4YXZHbW5URFJkUWJTaFRyaFJDVzJtaTVGdW9iYmxRMVRHSFI2N0NCczlZVFdSdmUyRjhaMHhGTFlLRVFmNGpKWTYzNURqQVo3TGk0TjNXWUh0NEZ4WkpsMlZhdi00TlZRemtDcnBj?oc=5",
-   "time": "2026-12-25T15:56:05+00:00",
-   "top": false
   }
  ],
  "headlines": [
+  {
+   "title": "Should AI Chip Growth Require Action From Broadcom (AVGO) Investors?",
+   "source": "Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSV96UUpUbXlGejhkVzNlbnR4STh0MFFuQ1NlWm9Land4akRTQVFYNXdqZ2g1ZTBIbG55bkhBc0IyNUladS1US2hBa1dfRUVTdjZSN3YwYThIMUduSkFDcEYtdk9GUUtybG9SQ1NEUXQzZThHVEtVV2NUXzNWdDVMSEVGbGl2OHFnWXZzX01VNDZjOFpSRmZUbA?oc=5",
+   "time": "2026-12-25T22:07:49+00:00",
+   "top": true
+  },
+  {
+   "title": "Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation",
+   "source": "Reuters",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGUzaHMzTlBpejdiQzZQU1VYUUZWdUpPTDdpR0U4ZmpvLUlxb3lxY2VYV2F5WmdmZDNDcGMtaURZUFpqVkFLOXgtRTBHaF9JQkh4ZWN0aHQ4eThKZ3VOZjA5NlM0cjhqb0NFNXAxbkVyT1IyWmZNTzZpU3FYMDFaSnM3OTktYU1pOEpoUWhJcWtlTExleGxhaWxSekZ3enlwZVBDcGNoWQ?oc=5",
+   "time": "2026-12-25T20:56:06+00:00",
+   "top": true
+  },
   {
    "title": "Nvidia\u2019s biggest bull resets his stock price target for 2027",
    "source": "Yahoo Finance",
    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX1M0NHk3Qk0tbEFFVDRyU0RlTW14NWdfbjR4dUZ2b2dQdWV4ZkNvVGt1dlp0eGVwaUY2UV91ZFdfcmF0ai1iWDBLOEZ4UGFNM1BmTjRmT2JsZDNIaUwtWldMSkZlV1FIcHgwaGpvSW9Ec2ttYk5qWW1kVmFWMlY0WUNHWnFQUXJrdVpkaGZLVUdTazV0cUhXUVNLMW5QUQ?oc=5",
    "time": "2026-12-25T18:17:00+00:00",
-   "top": true
-  },
-  {
-   "title": "\u2018We\u2019re Essentially Going to Be Renting the Product,\u2019 Says Jensen Huang. NVIDIA Is Up 15% in a Week. Here\u2019s What It Means for a 65-Year-Old With $150,000 in NVDA",
-   "source": "Yahoo Finance",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbG1CQTlxTHJGc3FNcVVyclI4aVNxYkpmWWFBZjl2OVUzREhFc1ZPTzV3RGh6M1duR3RsX0k4VXRCMGxQemIxMy1NUVB6WTlmQVRtYkdJUU1UWTZya2dmQTcwbDduOFVMUm5mV2dMVFRkZ1NEUHBIejJvVVNPSElCMGljRllJTnItN2RXdDVMSG1kNW8tdGVwdUxHRzN0eWdyaFpCWE5B?oc=5",
-   "time": "2026-12-25T16:05:12+00:00",
    "top": true
   },
   {
@@ -608,13 +645,6 @@
    "source": "Yahoo Finance",
    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdmtpa2U5V3VTNmd0UWxRVEFtZVcxVHE2b2ZwdndDaVExX2JrNjNqZUVYUlFmSnhCa19JdlBsd3htYlJHdW8xS3J0OXUtWjNMS3hQQXRxOHVWVzd0Z2NpTmNTYmdxbEpzS2RQTWxNQ0VoZG9ZY1hBcF9tSExrS0hqRks0NV9EMXJyVXJmeHNuMmFJZU54YUJqNHJ0N0dhYW8?oc=5",
    "time": "2026-12-25T14:08:25+00:00",
-   "top": true
-  },
-  {
-   "title": "The Brutal Choice Between Intel and Broadcom: Burn $20B in Concrete or Print $45.3B in Cash",
-   "source": "Yahoo Finance",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQaXF5MGpIUm56aEs3R3JDRzRqYjZnTnVJYXBLTEtCWHVWejR5R3N0MlhvSFo1WW1mY2R0dkdVbEE3cXVNUkNabHUtWEZvMkNLYnY0S0Z3MnNLQ083WTdvTGdTQ1hYb1R6bDh1WDhlcmJTaWc5UWhKZHp3ZGZya21fYWhrRUxDMTdfM3E5bTM4LWUwNGtkdTFLbGhOYXlFeGhSRE1z?oc=5",
-   "time": "2026-12-25T13:49:31+00:00",
    "top": true
   }
  ],
@@ -638,11 +668,11 @@
   "ok    Top stories feeds.content.dowjones.io (0)",
   "ok    Top stories www.cnbc.com (0)",
   "ok    Top stories www.cnbc.com (0)",
-  "ok    Top stories news.google.com (40)",
-  "ok    Chip news news.google.com (83)",
-  "ok    Chip news news.google.com (20)",
+  "ok    Top stories news.google.com (35)",
+  "ok    Chip news news.google.com (81)",
+  "ok    Chip news news.google.com (26)",
   "FAIL  Chip news feeds.finance.yahoo.com: HTTPError: HTTP Error 429: Too Many Requests",
   "ok    Nasdaq earnings (0)"
  ],
- "slot": "midday"
+ "slot": "close"
 }
