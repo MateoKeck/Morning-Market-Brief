@@ -27,15 +27,15 @@ semiconductors, and what are the stories everyone will be talking about.
 ## Today's brief
 
 <!-- BRIEF:START -->
-**Thursday, December 24, 2026**  
-After the close, built at 4:02 pm PT (7:02 pm ET)
+**Friday, December 25, 2026**  
+Market open, built at 11:16 am PT (2:16 pm ET)
 
 ## The 30-second read
-- Stocks closed higher: S&P 500 +0.71%, Nasdaq Composite +0.63%.
+- Stocks are higher today: S&P 500 +0.71%, Nasdaq Composite +0.63%.
 - The 10-year Treasury yield is 5.03%, unchanged from the prior close. It yields +17 basis points against the 2-year.
 - The VIX is 14.8, which is calm (under 15).
-- The semiconductor index moved -0.90% today, against +0.71% for the S&P 500.
-- In semiconductors, the biggest after hours move is NVIDIA at -0.68%.
+- The semiconductor index moved +0.00% today, against +0.71% for the S&P 500.
+- In semiconductors, the biggest move today is Intel at -1.60%.
 
 ## Futures
 | | Last | Change | % |
@@ -69,34 +69,34 @@ VIX: **14.82** (-5.48%). That is calm (under 15).
 | US dollar index | 106.06 | +0.00 | +0.00% |
 | Crude oil (WTI) | 80.63 | -0.66 | -0.81% |
 | Gold | 3,651.50 | +32.90 | +0.91% |
-| Bitcoin | 49,107.91 | +1,971.72 | +4.18% |
+| Bitcoin | 49,380.60 | +986.78 | +2.04% |
 
 ## Semiconductors
-| Company | Ticker | Last | Today | Pre-market or after hours |
-| --- | --- | ---: | ---: | --- |
-| NVIDIA | NVDA | 141.83 | +0.72% | 140.86 (-0.68%, after hours) |
-| AMD | AMD | 481.10 | -1.34% | 479.50 (-0.33%, after hours) |
-| TSMC | TSM | 348.11 | -0.50% | 347.10 (-0.29%, after hours) |
-| Intel | INTC | 57.07 | -1.60% | 56.74 (-0.58%, after hours) |
-| Broadcom | AVGO | 398.38 | -0.32% | 396.79 (-0.40%, after hours) |
-| Qualcomm | QCOM | 164.86 | +0.41% | 164.86 (+0.00%, after hours) |
+| Company | Ticker | Last | Today |
+| --- | --- | ---: | ---: |
+| NVIDIA | NVDA | 141.83 | +0.72% |
+| AMD | AMD | 481.10 | -1.34% |
+| TSMC | TSM | 348.11 | -0.50% |
+| Intel | INTC | 57.07 | -1.60% |
+| Broadcom | AVGO | 398.38 | -0.32% |
+| Qualcomm | QCOM | 164.86 | +0.41% |
 
-PHLX Semiconductor index: 9,743.25 (-0.90%)
+PHLX Semiconductor index: 9,743.25 (+0.00%)
 
 ## Top stories
-- [Market Clears Key Levels Before Holiday; 10 Stocks Near Buy Points](https://news.google.com/rss/articles/CBMi1gFBVV95cUxPQjRhYWE3bWFjTl85ZnpLX0hFNlByZHhhRmxCLTQ3c3BqaExFSEQzMDcxVDVfYmx5cENXZENTU05yQ2ZMVWJlX0JZWkdlTERYOVJRV3RpV05BVjFpb3JTR3JRSWJjX3daUWhaS2FNckhpOUtOVHlpS3NMZ2xOM1hLN0VUb0RsSzNDUnZwaDdLQ2hNM2NjcHMtU3Z4dkdDSjViM09EQUJDZ2pqZHJnOENUQVktU2ZqYzVWTGJZdTJPM25WR0pYX2pNVEdiWjdEVmttX1RpcXNR?oc=5) Investor's Business Daily, 5:31 pm ET
-- [Wall Street ends higher on Christmas Eve on trade optimism, megacap gains](https://news.google.com/rss/articles/CBMiswFBVV95cUxOR3ZJV0FWVFd5VzAtN3EtRV8tTllKZkNSTmF5OHFMbkp4eVc5bUJLNGhLTWlzNVh1UXNXbUZsM0R3VEd2NTZ1SlNtMlZZN0FsNi11M2JyZjJoT21sZ1F0OXJTSVJ3MDE3MFd6S09fczFXa0c3dGxVeEN0bjhhYTQ2dUItczU3a0FvTUlJckFSR09GRUFIZ3J3Q2dhRk9xU1VKZnJWRjlETENIbzBCYXZlR2JPbw?oc=5) Reuters, 4:39 pm ET
-- [Wall Street higher, dollar dips as Trump to sign chip crackdown](https://news.google.com/rss/articles/CBMie0FVX3lxTE5xUTFCaXFpbEhvRjl1TjE1MGR3c2tRVm5IeFlIaVctanoxbk1rYlBsVXYtcnUyWnBwbGJrUXlVb1hmMnU5MUZ2UWlJRXl3d0lDYWFTQXNaeDVqY2d2RTlyWDAwV0Y0aDlrYUJPWHZfeWRsbGptRzJzUy1pWQ?oc=5) Reuters, 2:41 pm ET
-- [U.S. Stocks Climb as Santa Rally Window Opens](https://www.wsj.com/finance/stocks/u-s-stocks-climb-as-santa-rally-window-opens-1151efde?mod=rss_markets_main) The Wall Street Journal, 1:42 pm ET
-- [Trade Truce Helps Extend Stock Rally](https://www.wsj.com/finance/stocks/trade-truce-helps-extend-stock-rally-7bc092bb?mod=rss_markets_main) The Wall Street Journal, 1:21 pm ET
+- [Dow Jones Futures: Markets Closed For Christmas; Amazon, SpaceX, Visa Lead 10 Stocks Near Buy Points](https://news.google.com/rss/articles/CBMi1gFBVV95cUxPQjRhYWE3bWFjTl85ZnpLX0hFNlByZHhhRmxCLTQ3c3BqaExFSEQzMDcxVDVfYmx5cENXZENTU05yQ2ZMVWJlX0JZWkdlTERYOVJRV3RpV05BVjFpb3JTR3JRSWJjX3daUWhaS2FNckhpOUtOVHlpS3NMZ2xOM1hLN0VUb0RsSzNDUnZwaDdLQ2hNM2NjcHMtU3Z4dkdDSjViM09EQUJDZ2pqZHJnOENUQVktU2ZqYzVWTGJZdTJPM25WR0pYX2pNVEdiWjdEVmttX1RpcXNR?oc=5) Investor's Business Daily, 11:53 am ET
+- [Gold Feb 27 (GC=F) stock price, news, quote and history](https://news.google.com/rss/articles/CBMiVEFVX3lxTE1makZJRjg2ZzBXd0JVYVdJbWE1amR1ampYcnVBamtVWUtSWlRRQ28zdHB0VFBDTjhyT0g2bWRKT29Ya2hhS2xET093eTdkUW5ObzRzVg?oc=5) Yahoo Finance UK, 10:56 am ET
+- [E-mini S&P SmallCap 600 Mar 2028 Overview (SMCH28)](https://news.google.com/rss/articles/CBMiX0FVX3lxTE83XzcwNE43cUM3Y2tSVTExSE1PSWo5RU5RSUJJeTFzU3gyY09CVVFKUDg1aGZyMDhXV0paclp1aUZ2UHpFQzRPT1o1RGktY3pGVE9teGV0VGdZUnJzS1VB?oc=5) Barron's, 6:32 am ET
+- [How Hedge Funds Built to Be Weatherproof Got Hit in the Market’s AI Storms](https://www.wsj.com/finance/investing/this-years-market-swings-were-so-wild-that-even-weatherproof-hedge-funds-were-hit-2ec096bf?mod=rss_markets_main) The Wall Street Journal, 5:30 am ET
+- [Gold is poised to record its worst annual performance in 13 years, with Wall Street betting on a rebound next year](https://news.google.com/rss/articles/CBMioAFBVV95cUxNQXgwN01HVUpZYTBiQ2ZWMU00RTRLVjIwcG5wRmxfdDUtNGdXRGhZR1VOQXZhd19FZFU4YXZHbW5URFJkUWJTaFRyaFJDVzJtaTVGdW9iYmxRMVRHSFI2N0NCczlZVFdSdmUyRjhaMHhGTFlLRVFmNGpKWTYzNURqQVo3TGk0TjNXWUh0NEZ4WkpsMlZhdi00TlZRemtDcnBj?oc=5) 富途牛牛, 10:56 am ET
 
 ## Semiconductor headlines
-- [Trump to sign bill restricting China's access to AI chips; Beijing warns of countermeasures](https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGUzaHMzTlBpejdiQzZQU1VYUUZWdUpPTDdpR0U4ZmpvLUlxb3lxY2VYV2F5WmdmZDNDcGMtaURZUFpqVkFLOXgtRTBHaF9JQkh4ZWN0aHQ4eThKZ3VOZjA5NlM0cjhqb0NFNXAxbkVyT1IyWmZNTzZpU3FYMDFaSnM3OTktYU1pOEpoUWhJcWtlTExleGxhaWxSekZ3enlwZVBDcGNoWQ?oc=5) Reuters, 4:50 pm ET
-- [The Morning Risk Report: Nvidia’s China Boom Relied on Compliance Shortcuts, Lax Oversight](https://news.google.com/rss/articles/CBMi1wFBVV95cUxQSVdVMlZQUURnVTEtR0xiOWNLU3BrdlJsUHFQY241RW82d1pfNHdSQjl0Y1preXJUZmNIWTVQOUxHNkxxT19JRGc2aThVcVlMSFlYdndaVVpKZ0RucG1NaHhQVFM1MEpuSDNYZy02QVlFcU53Z0hhM0NtRDl3eVZ1emxvV2sxQlgxYU1NQW53QTAzNFNLVWc5TXlMUzN3SXR2bXhFN0JpUkxsMVZJc2JDeFJHR0htNEpoWEF1WDdsenlPX08wODdoWlcwN1p0eWRKZjRNc252RQ?oc=5) WSJ, 4:34 pm ET
-- [Nvidia AI chips hit glut in the wake of fresh US government restrictions — used market shocked with fewer customers to buy servers](https://news.google.com/rss/articles/CBMihwJBVV95cUxPRFR3RmJIOFBsQTNhb29BYVBQUUZvVjVtNWZVWkJUNVFCbnh5YjVKSHN0bFRMVjZ5Y1Ywa09ibUNDUXZBSURPWjZzSlFINHo0d3pjWHpCUjNSRFJRQmNmV2ZjckUzME83cFZoUTIwb3NndFVkdlJodmVCcVd2QWhYTTYtMWtyaWJWdm52WXhPdFZxaEMwdDdfOUdFZWZjcmVEcVpwVnVfZHBPaDRIa1VzR0R4UHVsZ0NoNTZUdGtQRGhTR1dxSGRramdTOFE0ZHBwTVVLQ25BWUFfYXdtYWpZS1owQnlmajdTbExmN0NBYTJlN0VPaW5sbkVrR1pSVTZycUxBTEUtdw?oc=5) Tom's Hardware, 4:30 pm ET
-- [Nvidia Stock’s Recovery Is an Uphill Battle](https://news.google.com/rss/articles/CBMigwFBVV95cUxQX3FmZHJHYjd1OVBLNzlFYTJsa2txWHFjclNKMld2NXlWRHV5LVRydG9waWx4TDFaczh2QzRiTDE5cEJnX29XODhoRGdrWnYzLWJybEVXLWFFSnpqUzlWSVNFd1FNNl85bkVHN3NBeW96dUoyYUo2QWF3SElWZnM2QWVsMA?oc=5) Barron's, 4:14 pm ET
-- [Nvidia Reportedly Gave SpaceX Bigger Rebates in Some Quarters Than All Other Customers Combined. So What’s Left for Nvidia’s Margins?](https://news.google.com/rss/articles/CBMiowFBVV95cUxNNVdwTzBEdmZkeGlLX3M4eXVGblZBM0FwZDhzdHRjMy05RXhIQkxtMzRhd0o1SmlfeWNWRkdNV19xam5BUUttWGhheTVyUGlsdDlhQ09rbjRoTEJZM1kzWGswcUxQdDNteEtyczdHNkJKbVVhLXZfWW9oNk5tOHhkZno5QWx3dFVfbldzM255QWR6dkFBWEtmcllEWE8tUDZDU1pj?oc=5) Yahoo Finance, 1:50 pm ET
-- [Chip stocks are way oversold, says Yorkville Ives' Dan Ives](https://news.google.com/rss/articles/CBMiogFBVV95cUxNMGp0aTZmWkdPb2pfZTV5d0w2Qmd3MGZyekFvMzYyd2pseHJLTkVlVGI3Vll0QkREcU5VdTF3NUxhQndWcTlDYlVWbzlUU0xwMzZiWDdBSy14SjRxVEp6Sjc2LVFXNDJZd2ZJNFZLdnJkNG1kcGhwMU9EYW95bnNHRVRHNGdUcGRlWXd1cFZkUTl4Nzc2a2JJY2Q5RHB4ZVM1OXc?oc=5) CNBC, 1:39 pm ET
+- [Nvidia’s biggest bull resets his stock price target for 2027](https://news.google.com/rss/articles/CBMingFBVV95cUxQX1M0NHk3Qk0tbEFFVDRyU0RlTW14NWdfbjR4dUZ2b2dQdWV4ZkNvVGt1dlp0eGVwaUY2UV91ZFdfcmF0ai1iWDBLOEZ4UGFNM1BmTjRmT2JsZDNIaUwtWldMSkZlV1FIcHgwaGpvSW9Ec2ttYk5qWW1kVmFWMlY0WUNHWnFQUXJrdVpkaGZLVUdTazV0cUhXUVNLMW5QUQ?oc=5) Yahoo Finance, 1:17 pm ET
+- [‘We’re Essentially Going to Be Renting the Product,’ Says Jensen Huang. NVIDIA Is Up 15% in a Week. Here’s What It Means for a 65-Year-Old With $150,000 in NVDA](https://news.google.com/rss/articles/CBMipgFBVV95cUxQbG1CQTlxTHJGc3FNcVVyclI4aVNxYkpmWWFBZjl2OVUzREhFc1ZPTzV3RGh6M1duR3RsX0k4VXRCMGxQemIxMy1NUVB6WTlmQVRtYkdJUU1UWTZya2dmQTcwbDduOFVMUm5mV2dMVFRkZ1NEUHBIejJvVVNPSElCMGljRllJTnItN2RXdDVMSG1kNW8tdGVwdUxHRzN0eWdyaFpCWE5B?oc=5) Yahoo Finance, 11:05 am ET
+- [$10,000 in AMD Became $22,460 in 2026. The Same in Nvidia Is $7,600](https://news.google.com/rss/articles/CBMijgFBVV95cUxQY1lRNU16WVpDZHdIazBuTEgzVkNmc3R4MFNGZTVqUDc5ODdUVl8tYThRWEx4b0I1U2dWMEV3S3dHSzhLMDBXeGFQSkQtSDNjd2tHNnpnU1d1eTdSVm5iTFlqRGhPN3pHbXo2SlNzNnA0N044M1piN3JnbWt2SVJlLTVrZERua2JqNWFFTTV3?oc=5) Yahoo Finance, 10:57 am ET
+- [HPE vs. AMD: Which Stock Is the Better Value Option?](https://news.google.com/rss/articles/CBMikgFBVV95cUxQeEJQWjRfYVFGLUZRVFF5U2RCOTlQMTZPWllQMVMwel9CMDhRQmNHUHE3ZVF6V3RUQnNYLWZvTURiRXlNcG1VUWYtY2JhN0Y3TXo3Nklxc0QzVUFVMVcweWlfRXBLSTFFSEZyYkVXakwxRHY5RDJ3UGNlRDhmaWlTRmZzMTFlQnZQUlFVQ2hiMWE2dw?oc=5) Yahoo Finance, 10:40 am ET
+- [Advanced Micro Devices (AMD) Positioned to Benefit from Expanding GPU Opportunities](https://news.google.com/rss/articles/CBMinwFBVV95cUxNdmtpa2U5V3VTNmd0UWxRVEFtZVcxVHE2b2ZwdndDaVExX2JrNjNqZUVYUlFmSnhCa19JdlBsd3htYlJHdW8xS3J0OXUtWjNMS3hQQXRxOHVWVzd0Z2NpTmNTYmdxbEpzS2RQTWxNQ0VoZG9ZY1hBcF9tSExrS0hqRks0NV9EMXJyVXJmeHNuMmFJZU54YUJqNHJ0N0dhYW8?oc=5) Yahoo Finance, 9:08 am ET
+- [The Brutal Choice Between Intel and Broadcom: Burn $20B in Concrete or Print $45.3B in Cash](https://news.google.com/rss/articles/CBMiowFBVV95cUxQaXF5MGpIUm56aEs3R3JDRzRqYjZnTnVJYXBLTEtCWHVWejR5R3N0MlhvSFo1WW1mY2R0dkdVbEE3cXVNUkNabHUtWEZvMkNLYnY0S0Z3MnNLQ083WTdvTGdTQ1hYb1R6bDh1WDhlcmJTaWc5UWhKZHp3ZGZya21fYWhrRUxDMTdfM3E5bTM4LWUwNGtkdTFLbGhOYXlFeGhSRE1z?oc=5) Yahoo Finance, 8:49 am ET
 
 ---
 Data: CNBC, FRED, Nasdaq, Treasury.gov. Prices can be delayed by 15 minutes or more. A study tool, not investment advice.
