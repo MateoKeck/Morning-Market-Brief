@@ -1,78 +1,78 @@
 # Morning Market Brief
 **Tuesday, December 29, 2026**  
-Market open, built at 12:42 pm PT (3:42 pm ET)
+After the close, built at 5:49 pm PT (8:49 pm ET)
 
 ## The 30-second read
-- Stocks are lower today: S&P 500 -0.33%, Nasdaq Composite -0.60%.
-- The 10-year Treasury yield is 5.07%, up 3.2 basis points from the prior close. It yields +20 basis points against the 2-year.
-- The VIX is 15.5, which is normal (15 to 20).
-- The semiconductor index moved -1.96% today, against -0.33% for the S&P 500.
-- In semiconductors, the biggest move today is Intel at -1.50%.
+- Stocks closed lower: S&P 500 -0.34%, Nasdaq Composite -0.62%.
+- The 10-year Treasury yield is 5.07%, up 0.2 basis points from the prior close. It yields +20 basis points against the 2-year.
+- The VIX is 15.6, which is normal (15 to 20).
+- The semiconductor index moved -1.94% today, against -0.34% for the S&P 500.
+- In semiconductors, the biggest pre-market move is TSMC at +0.36%.
 - Reporting earnings today: BHP Group Limited.
 
 ## Futures
 | | Last | Change | % |
 | --- | ---: | ---: | ---: |
-| S&P 500 futures | 7,458.00 | -22.25 | -0.30% |
-| Nasdaq 100 futures | 28,034.25 | -150.50 | -0.53% |
-| Dow futures | 50,857.00 | +17.00 | +0.03% |
+| S&P 500 futures | 7,457.00 | +2.00 | +0.03% |
+| Nasdaq 100 futures | 28,071.25 | +50.50 | +0.18% |
+| Dow futures | 50,814.00 | +2.00 | +0.00% |
 
 ## Major indexes
 | | Last | Change | % |
 | --- | ---: | ---: | ---: |
-| S&P 500 | 7,394.52 | -24.45 | -0.33% |
-| Nasdaq Composite | 24,940.81 | -149.83 | -0.60% |
-| Dow Industrials | 50,480.22 | -1.70 | +0.00% |
-| Russell 2000 | 2,685.70 | -6.49 | -0.24% |
+| S&P 500 | 7,393.40 | -25.57 | -0.34% |
+| Nasdaq Composite | 24,936.33 | -154.30 | -0.62% |
+| Dow Industrials | 50,455.94 | -25.98 | -0.05% |
+| Russell 2000 | 2,686.33 | -5.86 | -0.22% |
 
 ## Treasury yields
 | Maturity | Yield | Change | As of |
 | --- | ---: | ---: | --- |
-| 2-year Treasury | 4.87% | +0.5 bp | now |
-| 5-year Treasury | 4.90% | +2.7 bp | now |
-| 10-year Treasury | 5.07% | +3.2 bp | now |
-| 30-year Treasury | 5.46% | +2.4 bp | now |
+| 2-year Treasury | 4.87% | +0.2 bp | now |
+| 5-year Treasury | 4.90% | +0.1 bp | now |
+| 10-year Treasury | 5.07% | +0.2 bp | now |
+| 30-year Treasury | 5.46% | +0.0 bp | now |
 
 ## Volatility
-VIX: **15.51** (+0.52%). That is normal (15 to 20).
+VIX: **15.55** (+0.78%). That is normal (15 to 20).
 
 ## Dollar, oil, gold, bitcoin
 | | Last | Change | % |
 | --- | ---: | ---: | ---: |
-| US dollar index | 106.80 | +0.40 | +0.38% |
-| Crude oil (WTI) | 78.78 | -1.11 | -1.39% |
-| Gold | 3,554.00 | -49.10 | -1.36% |
-| Bitcoin | 47,912.64 | -683.95 | -1.41% |
+| US dollar index | 106.78 | -0.02 | -0.02% |
+| Crude oil (WTI) | 78.51 | -0.42 | -0.53% |
+| Gold | 3,560.40 | -3.80 | -0.11% |
+| Bitcoin | 48,164.80 | -431.79 | -0.89% |
 
 ## Semiconductors
-| Company | Ticker | Last | Today |
-| --- | --- | ---: | ---: |
-| NVIDIA | NVDA | 140.04 | -1.28% |
-| AMD | AMD | 477.92 | -1.28% |
-| TSMC | TSM | 343.04 | -1.43% |
-| Intel | INTC | 57.57 | -1.50% |
-| Broadcom | AVGO | 398.97 | -1.28% |
-| Qualcomm | QCOM | 162.55 | -1.13% |
+| Company | Ticker | Last | Today | Pre-market or after hours |
+| --- | --- | ---: | ---: | --- |
+| NVIDIA | NVDA | 140.11 | -1.23% | 139.84 (-0.19%, pre-market) |
+| AMD | AMD | 476.95 | -1.48% | 477.60 (+0.14%, pre-market) |
+| TSMC | TSM | 342.59 | -1.56% | 343.81 (+0.36%, pre-market) |
+| Intel | INTC | 57.50 | -1.61% | 57.57 (+0.12%, pre-market) |
+| Broadcom | AVGO | 397.98 | -1.52% | 399.01 (+0.26%, pre-market) |
+| Qualcomm | QCOM | 163.08 | -0.81% | 163.38 (+0.18%, pre-market) |
 
-PHLX Semiconductor index: 9,632.82 (-1.96%)
+PHLX Semiconductor index: 9,634.80 (-1.94%)
 
 ## Earnings today
 - BHP Group Limited (BHP)
 
 ## Top stories
-- [U.S. Stocks Slip as Treasury Yields Climb](https://www.wsj.com/finance/stocks/nasdaq-futures-follow-asia-europe-higher-72318904?mod=rss_markets_main) The Wall Street Journal, 2:21 pm ET
-- [Wall Street Puts Megacap Tech Stocks Back on Top](https://www.wsj.com/finance/investing/wall-street-puts-megacap-tech-stocks-back-on-top-a7627eb4?mod=rss_markets_main) The Wall Street Journal, 6:50 am ET
-- [The Wall Street Capital Bonanza Is About to Get More Intense](https://www.wsj.com/finance/investing/the-wall-street-capital-bonanza-is-about-to-get-more-intense-b6ff3cb6?mod=rss_markets_main) The Wall Street Journal, 5:30 am ET
-- [Wall St eases as AI worries, rising yields spur caution](https://news.google.com/rss/articles/CBMirAFBVV95cUxNVzVIY2VFOGlvR29YLS1CTVRMMjhWNEFZS0dmQmU2OWZidGZEcTB3TDVLdUdJZUZnYnpRSE5sX01QRlVZWmM2SGoxMXBEZDd4VGhyeVJZYTF1bER0TmpBNnpLSzhHUUxCbFhqU05HWFdBWkdQV2pBa0lfTzN6aUR2RFkxbnFycGpORFh2RkNZZEc0elZJeWd5X3VkQkhfTzBMQndmUl9lLWlmOWF2?oc=5) Reuters, 2:44 pm ET
-- [Gold Futures Fall As Market Awaits Fed Minutes](https://www.wsj.com/finance/commodities-futures/gold-rises-market-attention-turns-to-fed-minutes-599f0e2f?mod=rss_markets_main) The Wall Street Journal, 2:19 pm ET
+- [Nikkei Falls 0.2%, Dragged by Chip Stocks](https://www.wsj.com/finance/stocks/nikkei-falls-0-2-dragged-by-chip-stocks-49aff768?mod=rss_markets_main) The Wall Street Journal, 8:07 pm ET
+- [Dow Jones Futures: S&P 500 Tests Key Support; SpaceX, Amazon, Meta Near Buy Points](https://news.google.com/rss/articles/CBMisgFBVV95cUxQdnVGWWdoZ3VDRDY0S2tEU1pqeW56QjNUN1hmQl9USjBDdGN2S19zWnZ0Nkk5YWRzUXQxbEwzRTQ0X3Qtb3p2RUhlNlNYUmpkeHBYdTctRERTdEFiS1pZbFFKcUQ5ZE5pdHR3bi1PN0QzZGt5bDl5Sjl1MHE0U3RTeUJLd185SXVIdFk1SFpXZ282QzFhZnZjM3F0STRHYTh0ZmhseGhaVVdoWGZHTEx5UW5n?oc=5) Investor's Business Daily, 7:56 pm ET
+- [U.S. stock futures muted after Wall St ends lower; Fed mins awaited](https://news.google.com/rss/articles/CBMilgFBVV95cUxNZktPVS10SDFCXzdTY252bWFwUmIzTjRDZkJza0JfODV3aXBkamlXdDZyRW91dGRZVjBmSTk5Nm01UWg3TFVDRE1TN0pON3RfeTJ5WHJiWDJ2dVcxb0NvWmU3NjdPVXd2cEJNQU1oT0lsTU5WZkpCTmdVTWZEUGt3SGV5VUFnRnk2YkNzbURaSkhELUVzd2c?oc=5) Yahoo Finance, 7:45 pm ET
+- [Equities end lower as AI worries, rising yields stir caution](https://news.google.com/rss/articles/CBMirAFBVV95cUxNVzVIY2VFOGlvR29YLS1CTVRMMjhWNEFZS0dmQmU2OWZidGZEcTB3TDVLdUdJZUZnYnpRSE5sX01QRlVZWmM2SGoxMXBEZDd4VGhyeVJZYTF1bER0TmpBNnpLSzhHUUxCbFhqU05HWFdBWkdQV2pBa0lfTzN6aUR2RFkxbnFycGpORFh2RkNZZEc0elZJeWd5X3VkQkhfTzBMQndmUl9lLWlmOWF2?oc=5) Reuters, 7:36 pm ET
+- [US judge blocks Kalshi, Coinbase stock perpetuals](https://news.google.com/rss/articles/CBMipAFBVV95cUxNZm9Uckp3ZUFKVmw1WkR3OWo0RGZpdUktdEJlR2NSMDVSSi1MSG1ZeTJsak5mNHN2OUJ6OWFWOVNQYWRiREVnaDhHR1d4anJJdmg5WFkwb0Y5cTNJUEtubzNUeGd4UEt3cXllbjFKVmplWktfbmd3VTJ5Q2RBSlhldmt6Rmc0ZWc1LWg4di1SU3FqMUJPYkZ1VDlMdXhJNnNLd2dBNw?oc=5) Reuters, 4:58 pm ET
 
 ## Semiconductor headlines
-- [Nvidia's grip on AI market loosens as Huang's troubles persist](https://news.google.com/rss/articles/CBMinAFBVV95cUxPbUxBTk42UXJ6aEpXQVY2VEZwU1JreHNsaGZRUkt3MG8tSUNBTEZVOGZJOGFWSnllZTItYkhyLXdKZXpjSHVTdHUzQ2RNUVNOaGFKVUJKMHhna21WUU9QM0k3TVhCbDV1UU14SHR6RHZ6RVdJakpWSFBEZUxCMVg5X3dFU2syajRSZlE3QVFtZ2UyQm1fa3VzUFkwTXM?oc=5) Reuters, 2:41 pm ET
-- [Google, AMD Reportedly Gain Ground On Nvidia As Huang Faces Washington Fallout](https://news.google.com/rss/articles/CBMinwFBVV95cUxQbENyMGZya3p3WTBwcDVlVUdDejNIZnB0UFBOcThsWnhMakZnbFh5QXo5aDhacE9tLTg5RXVVR2NNemhNcE05N2thZ2ZqV2JjX01lS1FGRldKLVRmbmVJbi1RTl91VUhWWkFSUEp2QTBsQXM2WFNBVHhnclJMOThIZ1RyMi1LaVVfcHlTRUVNT1pCUENUM2xBWk5pR2dJdkk?oc=5) Yahoo Finance, 2:38 pm ET
-- [Broadcom (AVGO), What Is Behind The Fresh Attention?](https://news.google.com/rss/articles/CBMiowFBVV95cUxNemZjZi00anFCUDNocnZGUHVDUUNYVDltdkZMMXN1aVdES2lZNWpvZE5SeWRLSVA5NFYtTENlUURPYnYtazlYV3JlOF9ZQ1QwYzc3M3A2Mm4wZVlTMk45QmRTdkpEZjhvNXBkOHRoZGdUZnJFUDN6WWU4cHVuVG1vVTc0MGZ6VFRsRlRlZXdHaENLQlV1cTFBYnJQYzBlc1c1aERn?oc=5) Yahoo Finance, 2:19 pm ET
-- [Nvidia Is Down 25% in 2026 While AMD Is Up 122%: Which Is the Better Buy?](https://news.google.com/rss/articles/CBMilAFBVV95cUxOcGdKUlVsNk8yMi1JMXFQNkF4bFh4aFRVWUJoODVhUWhiUk5jS0t2X2pPOC1nUlBxUWItNGFKVFlCTWFaT05KeDZEdGRzTnV3eHRFejZvNlR0ZkN1TUt6TXNuNjZzX25XanBBc0RpWmVTTFpZaXhLRjFncXNudWdqc3BXQ2RheDFobGhrQkx5UWMwVU43?oc=5) Yahoo Finance, 1:35 pm ET
-- [Opinion: “Nvidia Is the US Economy.” Then Washington’s Chip Curbs Hit Every Portfolio](https://news.google.com/rss/articles/CBMimwFBVV95cUxNOTNKRThFcFlzVDM3SFJsS2pBbm5RVXJQOUFNazhocDRRalU1Q294c2Y5MjlMQUI1WnlKN3RIYU1wc08tY3YwYVJTalo3eVBnT0tLaHdvS1lPeTRTNmRZOTFtcVRSeDB5NjBuSHJHUEhFMG85Q2RNZzRpQk9oek1PTXJXenUwaGpQbjdTQjNQdFNZZENxM210QnREQQ?oc=5) Yahoo Finance, 1:06 pm ET
-- [Is Taiwan Semiconductor Manufacturing (NYSE:TSM) Cheap As Fair Value Sits Above Its Recent Price?](https://news.google.com/rss/articles/CBMirAFBVV95cUxPV3F5b1gtVjNXNHZUUVA0cmtxVXhnczlJUllpSEV5RU5FbTBSRVpfQ1pieTVVZ2Vuc1BWbjJxVEJwbXRMUnF4UGhFdHdSYXIzR3FyZWFuNGkwQU5meXIwSG12bE8zajN5azdEdmxKYURfUU5PakVhZGM5Z1lwRExadWFINnFjR0hzTXIyUmhCanJSLTdKbmdFbkpaSV9MWHV0MmJCT0hKVTJZd1l3?oc=5) Yahoo Finance, 1:06 pm ET
+- [2026 review: Custom AI chips could outship Nvidia GPUs in 2027, but outearning them is harder](https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcmtadEhzckRxdDQ5VFJ3dVhUMG84V2V1c3lLS29xUHpoRzhGVlFCYmhxendPMzl4bU5oTGwxSGtHX1FZM3kxdEdRVnZmZ04xck1yOWtUUjU1ODJQMnBIdGtncENjNndIUUQ5dWFlVXZQYjZXVHFGT0Q0MkNsVGF5ZHhRTzYxdVA1?oc=5) digitimes, 7:57 pm ET
+- [$2.6 billion AI stock with Nvidia ties rebounds from 11% plunge](https://news.google.com/rss/articles/CBMieEFVX3lxTE1ZNWVWZlN0YnVSSS1Tdk04X05pVzhfcTFGSVVHQ0JyYi1mTXhtSHJpeUw5bkxIMTZFS0pxcGpRUXRhQmluNEJFajBqSmVoOVhBQkxFNkpSNVdRMHpEZGxBSWl6RFdqeFdQaXZKaGt3VjczTi1CdU9aeQ?oc=5) Yahoo Finance Australia, 6:07 pm ET
+- [Trading Nvidia with options](https://news.google.com/rss/articles/CBMiekFVX3lxTE1oWk1pcjBZMXJpdWNBS2wzU0pCVExDZ3Z1TnVfbXhxWFVvRUZjLTNsUzVnMTZ3UUpLazlpU01PUEhBMjdXQzBCal9oY1c3bnZEQWZUR3NjdWVoN3g3NGF6RmFNdzA0QWhVelo1V0xPbV9lOW0xX1o0VlJB?oc=5) CNBC, 6:01 pm ET
+- [ON Semiconductor Corp. stock underperforms Tuesday when compared to competitors](https://news.google.com/rss/articles/CBMi7AFBVV95cUxNZkVkTkU0UXdJRzQxSENDM05JSDFUY05vQlNtTm9XVkJVRVM0SWtLSjEwY0FseWduZVlUcm51NWZBdFlhN3NVaWlvZEhSZWwtaHdvVEx4Y2tRN2NCamsyb21jVHB1YUs1aGxBTDhncmdjNDcyaHYxeFhRd3BxcmdIYl96eXI0MlhzWEJOOEtNWnFhVjh5SzkzaXJQUDZDZjdHZ29aaDEzYkpwMkdULVU3YnZmTnEzOFZVTUJ0RzZzQzEyM1h0SGFiX0g4Ymx5Qnhqb0x6dFJWX2VVZ0lwbzI5RUUtZGxBSDhCcVBwQQ?oc=5) MarketWatch, 5:02 pm ET
+- [ON Semiconductor Corp. (ON) Sees a More Significant Dip Than Broader Market: Some Facts to Know](https://news.google.com/rss/articles/CBMikwFBVV95cUxNUGV1NjZVX05wOHYxU1NaODd0QkljQWRaNHllOUdscGpvWGRnLVJCR2xJMGJnX1dXVG1kZDBNZUt1dkg4UXBrUFlNa05lYnduS2xPZW5lNHN0QkdUXzM2cUxIYkxqUnZzcmZkWHdvSG1yWmdwel80MlQxRjhMR3g3UmVWa0E1ZzJ6U01taDJBWFE5S0E?oc=5) Yahoo Finance Singapore, 4:50 pm ET
+- [Intel (INTC) Suffers a Larger Drop Than the General Market: Key Insights](https://news.google.com/rss/articles/CBMimwFBVV95cUxPeFhuUW03M05QRk1oUHQ3ellDX1lsMVdRd3VjZUpVVjJDQWlKb294aXRydC14cFdIMHpNMW80R3RsNS1ucEdqTFMtREc3ZWhlaWJQRnhid0lpY0hZOU1GVXVBTFlaYXF6UlZpY3lZQXJVUVctaHE5d1NLRWFseFZtckstNFd0dWdvV3Zab2N6WXEybERVaHNURzVqOA?oc=5) Yahoo Finance, 4:45 pm ET
 
 ---
 Data: CNBC, FRED, Nasdaq, Treasury.gov. Prices can be delayed by 15 minutes or more. A study tool, not investment advice.
