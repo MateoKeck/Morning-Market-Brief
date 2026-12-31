@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-31T01:36:50.491359+00:00",
- "date": "2026-12-30",
- "session": "After the close",
+ "generated": "2026-12-31T20:29:00.051197+00:00",
+ "date": "2026-12-31",
+ "session": "Market open",
  "futures": [
   {
    "name": "S&P 500 futures",
    "symbol": "ES=F",
-   "last": 7384.0,
+   "last": 7319.5,
    "prev": 7391.5,
-   "pct": -0.1,
-   "change": -7.5,
+   "pct": -0.97,
+   "change": -72.0,
    "time": null,
    "closes": [],
    "extended": null,
@@ -18,10 +18,10 @@
   {
    "name": "Nasdaq 100 futures",
    "symbol": "NQ=F",
-   "last": 27804.0,
+   "last": 27516.0,
    "prev": 27819.25,
-   "pct": -0.05,
-   "change": -15.25,
+   "pct": -1.09,
+   "change": -303.25,
    "time": null,
    "closes": [],
    "extended": null,
@@ -30,10 +30,10 @@
   {
    "name": "Dow futures",
    "symbol": "YM=F",
-   "last": 50231.0,
+   "last": 49814.0,
    "prev": 50315.0,
-   "pct": -0.17,
-   "change": -84.0,
+   "pct": -1.0,
+   "change": -501.0,
    "time": null,
    "closes": [],
    "extended": null,
@@ -44,13 +44,12 @@
   {
    "name": "S&P 500",
    "symbol": "^GSPC",
-   "last": 7331.44,
-   "prev": 7393.4,
-   "pct": -0.84,
-   "change": -61.96,
+   "last": 7264.16,
+   "prev": 7331.44,
+   "pct": -0.92,
+   "change": -67.28,
    "time": null,
    "closes": [
-    7344.73,
     7404.2,
     7401.26,
     7405.98,
@@ -71,7 +70,8 @@
     7430.93,
     7418.97,
     7393.4,
-    7331.44
+    7331.44,
+    7264.16
    ],
    "extended": null,
    "source": "CNBC"
@@ -79,13 +79,12 @@
   {
    "name": "Nasdaq Composite",
    "symbol": "^IXIC",
-   "last": 24729.819,
-   "prev": 24936.333,
-   "pct": -0.83,
-   "change": -206.514,
+   "last": 24489.053,
+   "prev": 24729.818,
+   "pct": -0.97,
+   "change": -240.765,
    "time": null,
    "closes": [
-    24479.21,
     24800.05,
     24689.01,
     24773.02,
@@ -106,7 +105,8 @@
     25187.15,
     25090.63,
     24936.33,
-    24729.819
+    24729.82,
+    24489.053
    ],
    "extended": null,
    "source": "CNBC"
@@ -114,10 +114,10 @@
   {
    "name": "Dow Industrials",
    "symbol": "^DJI",
-   "last": 49962.51,
-   "prev": 50455.94,
-   "pct": -0.98,
-   "change": -493.43,
+   "last": 49507.34,
+   "prev": 49962.509999999995,
+   "pct": -0.91,
+   "change": -455.17,
    "time": null,
    "closes": [
     50935.33,
@@ -140,7 +140,8 @@
     50539.15,
     50481.92,
     50455.94,
-    49962.51
+    49962.51,
+    49507.34
    ],
    "extended": null,
    "source": "CNBC"
@@ -148,10 +149,10 @@
   {
    "name": "Russell 2000",
    "symbol": "^RUT",
-   "last": 2645.175,
-   "prev": 2686.3300000000004,
-   "pct": -1.53,
-   "change": -41.155,
+   "last": 2614.437,
+   "prev": 2645.1749999999997,
+   "pct": -1.16,
+   "change": -30.738,
    "time": null,
    "closes": [],
    "extended": null,
@@ -162,10 +163,10 @@
   {
    "name": "US dollar index",
    "symbol": "DX-Y.NYB",
-   "last": 106.969,
+   "last": 107.469,
    "prev": 107.0,
-   "pct": -0.03,
-   "change": -0.031,
+   "pct": 0.44,
+   "change": 0.469,
    "time": null,
    "closes": [],
    "extended": null,
@@ -174,10 +175,10 @@
   {
    "name": "Crude oil (WTI)",
    "symbol": "CL=F",
-   "last": 78.37,
-   "prev": 76.36,
-   "pct": 2.63,
-   "change": 2.01,
+   "last": 80.68,
+   "prev": 76.36000000000001,
+   "pct": 5.66,
+   "change": 4.32,
    "time": null,
    "closes": [],
    "extended": null,
@@ -186,10 +187,10 @@
   {
    "name": "Gold",
    "symbol": "GC=F",
-   "last": 3535.9,
+   "last": 3590.5,
    "prev": 3533.6,
-   "pct": 0.07,
-   "change": 2.3,
+   "pct": 1.61,
+   "change": 56.9,
    "time": null,
    "closes": [],
    "extended": null,
@@ -198,10 +199,10 @@
   {
    "name": "Bitcoin",
    "symbol": "BTC-USD",
-   "last": 51002.96,
-   "prev": 47890.75,
-   "pct": 6.5,
-   "change": 3112.21,
+   "last": 49263.34,
+   "prev": 48278.64,
+   "pct": 2.04,
+   "change": 984.7,
    "time": null,
    "closes": [],
    "extended": null,
@@ -211,13 +212,12 @@
  "vix": {
   "name": "VIX",
   "symbol": "^VIX",
-  "last": 16.82,
-  "prev": 15.55,
-  "pct": 8.17,
-  "change": 1.27,
+  "last": 17.83,
+  "prev": 16.819999999999997,
+  "pct": 6.0,
+  "change": 1.01,
   "time": null,
   "closes": [
-   21.85,
    19.08,
    18.21,
    18.46,
@@ -238,7 +238,8 @@
    14.82,
    15.43,
    15.55,
-   16.82
+   16.82,
+   17.83
   ],
   "extended": null,
   "source": "CNBC"
@@ -246,10 +247,10 @@
  "sox": {
   "name": "PHLX Semiconductor index",
   "symbol": "^SOX",
-  "last": 9491.351,
-  "prev": 9634.797,
-  "pct": -1.49,
-  "change": -143.446,
+  "last": 9346.931,
+  "prev": 9491.35,
+  "pct": -1.52,
+  "change": -144.419,
   "time": null,
   "closes": [],
   "extended": null,
@@ -259,13 +260,12 @@
   {
    "name": "NVIDIA",
    "symbol": "NVDA",
-   "last": 136.67,
-   "prev": 140.10999999999999,
-   "pct": -2.46,
-   "change": -3.44,
+   "last": 135.03,
+   "prev": 136.67,
+   "pct": -1.2,
+   "change": -1.64,
    "time": null,
    "closes": [
-    150.49,
     152.55,
     156.67,
     151.72,
@@ -286,26 +286,21 @@
     140.81,
     141.83,
     141.85,
-    140.11
+    140.11,
+    136.67
    ],
-   "extended": {
-    "price": 135.95,
-    "pct": -0.53,
-    "label": "pre-market",
-    "time": null
-   },
+   "extended": null,
    "source": "CNBC"
   },
   {
    "name": "AMD",
    "symbol": "AMD",
-   "last": 473.05,
-   "prev": 476.95,
-   "pct": -0.82,
-   "change": -3.9,
+   "last": 465.8,
+   "prev": 473.05,
+   "pct": -1.53,
+   "change": -7.25,
    "time": null,
    "closes": [
-    424.54,
     427.78,
     463.7,
     457.75,
@@ -326,26 +321,21 @@
     487.62,
     481.1,
     484.13,
-    476.95
+    476.95,
+    473.05
    ],
-   "extended": {
-    "price": 471.21,
-    "pct": -0.39,
-    "label": "pre-market",
-    "time": null
-   },
+   "extended": null,
    "source": "CNBC"
   },
   {
    "name": "TSMC",
    "symbol": "TSM",
-   "last": 341.38,
-   "prev": 342.59,
-   "pct": -0.35,
-   "change": -1.21,
+   "last": 339.53,
+   "prev": 341.38,
+   "pct": -0.54,
+   "change": -1.85,
    "time": null,
    "closes": [
-    353.34,
     365.37,
     378.32,
     370.61,
@@ -366,26 +356,21 @@
     349.85,
     348.11,
     348.03,
-    342.59
+    342.59,
+    341.38
    ],
-   "extended": {
-    "price": 341.03,
-    "pct": -0.1,
-    "label": "pre-market",
-    "time": null
-   },
+   "extended": null,
    "source": "CNBC"
   },
   {
    "name": "Intel",
    "symbol": "INTC",
-   "last": 56.57,
-   "prev": 57.5,
-   "pct": -1.62,
-   "change": -0.93,
+   "last": 55.43,
+   "prev": 56.57,
+   "pct": -2.01,
+   "change": -1.14,
    "time": null,
    "closes": [
-    57.4,
     59.2,
     62.54,
     60.5,
@@ -406,26 +391,21 @@
     58.0,
     57.07,
     58.44,
-    57.5
+    57.5,
+    56.57
    ],
-   "extended": {
-    "price": 56.32,
-    "pct": -0.44,
-    "label": "pre-market",
-    "time": null
-   },
+   "extended": null,
    "source": "CNBC"
   },
   {
    "name": "Broadcom",
    "symbol": "AVGO",
-   "last": 393.69,
-   "prev": 397.98,
-   "pct": -1.08,
-   "change": -4.29,
+   "last": 388.89,
+   "prev": 393.69,
+   "pct": -1.22,
+   "change": -4.8,
    "time": null,
    "closes": [
-    312.34,
     324.3,
     341.86,
     340.36,
@@ -446,26 +426,21 @@
     399.65,
     398.38,
     404.12,
-    397.98
+    397.98,
+    393.69
    ],
-   "extended": {
-    "price": 392.3,
-    "pct": -0.35,
-    "label": "pre-market",
-    "time": null
-   },
+   "extended": null,
    "source": "CNBC"
   },
   {
    "name": "Qualcomm",
    "symbol": "QCOM",
-   "last": 160.38,
-   "prev": 163.07999999999998,
-   "pct": -1.66,
-   "change": -2.7,
+   "last": 157.69,
+   "prev": 160.38,
+   "pct": -1.68,
+   "change": -2.69,
    "time": null,
    "closes": [
-    179.27,
     170.73,
     170.67,
     166.6,
@@ -486,14 +461,10 @@
     164.19,
     164.86,
     164.41,
-    163.08
+    163.08,
+    160.38
    ],
-   "extended": {
-    "price": 160.3,
-    "pct": -0.05,
-    "label": "pre-market",
-    "time": null
-   },
+   "extended": null,
    "source": "CNBC"
   }
  ],
@@ -501,9 +472,9 @@
   {
    "name": "2-year Treasury",
    "short": "2Y",
-   "last": 4.871,
-   "prev": 4.839,
-   "bp": 3.2,
+   "last": 4.983,
+   "prev": 4.8389999999999995,
+   "bp": 14.4,
    "live": true,
    "asof": null,
    "source": "CNBC"
@@ -511,9 +482,9 @@
   {
    "name": "5-year Treasury",
    "short": "5Y",
-   "last": 4.916,
+   "last": 5.031,
    "prev": 4.87,
-   "bp": 4.6,
+   "bp": 16.1,
    "live": true,
    "asof": null,
    "source": "CNBC"
@@ -521,9 +492,9 @@
   {
    "name": "10-year Treasury",
    "short": "10Y",
-   "last": 5.076,
+   "last": 5.2,
    "prev": 5.056,
-   "bp": 2.0,
+   "bp": 14.4,
    "live": true,
    "asof": null,
    "source": "CNBC"
@@ -531,16 +502,16 @@
   {
    "name": "30-year Treasury",
    "short": "30Y",
-   "last": 5.489,
-   "prev": 5.4719999999999995,
-   "bp": 1.7,
+   "last": 5.581,
+   "prev": 5.472,
+   "bp": 10.9,
    "live": true,
    "asof": null,
    "source": "CNBC"
   }
  ],
  "curve": {
-  "asof": "2026-12-30",
+  "asof": "2026-12-31",
   "points": [
    [
     "3M",
@@ -548,104 +519,104 @@
    ],
    [
     "1Y",
-    4.74
+    4.82
    ],
    [
     "2Y",
-    4.83
+    4.98
    ],
    [
     "5Y",
-    4.87
+    5.04
    ],
    [
     "10Y",
-    5.06
+    5.21
    ],
    [
     "30Y",
-    5.47
+    5.59
    ]
   ]
  },
  "stories": [
   {
-   "title": "U.S. stock futures steady after Wall Street\u2019s third straight decline",
-   "source": "Yahoo Finance",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPMHdZSk9maUhETC1rSjh2cC14dUk4RHgxckltUFlVV05OMEs4dUMwTTFFSEl4bTdSSXhLMzhlTS1WT1VYYXcxODJvX2lPb29QVkpLOExoNkZvZGxLU3Y0dVBsRjU2SG10SU1jTmJOUlhXZWJaTl9jVUdKbHIzQUxWMjREdVdLaV9qby1rRi1XTVRpZldWNE5n?oc=5",
-   "time": "2026-12-31T01:11:42+00:00",
-   "top": true
-  },
-  {
-   "title": "Dow Jones Futures: Market Rally Undercuts Support; SpaceX Falls On Anthropic Report, Palantir Breaks Out",
-   "source": "Investor's Business Daily",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPOTBWYXNNV1dPak03QzlWR25xc0hvMTE2OHNfVDFjR0RxMDhyWFk1ZGJXLUt4SzFnbzhVQ0tRWm5Gd3ByU281eTJKczdOcUI3cWFUNnNxUV9HMFNGSGdlRGhGT1pyVkpvS1Y5dGgtUmJTT0JST2RMU2xwemFOTDZlT2U2UjJSRXBmNXJxaTJ0Tjg4VW9Gcl9WbnVtSHA1VHdmZ2djeG1qMURKc0tMczdib0xlS1JHczRlN29iWDhPVzd5THEyeEU3bEhn?oc=5",
-   "time": "2026-12-31T00:58:00+00:00",
-   "top": true
-  },
-  {
-   "title": "Stocks drop as AI uncertainty mounts",
-   "source": "Reuters",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5",
-   "time": "2026-12-31T00:03:00+00:00",
-   "top": true
-  },
-  {
-   "title": "U.S. Stocks Extend Losses as Hopes of Year-End Rally Fade",
+   "title": "Stocks Fall as Oil, Treasury Yields Jump on Prospect of Attack on Iran",
    "source": "The Wall Street Journal",
-   "link": "https://www.wsj.com/finance/investing/u-s-stocks-extend-losses-as-hopes-of-year-end-rally-fade-b7d1531b?mod=rss_markets_main",
-   "time": "2026-12-30T22:01:00+00:00",
+   "link": "https://www.wsj.com/finance/commodities-futures/stock-futures-and-treasurys-weaken-as-oil-prices-climb-on-last-day-of-2026-8bb5f36e?mod=rss_markets_main",
+   "time": "2026-12-31T20:09:00+00:00",
    "top": true
   },
   {
-   "title": "Stock Market Today: Stock Market News And Analysis",
+   "title": "Wall Street set to finish challenging December on a cautious note",
+   "source": "Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPV1RyR2diS0ZKSUhJQVVmNWtvYkFhaEpsdUtFUUlNRG5IRFNmNU4yVlZWTGs3NFJCSGxhb1NJVDIxbkN6ZjFFanVpZldyd25EWWZBU0tsdHFwSnppTUJQbTdkRC0xdnY4R3M3Smw2SDVYdGlQNGxzZGVXcWxacGRlWDRzYU9oYjhkTkNKLTlCbHo2RXBNTHRj?oc=5",
+   "time": "2026-12-31T14:00:00+00:00",
+   "top": true
+  },
+  {
+   "title": "US Stock Market Today: S&P 500 Futures Slip As Higher Yields Pressure Valuations",
+   "source": "Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNGZYT1NGYWxVeGVydjNjTkFiYndQYXRHOHNwa1hMUm1nb3RodEhSQl9aSGRQLVhUWF9GMVZaSmtZVWljY3JyS1dVZ282emhySnlkSjNDbFJkcFlob0paMVotOGxIWUtON3BnRDFyOV9nb1d3X2tnYTF6M1c1Q21ZOGUwdmhiMjc4S3ZPUHE1WUJPZw?oc=5",
+   "time": "2026-12-31T13:07:52+00:00",
+   "top": true
+  },
+  {
+   "title": "Dow Jones Futures Fall As Oil Prices, Yields Jump On Risk Of Fresh Iran Attacks",
    "source": "Investor's Business Daily",
-   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8zdGl1MmxTM2JJa2pLNlFSWVhuZUd1ekRIeVpDcGVqckVJcloxaWlnRHJ3b0hqb291NXk4dlo0SmRQNlhDaGpubDh6ZWNTUHZiYVhjOVJINUxSYXE0NHRiNVE2OW51R2h4N1daaXRIdzVBR1UxT0g4?oc=5",
-   "time": "2026-12-30T19:56:00+00:00",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNc3FYaWtuQ0FJaDJqQ19IMWpPRGE2d0QyeUhodzRST2x2QW1PMGFRQUNJX2RJZWNJVG44ZmhCbF9oRi1hSDFDUG93aU1ZVVl1T1lLTVFZWlpyZEt6MVlkMEtRbjk5MExMVTZROF9YbHRoRU5EajI5Z0FkYmMyU000eUpHcXF4WGY3UUQ1OExrN2FRNWdmWjBEeVh4b2V5ejJxWmxNemJlY1g1MjByS0JQbmZENFFQMHp4NzhEXzNHRQ?oc=5",
+   "time": "2026-12-31T13:02:00+00:00",
+   "top": true
+  },
+  {
+   "title": "Booming pharma stocks face a testing year of cheaper GLP-1s, cancer trials, and patent cliffs",
+   "source": "CNBC",
+   "link": "https://www.cnbc.com/2026/12/31/pharma-2027-obesity-drugs-cancer.html",
+   "time": "2026-12-31T06:00:01+00:00",
    "top": true
   }
  ],
  "headlines": [
   {
-   "title": "Intel stock sits 60% below its June record after a wild 2026",
-   "source": "Startup Fortune",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOcGJJeElveUFLSEFLSGpVMld5OXA0emRjUjRlTjdiOEc3TlVMQWZDczVsVjVLQUxDdDE2Z2JqN2tid0Z4VEc1emc3OVFTWHN4S0prX1BlMUdLTmdhX3d1MGZ4RFNqUFE5WGZVTjRDTzJJNUtKSEFlamREOUw5eDVLaElmV1pUUzh6V3ZHR2NqRFg?oc=5",
-   "time": "2026-12-31T00:39:24+00:00",
+   "title": "2026 in Review: 10 Major Semiconductor and Electronics Acquisitions",
+   "source": "EE Times",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPVmVoVy1RaTBFeE01NEh6Q0txZlp2UHdncVBtY2FodHJWTkREMy1obVFsZmZiYkhPeUdFdWlKSmpyT0lEM1Q4dm9qZk9fSEZzNGUxWVAzRk12alZRdl90VG80M0R2ZkVJTm11cHo0MS0xWkZTS0VKUGVTZEFPNUs3RVdKcGF4aWhUclNKWll4bXJNMDU1N1E?oc=5",
+   "time": "2026-12-31T20:01:10+00:00",
    "top": true
   },
   {
-   "title": "Jensen Huang faces uphill battle ahead of CES as Nvidia customers reportedly shift orders to rivals",
-   "source": "digitimes",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdHgtRnNfbnJ1bk45MmtPSGsyLUE1clBCZVAzUFM4WWwxdFRsN2h6MDFXdGNQTTVjVFYzRmpNUkxqU3N6TDNtYzQtYnFaYW9ZZTRMNlhoX0d0X2hERXNwTXZJSzlOeGtyNkhjWHZZVTVDcE5ERU1KVFVHV0xFS3JfX1hWME9WazZBaUJEXzhB?oc=5",
-   "time": "2026-12-30T23:50:06+00:00",
+   "title": "Nvidia-Backed Startup Wins FCC Approval for Orbital Data Centers",
+   "source": "Bloomberg",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMTl5cndna3BrdzNyaTN5S29LUGNRQ3V1dE55TS13YmhfckNDbWl3MGdoUHV5aExUZXVHX1hRU2hNX3V5VU5TWWFjQUlGR2NGS2kwOWJjRDZoeVhCRVhHTEpZUnFELWVtVzFNMHU4WVpUeVhCQmxjOWkxV093Smg5QU1EVU50Q2R3WmdhNWNMLVAzdHFhd1NQVDRHY1lxT2k3NGI1cVB2MTFXYms3bkJ1ckszMW13UQ?oc=5",
+   "time": "2026-12-31T19:17:04+00:00",
    "top": true
   },
   {
-   "title": "AI fuels a US$109 billion foundry boom, yet TSMC's grip on the industry only tightens",
-   "source": "digitimes",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQVdpbXozUE9DVXpTZHd6WUJRcEpRdkxQSmJRRFM1OTlCVVpBb0dLSnpncDcxMnMtQmZGUGhfWTVSbkhTMlVhWDk1Q253SFNfc2xya0VUa01yRU9FWXUzMGFPaWhoR25UVUxtUVBvLURFeUtQaEtjdDlZZUFHeFpOanRrc0NyelVySnM4RFZZNzNic2ZJYzQ0ODZFQW5FR3N6?oc=5",
-   "time": "2026-12-30T23:48:12+00:00",
-   "top": true
-  },
-  {
-   "title": "Nvidia, Critical Metals, Moderna, Coinbase, Carnival, and More Stocks That Explain Today\u2019s Market",
-   "source": "Barron's",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE14NHRLcFg0aGlrMEEyc3lyVFJyRm9QQTJBUWZXOGR1R3ZELVlGbUtQTjhpcFpfNUk3eGV3T2g4YUI5XzVmSnZ3N0wyLUgyUHpVZEU3LTlhanVRRXJOd3lISjJBa1Q?oc=5",
-   "time": "2026-12-30T23:46:43+00:00",
-   "top": true
-  },
-  {
-   "title": "Google Could Match Nvidia's AI Chip Production in 2027",
+   "title": "Hedge Funds Bought AMD\u2019s Dip While Retail Fled\u2014Why 2027 Forces a Re-Rating",
    "source": "Yahoo Finance",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQbUV5aGJ4aGJaZXZxcFZ4VmR5eTE1U1BCaTV6Mm10VUlUZ1dQSzVmSjQ4ZUNvZnZXd1U1WUZLTDNBUGI0SmU4RzNCMkdLUmJuLTlBRlZFOGItd0NQWEd0T2g1N2o5dHNvWEw4YVgxclZLeGU4OVliR2xLcWJYeWpwV3BGMG5QM19sLVBBd0hQT0ZRRWRmUjlyVw?oc=5",
-   "time": "2026-12-30T23:15:10+00:00",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOUkpWRFRibjhFRmd1OS1EeF9qcnBEa1BacGp6Q05pZ2hta0t4VmMzaHhlaGhEdkNsM0FTM0dqR3BkQUtWcDNaa3ZBLWpqOFVWT0NyVFRRZEJJTE9QYnZzNHpSdkxfckZuaFJsV0RCQVhnOXhuZEJ5cWlzNC1Cc0poRFI1bTJpUHRISzNudHhpQm5EQmw0T1E?oc=5",
+   "time": "2026-12-31T17:45:46+00:00",
    "top": true
   },
   {
-   "title": "Google's Quiet AI Chip Surge Puts Nvidia Stock on Alert",
+   "title": "Groq seeks to dismiss employee lawsuit over $20bn Nvidia licensing deal",
+   "source": "Financial Times",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPRzdfWWRxRUgzLVllcHF5Qkh5eUdPYXlONGxXcF9xTEZZUFpONGVScGRuMmFwamdvNE9GYkJCYkw1UVl6aGp3T25lOWd4UjlDaTVLcURQOXY5N2djMnpybWN4VHRvZmJPbVhLUGdja0wzQXR4OGZTWlpUeUh6bGV0T2dDSG0?oc=5",
+   "time": "2026-12-31T17:32:38+00:00",
+   "top": true
+  },
+  {
+   "title": "Strategy Increased NVIDIA Corp. (NVDA) Exposure as GPU and Software Moat Expands",
    "source": "Yahoo Finance",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaldQc0hncEtqVTAwTTdEbEFJbmh6Q1VDNVp1MFBJUzJSbVBtSmFnemtlZGZxem9yaXIwZ1VYVGpEYVFPc0w5WDJWa3E0R19pWUpGZk5oMERCbVFCMDMzQkNOYjIxaERIOFVDeURwWXgxcnZpMlZlM2U2anpUWG1xVVdTUjdUNG82OUZjWUhsSGdwaTVmUGc?oc=5",
-   "time": "2026-12-30T23:10:16+00:00",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPSEdzVzZBcy12TzNpdzFCQVcyQ0pBakJFREJrUS1Yd0JpdVBSWHZYd3FyQXhLc3MzZFVBaVV5cTROdHRXRTN3NDd1WTVCUHQyOVl0RWJWcU5ubWQyWUNMSjNYS1Y2TlNldTFPTFJBQkducDBrRnA2TnhMQ3hTQk5SRW1wVER1Q3djNk4zeWlvYjVBQk1LMjhyajFGYmx2OXFr?oc=5",
+   "time": "2026-12-31T16:30:52+00:00",
+   "top": true
+  },
+  {
+   "title": "Montaka Exited Taiwan Semiconductor Manufacturing Company Limited (TSM) Following Strong Gain",
+   "source": "Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOOEpKZkY2UmxTNzRpWGptdHpsOVlqcGxneWtTeHZWLVFSaTNsSXVMN3VjOEtzYXVTWG1UQl9aa2cwX2g2S0M4aVZNaGtrYVQxMFVuWTl4cDhpVFhQQld0M0c5OE40Rmk3YW9qaTNUaFdva0R3QXUyVl8yU2lrRHJzMTA1dURLVDhqM1hacXJWOEllbUxJa0R2N21BaEZFdlRYbzNfRXhZX2tpQzRKcXV0bE44VHc?oc=5",
+   "time": "2026-12-31T16:22:31+00:00",
    "top": true
   }
  ],
@@ -660,20 +631,20 @@
   "ok    Nasdaq history INTC (22)",
   "ok    Nasdaq history AVGO (22)",
   "ok    Nasdaq history QCOM (22)",
-  "ok    FRED SP500 history (30)",
-  "ok    FRED NASDAQCOM history (30)",
+  "ok    FRED SP500 history (31)",
+  "ok    FRED NASDAQCOM history (31)",
   "ok    FRED DJIA history (31)",
-  "ok    FRED VIX history (31)",
-  "ok    Treasury.gov 2026 (249)",
+  "ok    FRED VIX history (32)",
+  "ok    Treasury.gov 2026 (250)",
   "ok    Top stories feeds.content.dowjones.io (12)",
   "ok    Top stories feeds.content.dowjones.io (0)",
-  "ok    Top stories www.cnbc.com (6)",
+  "ok    Top stories www.cnbc.com (5)",
   "ok    Top stories www.cnbc.com (0)",
-  "ok    Top stories news.google.com (38)",
-  "ok    Chip news news.google.com (87)",
-  "ok    Chip news news.google.com (36)",
+  "ok    Top stories news.google.com (32)",
+  "ok    Chip news news.google.com (86)",
+  "ok    Chip news news.google.com (26)",
   "FAIL  Chip news feeds.finance.yahoo.com: HTTPError: HTTP Error 429: Too Many Requests",
   "ok    Nasdaq earnings (0)"
  ],
- "slot": "close"
+ "slot": "midday"
 }
